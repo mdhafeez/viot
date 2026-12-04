@@ -1,0 +1,91 @@
+{
+  "makmal": {
+    "common": {
+      "close": "Tutup",
+      "cancel": "Batal"
+    },
+    "panel": {
+      "title": "MakmalIoT",
+      "launcher": "Makmal",
+      "open": "Buka makmal berpandu MakmalIoT",
+      "dashboard": "Papan Pemuka",
+      "labsTab": "Makmal Berpandu",
+      "tutorTab": "Tutor AI"
+    },
+    "labs": {
+      "intro": "Pilih satu makmal. Setiap langkah disemak secara automatik semasa anda bekerja.",
+      "start": "Mula makmal",
+      "continue": "Sambung",
+      "restart": "Mula semula",
+      "completed": "Selesai",
+      "minutes_one": "kira-kira {{count}} minit",
+      "minutes_other": "kira-kira {{count}} minit",
+      "steps": "{{done}}/{{total}} langkah",
+      "difficulty": {
+        "beginner": "Permulaan",
+        "intermediate": "Pertengahan",
+        "advanced": "Lanjutan"
+      },
+      "confirmLoadTitle": "Mulakan makmal ini?",
+      "confirmLoad": "Projek permulaan makmal akan menggantikan semua dalam workspace semasa anda (board, komponen, wayar dan kod). Export projek anda dahulu jika mahu menyimpannya.",
+      "loading": "Memuatkan projek permulaan makmal…",
+      "backToList": "Semua makmal",
+      "progressLabel": "Langkah makmal",
+      "stepOf": "Langkah {{n}} daripada {{total}}",
+      "passed": "lulus",
+      "notYet": "belum",
+      "prev": "Kembali",
+      "next": "Langkah seterusnya",
+      "skip": "Langkau dahulu",
+      "askTutor": "Tersekat? Tanya Tutor AI",
+      "mqttOff": "IoT cloud lab (MQTT) dimatikan pada server ini, jadi semakan ini tidak boleh lulus. Minta jurulatih menghidupkan MQTT_ENABLED.",
+      "allDoneTitle": "Makmal selesai",
+      "allDoneBody": "Syabas, semua langkah telah lulus. Kembali ke senarai makmal untuk cuba makmal seterusnya."
+    },
+    "tutor": {
+      "levelLabel": "Tahap bantuan",
+      "level1": "Petunjuk",
+      "level2": "Tunjuk lokasi",
+      "level3": "Contoh kecil",
+      "levelHint1": "Petunjuk umum tentang arah penyelesaian.",
+      "levelHint2": "Menunjukkan bahagian atau baris yang bermasalah dan menerangkan sebabnya.",
+      "levelHint3": "Contoh pendek bagi situasi yang serupa, bukan jawapan sebenar.",
+      "levelLocked": "Tidak dibenarkan dalam makmal ini",
+      "empty": "Tanya tentang kod, sambungan litar atau ralat anda. Tutor dapat melihat langkah makmal semasa, kod, sambungan litar dan output Serial Monitor anda.",
+      "placeholder": "Contoh: Kenapa LED saya tidak menyala?",
+      "send": "Tanya",
+      "stop": "Henti",
+      "clear": "Kosongkan sembang",
+      "thinking": "Sedang berfikir…",
+      "error": "Tutor AI tidak dapat menjawab. Sila cuba lagi atau tanya jurulatih.",
+      "rateLimited": "Terlalu banyak soalan dalam masa singkat. Sila tunggu seminit.",
+      "disclaimer": "Tutor AI berjalan pada server agensi sendiri dan boleh tersilap. Semak nasihatnya dengan lembaran makmal."
+    },
+    "dashboard": {
+      "title": "Papan Pemuka IoT",
+      "subtitle": "Data langsung yang dihantar oleh board simulasi ke broker MQTT MakmalIoT (topik bermula dengan makmal/).",
+      "backToEditor": "Kembali ke editor",
+      "brokerConnected": "Broker bersambung",
+      "brokerDisconnected": "Broker tidak bersambung",
+      "mqttDisabled": "MQTT dimatikan",
+      "live": "Langsung",
+      "notLive": "Tidak langsung",
+      "brokerForBoards": "Dalam sketch anda, guna alamat broker {{address}} port 1883.",
+      "emptyTitle": "Belum ada data",
+      "emptyBody": "Run sketch ESP32 yang menghantar data ke topik seperti makmal/<nama-anda>/suhu. Makmal berpandu 3 menunjukkan caranya.",
+      "topics": "Topik",
+      "topic": "Topik",
+      "lastValue": "Nilai terakhir",
+      "count": "Mesej",
+      "recent": "Mesej terkini",
+      "time": "Masa",
+      "payload": "Payload",
+      "notNumeric": "Belum cukup nilai nombor untuk melukis graf bagi topik ini.",
+      "sendTitle": "Hantar arahan kepada board",
+      "sendHint": "Hantar mesej, contohnya ke makmal/<nama-anda>/led dengan payload 1 atau 0. Board mesti subscribe kepada topik itu.",
+      "send": "Hantar",
+      "sent": "Dihantar.",
+      "sendFailed": "Tidak dapat dihantar:"
+    }
+  }
+}

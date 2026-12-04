@@ -130,6 +130,11 @@ app.include_router(iot_gateway.router, prefix="/api/gateway", tags=["iot-gateway
 from app.api.routes import news
 app.include_router(news.router, prefix="/api/news", tags=["news"])
 
+# MakmalIoT layer: config, optional AI tutor, IoT cloud lab (MQTT).
+# Must be imported before the app starts so its lifespan hook registers.
+from app.api.routes import makmal
+app.include_router(makmal.router, prefix="/api/makmal", tags=["makmal"])
+
 # Optional pro extension. The `app.pro` package only exists in private builds
 # (overlaid at Docker build time by an external repo) — its absence in the
 # open-source image is expected and silently ignored. Anyone with private

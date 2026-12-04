@@ -1,0 +1,101 @@
+# MakmalIoT: Velxio + guided labs + IoT cloud lab (MQTT) + optional AI tutor.
+#
+# Without AI (no GPU needed):
+#   docker compose -f docker-compose.makmal.yml up -d --build
+#
+# With the optional AI tutor on this machine's GPU:
+#   set AI_TUTOR_ENABLED=true in .env, then
+#   docker compose -f docker-compose.makmal.yml --profile ai up -d --build
+#
+# Open http://<server>:3080  (dashboard: /ms/makmal/dashboard)
+# Full guide: MAKMALIOT.md
+services:
+  makmaliot:
+    build:
+      context: .
+      dockerfile: Dockerfile.makmal
+      args:
+        VELXIO_BASE_IMAGE: ${VELXIO_BASE_IMAGE:-ghcr.io/davidmonterocrespo24/velxio:master}
+    image: makmaliot:latest
+    container_name: makmaliot
+    restart: unless-stopped
+    ports:
+      - "${MAKMAL_PORT:-3080}:80"
+    env_file:
+      - path: ./.env
+        required: false
+    environment:
+      # ── MakmalIoT ──
+      - MAKMAL_DEFAULT_LOCALE=${MAKMAL_DEFAULT_LOCALE:-ms}
+      - AI_TUTOR_ENABLED=${AI_TUTOR_ENABLED:-false}
+      # Ollama in this compose file (profile "ai"), or any OpenAI-compatible URL.
+      - LLM_BASE_URL=${LLM_BASE_URL:-http://ollama:11434/v1}
+      - LLM_MODEL=${LLM_MODEL:-tutor-iot}
+      - LLM_API_KEY=${LLM_API_KEY:-ollama}
+      - TUTOR_MAX_HINT_LEVEL=${TUTOR_MAX_HINT_LEVEL:-3}
+      - TUTOR_RATE_LIMIT_PER_MINUTE=${TUTOR_RATE_LIMIT_PER_MINUTE:-20}
+      - MQTT_ENABLED=${MQTT_ENABLED:-true}
+      - MQTT_HOST=127.0.0.1
+      - MQTT_PORT=1883
+      # ── Velxio (same as docker-compose.yml) ──
+      - DATA_DIR=/app/data
+      - IDF_PATH=/opt/esp-idf
+      - IDF_TOOLS_PATH=/root/.espressif
+      - ARDUINO_ESP32_PATH=/opt/arduino-esp32
+      - IDF_CCACHE_ENABLE=1
+      - CCACHE_DIR=/var/cache/ccache
+      - VELXIO_PERSISTENT_BUILD_DIR=1
+      # Self-hosted training server: no product news fetched from velxio.dev.
+      - VELXIO_NEWS=${VELXIO_NEWS:-off}
+    volumes:
+      - ./data:/app/data
+      - arduino-libs:/root/.arduino15
+      - ccache:/var/cache/ccache
+      - velxio-build:/var/lib/velxio-build
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+
+  # MQTT broker for the IoT cloud lab. Shares makmaliot's network namespace so
+  # the backend reaches it on 127.0.0.1 and simulated ESP32 boards reach it on
+  # 192.168.4.2 (QEMU's host address). Not exposed outside the container.
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: makmaliot-mqtt
+    restart: unless-stopped
+    network_mode: "service:makmaliot"
+    depends_on:
+      - makmaliot
+    volumes:
+      - ./docker/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  # Optional local LLM for the AI tutor. Starts only with `--profile ai`.
+  # Needs the NVIDIA Container Toolkit on the host for GPU access.
+  ollama:
+    image: ollama/ollama:latest
+    container_name: makmaliot-ollama
+    restart: unless-stopped
+    profiles: ["ai"]
+    environment:
+      - OLLAMA_NUM_PARALLEL=${OLLAMA_NUM_PARALLEL:-4}
+      - OLLAMA_MAX_LOADED_MODELS=1
+      - OLLAMA_KEEP_ALIVE=24h
+    volumes:
+      - ollama:/root/.ollama
+      - ./docker/ollama:/makmal:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  arduino-libs:
+  ccache:
+  velxio-build:
+  ollama:

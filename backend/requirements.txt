@@ -26,3 +26,5 @@ wasmtime>=20.0
 # SD image ships as a .zst on the velxio.dev licence endpoint to save
 # ~75% of network transfer.
 zstandard>=0.22.0
+# MakmalIoT: MQTT hub for the IoT cloud lab dashboard (app/makmal/mqtt_hub.py)
+paho-mqtt>=2.0,<3

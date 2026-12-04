@@ -15,6 +15,11 @@ import { NON_DEFAULT_LOCALES } from './i18n/config';
 import { useProRoutes, useProRoutesSettled } from './lib/proRoutes';
 import { triggerSessionCheck } from './lib/proSession';
 import { MessageDialogHost } from './components/ui/MessageDialogHost';
+import { readLocaleCookie } from './i18n/cookie';
+import { localizedPath } from './i18n/path';
+// MakmalIoT: IoT dashboard page + first-visit default language.
+import MakmalDashboardPage from './makmal/MakmalDashboardPage';
+import { MakmalBoot } from './makmal/MakmalBoot';
 import './App.css';
 
 /**
@@ -40,7 +45,8 @@ function RootRoute(): ReactElement | null {
   const proHome = proRoutes.find((r) => r.index);
   if (proHome) return proHome.element;
   if (import.meta.env.VITE_PRO_BUILD && !settled) return null;
-  return <Navigate to="/editor" replace />;
+  // MakmalIoT: keep a returning visitor in the language they last used.
+  return <Navigate to={localizedPath('/editor', readLocaleCookie() ?? 'en')} replace />;
 }
 
 const ROOT_ELEMENT: ReactElement = <RootRoute />;
@@ -57,6 +63,8 @@ const ROUTES: { path: string; element: ReactElement; index?: boolean }[] = [
   { path: 'example/:exampleId', element: <ExampleEditorPage /> },
   // Standalone tool: image to monochrome C byte array for OLED displays.
   { path: 'tools/image-to-code', element: <ImageToCodePage /> },
+  // MakmalIoT: live MQTT data from simulated boards (IoT cloud lab).
+  { path: 'makmal/dashboard', element: <MakmalDashboardPage /> },
   // Everything a VISITOR sees — landing, about, pricing, docs, the SEO
   // simulator landings, version showcases — moved to the pro overlay
   // (registerProRoutes, see pro pages/marketing). The OSS build is the
@@ -102,6 +110,7 @@ function App() {
   return (
     <Router>
       <LocaleSync>
+        <MakmalBoot />
         <Routes>
           {/* Default locale (English) — no URL prefix. */}
           {allRoutes.map((r) =>

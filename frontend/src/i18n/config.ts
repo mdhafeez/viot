@@ -18,6 +18,9 @@ export const LOCALES = [
   "de",
   "ja",
   "ru",
+  // MakmalIoT: Bahasa Melayu. Only the editor UI is translated; pages
+  // without a Malay string fall back to English key by key.
+  "ms",
 ] as const;
 
 export type Locale = (typeof LOCALES)[number];
@@ -59,6 +62,7 @@ export const LOCALE_META: Record<Locale, LocaleMeta> = {
   de: { htmlLang: "de", nativeName: "Deutsch", ogLocale: "de_DE", dir: "ltr" },
   ja: { htmlLang: "ja", nativeName: "日本語", ogLocale: "ja_JP", dir: "ltr" },
   ru: { htmlLang: "ru", nativeName: "Русский", ogLocale: "ru_RU", dir: "ltr" },
+  ms: { htmlLang: "ms", nativeName: "Bahasa Melayu", ogLocale: "ms_MY", dir: "ltr" },
 };
 
 export function isLocale(value: unknown): value is Locale {

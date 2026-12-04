@@ -28,6 +28,7 @@ import enSeo from "./locales/en/seo.json";
 import enSeo2 from "./locales/en/seo2.json";
 import enSeo3 from "./locales/en/seo3.json";
 import enSeo4 from "./locales/en/seo4.json";
+import enMakmal from "./locales/en/makmal.json";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "./config";
 
 /**
@@ -79,7 +80,7 @@ void i18n
     resources: {
       en: {
         common: {
-          ...deepMerge(deepMerge(enCommon, enCommon2), enReleases),
+          ...deepMerge(deepMerge(deepMerge(enCommon, enCommon2), enReleases), enMakmal),
           seo: {
             ...enSeo.seo,
             ...enSeo2.seo,
@@ -141,16 +142,20 @@ export async function loadLocale(locale: Locale): Promise<void> {
     seo2Mod,
     seo3Mod,
     seo4Mod,
+    makmalMod,
   ] = await Promise.all([
     import(`./locales/${locale}/common.json`),
     import(`./locales/${locale}/common2.json`).catch(() => ({ default: {} })),
-    import(`./locales/${locale}/releases.json`),
-    import(`./locales/${locale}/docs.json`),
-    import(`./locales/${locale}/docs2.json`),
+    // MakmalIoT: a locale may ship only the editor UI (ms does), so the
+    // release notes and docs bundles are optional and fall back to English.
+    import(`./locales/${locale}/releases.json`).catch(() => ({ default: {} })),
+    import(`./locales/${locale}/docs.json`).catch(() => ({ default: { docs: {} } })),
+    import(`./locales/${locale}/docs2.json`).catch(() => ({ default: { docs: {} } })),
     import(`./locales/${locale}/seo.json`).catch(() => ({ default: { seo: {} } })),
     import(`./locales/${locale}/seo2.json`).catch(() => ({ default: { seo: {} } })),
     import(`./locales/${locale}/seo3.json`).catch(() => ({ default: { seo: {} } })),
     import(`./locales/${locale}/seo4.json`).catch(() => ({ default: { seo: {} } })),
+    import(`./locales/${locale}/makmal.json`).catch(() => ({ default: {} })),
   ]);
   const docs1Body = (docsMod.default ?? docsMod).docs ?? {};
   const docs2Body = (docs2Mod.default ?? docs2Mod).docs ?? {};
@@ -162,8 +167,11 @@ export async function loadLocale(locale: Locale): Promise<void> {
   };
   const merged = {
     ...deepMerge(
-      deepMerge(commonMod.default ?? commonMod, common2Mod.default ?? common2Mod),
-      releasesMod.default ?? releasesMod,
+      deepMerge(
+        deepMerge(commonMod.default ?? commonMod, common2Mod.default ?? common2Mod),
+        releasesMod.default ?? releasesMod,
+      ),
+      makmalMod.default ?? makmalMod,
     ),
     seo: seoBody,
     docs: { ...docs1Body, ...docs2Body },

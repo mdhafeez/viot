@@ -1,0 +1,91 @@
+{
+  "makmal": {
+    "common": {
+      "close": "Close",
+      "cancel": "Cancel"
+    },
+    "panel": {
+      "title": "MakmalIoT",
+      "launcher": "Lab",
+      "open": "Open MakmalIoT guided labs",
+      "dashboard": "Dashboard",
+      "labsTab": "Guided labs",
+      "tutorTab": "AI Tutor"
+    },
+    "labs": {
+      "intro": "Pick a lab. Each step is checked automatically while you work.",
+      "start": "Start lab",
+      "continue": "Continue",
+      "restart": "Start over",
+      "completed": "Completed",
+      "minutes_one": "about {{count}} minute",
+      "minutes_other": "about {{count}} minutes",
+      "steps": "{{done}}/{{total}} steps",
+      "difficulty": {
+        "beginner": "Beginner",
+        "intermediate": "Intermediate",
+        "advanced": "Advanced"
+      },
+      "confirmLoadTitle": "Start this lab?",
+      "confirmLoad": "The lab's starter project will replace everything in your current workspace (boards, parts, wires and code). Export your project first if you want to keep it.",
+      "loading": "Loading the lab starter project…",
+      "backToList": "All labs",
+      "progressLabel": "Lab steps",
+      "stepOf": "Step {{n}} of {{total}}",
+      "passed": "passed",
+      "notYet": "not yet",
+      "prev": "Back",
+      "next": "Next step",
+      "skip": "Skip for now",
+      "askTutor": "Stuck? Ask the AI Tutor",
+      "mqttOff": "The IoT cloud lab (MQTT) is switched off on this server, so this check cannot pass. Ask your trainer to enable MQTT_ENABLED.",
+      "allDoneTitle": "Lab completed",
+      "allDoneBody": "Well done: every step passed. Go back to the lab list to try the next one."
+    },
+    "tutor": {
+      "levelLabel": "How much help",
+      "level1": "Hint",
+      "level2": "Show where",
+      "level3": "Small example",
+      "levelHint1": "A general hint about the direction to take.",
+      "levelHint2": "Points to the part or line with the problem and explains why.",
+      "levelHint3": "A short example of a similar situation, not the answer itself.",
+      "levelLocked": "Not allowed in this lab",
+      "empty": "Ask about your code, wiring or an error. The tutor sees your current lab step, code, wiring and Serial Monitor output.",
+      "placeholder": "e.g. Why doesn't my LED light up?",
+      "send": "Ask",
+      "stop": "Stop",
+      "clear": "Clear chat",
+      "thinking": "Thinking…",
+      "error": "The AI Tutor could not answer. Please try again or ask your trainer.",
+      "rateLimited": "Too many questions in a short time. Please wait a minute.",
+      "disclaimer": "The AI Tutor runs on this agency's own server and can make mistakes. Check its advice against the lab sheet."
+    },
+    "dashboard": {
+      "title": "IoT Dashboard",
+      "subtitle": "Live data that simulated boards publish to the MakmalIoT MQTT broker (topics starting with makmal/).",
+      "backToEditor": "Back to editor",
+      "brokerConnected": "Broker connected",
+      "brokerDisconnected": "Broker not connected",
+      "mqttDisabled": "MQTT is switched off",
+      "live": "Live",
+      "notLive": "Not live",
+      "brokerForBoards": "In your sketch, use broker address {{address}} port 1883.",
+      "emptyTitle": "No data yet",
+      "emptyBody": "Run an ESP32 sketch that publishes to a topic such as makmal/<your-name>/suhu. Guided lab 3 walks you through it.",
+      "topics": "Topics",
+      "topic": "Topic",
+      "lastValue": "Last value",
+      "count": "Messages",
+      "recent": "Latest messages",
+      "time": "Time",
+      "payload": "Payload",
+      "notNumeric": "Not enough numeric values to draw a chart for this topic yet.",
+      "sendTitle": "Send a command to a board",
+      "sendHint": "Publish a message, for example to makmal/<your-name>/led with payload 1 or 0. The board must subscribe to that topic.",
+      "send": "Send",
+      "sent": "Sent.",
+      "sendFailed": "Could not send:"
+    }
+  }
+}

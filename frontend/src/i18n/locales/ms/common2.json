@@ -1,0 +1,387 @@
+{
+  "editor": {
+    "toolbar": {
+      "languageMode": "Mod bahasa",
+      "compile": {
+        "addBoard": "Tambah board untuk compile",
+        "loading": "Memuatkan…",
+        "loadMicropython": "Muatkan MicroPython",
+        "compile": "Compile (Ctrl+B)"
+      },
+      "run": {
+        "addBoard": "Tambah board untuk run",
+        "runMicropython": "Run MicroPython",
+        "run": "Run (compile automatik jika perlu)",
+        "runActiveOnly": "Run {{name}} sahaja",
+        "options": "Pilihan run",
+        "verifying": "Menyemak litar...",
+        "emptyCircuit": "Tambah board atau komponen untuk run",
+        "digitalRunning": "Simulasi digital sedang berjalan",
+        "resumeDigital": "Sambung semula simulasi digital"
+      },
+      "stop": "Henti",
+      "reset": "Reset",
+      "compileAll": "Compile semua board",
+      "runAll": "Run semua board",
+      "libraries": {
+        "title": "Cari dan pasang library Arduino",
+        "label": "Library"
+      },
+      "import": "Import projek (.vlx Velxio atau .zip Wokwi)",
+      "export": "Export projek semasa sebagai fail .zip",
+      "uploadFirmware": "Upload firmware (.hex, .bin, .elf, .ihex) tanpa compile",
+      "toggleConsole": "Buka/tutup Output Console",
+      "libHint": {
+        "message": "Library tiada? Pasang daripada",
+        "cta": "Library Manager",
+        "dismiss": "Tutup"
+      },
+      "importLabel": "Import projek",
+      "exportVlxLabel": "Export projek (.vlx)",
+      "exportLabel": "Export projek (.zip)",
+      "shareLabel": "Kongsi / Embed",
+      "uploadFirmwareLabel": "Upload firmware",
+      "recordLabel": "Rakam simulasi",
+      "themeToLight": "Tukar ke tema cerah",
+      "themeToDark": "Tukar ke tema gelap",
+      "flash": {
+        "label": "Flash",
+        "title": "Flash ke board sebenar melalui USB",
+        "pick": "Flash board yang mana?",
+        "active": "aktif"
+      }
+    },
+    "fileExplorer": {
+      "workspace": "WORKSPACE",
+      "newWorkspace": "Workspace baharu (pilih templat permulaan)",
+      "confirmNew": {
+        "title": "Mulakan workspace baharu?",
+        "message": "Ini akan mengosongkan semua board, komponen, wayar dan fail. Tindakan ini tidak boleh dibatalkan.",
+        "confirm": "Mula baharu",
+        "cancel": "Batal"
+      },
+      "confirmLoad": {
+        "title": "Muatkan projek?",
+        "message": "Muatkan projek {{type}} ini? Workspace semasa anda akan diganti. Tindakan ini tidak boleh dibatalkan.",
+        "confirm": "Muatkan"
+      },
+      "saveProject": "Simpan projek (Ctrl+S)",
+      "clickToEdit": "klik untuk edit",
+      "collapse": "Kuncupkan",
+      "expand": "Kembangkan",
+      "newFileInBoard": "Fail baharu dalam board ini",
+      "unsavedChanges": "Perubahan belum disimpan",
+      "unsavedSuffix": "belum disimpan",
+      "emptyState": "Tambah board pada kanvas untuk mula menulis kod.",
+      "confirmDelete": "Padam fail ini?",
+      "status": {
+        "running": "Berjalan",
+        "compiled": "Sudah compile",
+        "idle": "Rehat"
+      },
+      "contextMenu": {
+        "rename": "Tukar nama",
+        "delete": "Padam"
+      },
+      "lastSaved": "kali terakhir disimpan",
+      "saving": "menyimpan…",
+      "saved": "disimpan",
+      "saveFailed": "gagal disimpan"
+    },
+    "fileTabs": {
+      "unsavedChanges": "Perubahan belum disimpan",
+      "close": "Tutup",
+      "confirmClose": "Tutup fail yang ada perubahan belum disimpan?",
+      "closeAnyway": "Tutup juga",
+      "cancel": "Batal"
+    },
+    "canvas": {
+      "status": {
+        "running": "Berjalan",
+        "stopped": "Berhenti"
+      },
+      "activeBoard": "Board aktif",
+      "noBoard": "Tiada board",
+      "noBoardHint": "Tiada board pada kanvas. Tambah satu dengan butang Tambah untuk compile dan run kod",
+      "undo": {
+        "label": "Undo",
+        "title": "Undo: {{description}} (Ctrl+Z)",
+        "empty": "Tiada apa untuk di-undo"
+      },
+      "redo": {
+        "label": "Redo",
+        "title": "Redo: {{description}} (Ctrl+Y)",
+        "empty": "Tiada apa untuk di-redo"
+      },
+      "toggleSerialMonitor": "Buka/tutup Serial Monitor",
+      "serial": "Serial",
+      "toggleScope": "Buka/tutup Oscilloscope / Logic Analyzer",
+      "scope": "Scope",
+      "zoomIn": "Zum masuk",
+      "zoomOut": "Zum keluar",
+      "resetView": "Set semula paparan (klik untuk set semula)",
+      "componentCount_one": "{{count}} komponen",
+      "componentCount_other": "{{count}} komponen",
+      "addComponentTitle": "Tambah Komponen",
+      "add": "Tambah",
+      "dismiss": "Tutup",
+      "removeBoard": "Buang board",
+      "wireCount_one": "{{count}} wayar",
+      "wireCount_other": "{{count}} wayar",
+      "removeConfirm": {
+        "boardFallback": "Board",
+        "title": "Buang {{label}}?",
+        "body": "Board ini akan dibuang daripada workspace. Tindakan ini tidak boleh dibatalkan.",
+        "bodyWithWires_one": "Board ini dan {{count}} wayar yang bersambung akan dibuang daripada workspace. Tindakan ini tidak boleh dibatalkan.",
+        "bodyWithWires_other": "Board ini dan {{count}} wayar yang bersambung akan dibuang daripada workspace. Tindakan ini tidak boleh dibatalkan.",
+        "cancel": "Batal",
+        "remove": "Buang"
+      },
+      "boardOptions": "Pilihan Board...",
+      "flashToBoard": "Flash ke board sebenar",
+      "wifiPanel": "Panel WiFi",
+      "addNodeHere": "Tambah node di sini",
+      "probeWire": "Tambah ke scope",
+      "dock": {
+        "sdFiles": "Fail kad SD: upload fail anda, muat turun apa yang ditulis oleh sketch",
+        "settings": "Tetapan board",
+        "rotate": "Putar (R)",
+        "copy": "Salin board (Ctrl+C)",
+        "paste": "Tampal (Ctrl+V)"
+      },
+      "circuitCanvas": "Kanvas litar"
+    },
+    "componentPicker": {
+      "title": "Tambah Komponen",
+      "close": "Tutup",
+      "searchPlaceholder": "Cari komponen...",
+      "clearSearch": "Kosongkan carian",
+      "allComponents": "Semua Komponen",
+      "boards": "Board",
+      "loading": "Memuatkan komponen...",
+      "noResults": "Tiada komponen ditemui",
+      "clearFilters": "Kosongkan penapis",
+      "categoriesTree": "Kategori komponen",
+      "recentlyUsed": "Baru digunakan",
+      "searchResults": "Hasil carian",
+      "searchChip": "Carian"
+    },
+    "libraryManager": {
+      "title": "LIBRARY MANAGER",
+      "searchTab": "Cari",
+      "installedTab": "Dipasang",
+      "filterPlaceholder": "Tapis carian anda...",
+      "searchingFor": "Mencari \"{{query}}\"…",
+      "loadingLibraries": "Memuatkan library…",
+      "noResults": "Tiada library tersedia",
+      "noResultsFor": "Tiada library ditemui untuk \"{{query}}\"",
+      "byAuthor": "oleh {{author}}",
+      "install": "PASANG",
+      "installing": "Memasang...",
+      "uninstall": "NYAHPASANG",
+      "uninstalling": "Menyahpasang...",
+      "loadingInstalled": "Memuatkan library yang dipasang...",
+      "noneInstalled": "Belum ada library dipasang.",
+      "useSearchTab": "Guna tab Cari untuk memasang library."
+    },
+    "installLibs": {
+      "title": "LIBRARY DIPERLUKAN",
+      "installingProgress": "Memasang {{done}} daripada {{total}}…",
+      "allDone": "Semua library berjaya dipasang",
+      "required_one": "Projek ini memerlukan {{count}} library. Pasang supaya boleh compile dengan betul.",
+      "required_other": "Projek ini memerlukan {{count}} library. Pasang supaya boleh compile dengan betul.",
+      "wokwiHosted": "Library dihoskan Wokwi",
+      "pending": "menunggu",
+      "installing": "memasang…",
+      "installed": "dipasang",
+      "errorStatus": "ralat",
+      "close": "Tutup",
+      "skip": "Langkau",
+      "installAll": "Pasang Semua ({{count}})",
+      "installingShort": "Memasang…"
+    },
+    "shell": {
+      "code": "Kod",
+      "both": "Kedua-dua",
+      "circuit": "Litar",
+      "showExplorer": "Tunjuk file explorer",
+      "hideExplorer": "Sembunyi file explorer",
+      "viewMode": "Mod paparan",
+      "dragResize": "Seret untuk ubah saiz"
+    },
+    "oscilloscope": {
+      "title": "Oscilloscope",
+      "addChannelTitle": "Tambah channel pin",
+      "addChannel": "Tambah Channel",
+      "timeDiv": "Masa/div:",
+      "pauseTitle": "Jeda rakaman",
+      "resumeTitle": "Sambung rakaman",
+      "pause": "Jeda",
+      "run": "Run",
+      "clearTitle": "Kosongkan semua sampel",
+      "clear": "Kosongkan",
+      "noChannels": "Tiada channel ditambah.",
+      "noChannelsHint": "Klik \"+ Tambah Channel\" untuk memantau pin.",
+      "noData": "tiada data",
+      "auto": "Auto"
+    },
+    "componentProps": {
+      "close": "Tutup",
+      "tapToConnect": "Ketik pin untuk sambung:",
+      "tapToWire": "Ketik pin untuk sambung wayar:",
+      "pinRoles": "Peranan Pin:",
+      "arduinoPin": "Pin Arduino:",
+      "confirmDelete": "Padam {{name}}?",
+      "confirmDeleteTitle": "Sahkan padam",
+      "deleteTitle": "Padam komponen",
+      "rotate90": "Putar 90°",
+      "rotate": "Putar",
+      "delete": "Padam",
+      "cancel": "Batal",
+      "keyboardKey": "Kawalan papan kekunci",
+      "assignKey": "Klik, kemudian tekan satu kekunci",
+      "pressAKey": "Tekan kekunci sekarang (Esc untuk batal)",
+      "keyboardHint": "Semasa simulasi berjalan, menekan kekunci ini akan menekan butang.",
+      "clearKey": "Buang kekunci",
+      "keyInUse": "Kekunci ini juga digunakan untuk butang lain. Kedua-duanya akan ditekan serentak."
+    },
+    "selectionBar": {
+      "label": "Tindakan pilihan",
+      "rotate90": "Putar 90°",
+      "rotate": "Putar",
+      "delete": "Padam",
+      "deselect": "Nyahpilih",
+      "changeColor": "Tukar warna",
+      "deleteKind": {
+        "wire": "Padam wayar",
+        "component": "Padam komponen",
+        "board": "Padam board"
+      }
+    },
+    "console": {
+      "title": "Output",
+      "errorCount_one": "{{count}} ralat",
+      "errorCount_other": "{{count}} ralat",
+      "warningCount_one": "{{count}} amaran",
+      "warningCount_other": "{{count}} amaran",
+      "filterAll": "Semua",
+      "filterErrors": "Ralat",
+      "filterWarnings": "Amaran",
+      "auto": "Auto",
+      "clear": "Kosongkan output",
+      "close": "Tutup",
+      "empty": "Belum ada output compile. Klik Compile untuk mula."
+    },
+    "compileProgress": {
+      "compiling": "Compile {{board}}...",
+      "compilingBoards_one": "Compile {{count}} board...",
+      "compilingBoards_other": "Compile {{count}} board...",
+      "queued": "Menunggu giliran build...",
+      "queuedHint": "Build anda dalam giliran. Ia akan bermula secara automatik dan tidak akan dibatalkan.",
+      "preparing": "Menyediakan build...",
+      "done": "Berjaya compile",
+      "failed": "Build gagal",
+      "serverLoad": "Beban server build",
+      "load": {
+        "low": "Lengang",
+        "moderate": "Sederhana",
+        "high": "Sibuk",
+        "peak": "Sangat sibuk"
+      },
+      "priority": "Build keutamaan",
+      "showOutput": "Tunjuk output",
+      "hide": "Sembunyi (build terus berjalan)"
+    },
+    "newProject": {
+      "title": "Mulakan projek baharu",
+      "subtitle": "Pilih workspace kosong atau board dengan contoh Blink yang sedia untuk di-run. Ini akan menggantikan semua dalam workspace semasa.",
+      "blankTitle": "Projek kosong",
+      "blankDesc": "Workspace kosong. Tambah board dan komponen anda sendiri",
+      "cancel": "Batal"
+    },
+    "boardPicker": {
+      "title": "Tambah Board"
+    },
+    "pinPicker": {
+      "close": "Tutup",
+      "filterPins": "Tapis pin…",
+      "noMatch": "Tiada pin sepadan.",
+      "rotate": "Putar",
+      "delete": "Padam"
+    },
+    "sensorPanel": {
+      "close": "Tutup"
+    },
+    "serial": {
+      "title": "Serial Monitor",
+      "addBoard": "Tambah board untuk memulakan Serial Monitor.",
+      "autoscroll": "Autoscroll",
+      "clearTitle": "Kosongkan output board ini",
+      "clear": "Kosongkan",
+      "send": "Hantar",
+      "iotGatewayTitle": "Klik untuk buka melalui IoT Gateway",
+      "openIotGateway": "Buka IoT Gateway",
+      "waitingData": "Menunggu data serial...",
+      "startSim": "Mulakan simulasi untuk melihat output serial.",
+      "placeholderText": "Taip mesej untuk dihantar...",
+      "placeholderPython": "Taip ungkapan Python... (Ctrl+C untuk henti)",
+      "lineEnd": {
+        "none": "Tiada akhiran baris",
+        "nl": "Baris baharu (NL)",
+        "cr": "Carriage return (CR)",
+        "both": "NL & CR"
+      }
+    },
+    "format": {
+      "failed": "Tidak dapat memformat fail"
+    },
+    "menu": {
+      "file": "Fail",
+      "edit": "Edit",
+      "view": "Paparan",
+      "language": "Bahasa",
+      "account": "Akaun",
+      "help": "Bantuan",
+      "newProject": "Workspace baharu",
+      "newFile": "Fail baharu",
+      "open": "Buka projek…",
+      "save": "Simpan projek",
+      "undo": "Undo",
+      "redo": "Redo",
+      "formatDocument": "Format dokumen",
+      "centerView": "Tengahkan paparan kanvas",
+      "toggleExplorer": "File Explorer",
+      "toggleConsole": "Output Console",
+      "toggleScope": "Oscilloscope / Logic Analyzer",
+      "home": "Laman Utama",
+      "about": "Perihal Velxio",
+      "discord": "Komuniti Discord",
+      "github": "Repositori GitHub",
+      "compile": "Compile",
+      "run": "Run",
+      "hideExplorer": "Sembunyi file explorer",
+      "showExplorer": "Tunjuk file explorer",
+      "appearance": "Penampilan",
+      "themeDark": "Gelap",
+      "themeLight": "Cerah",
+      "themeSystem": "Ikut sistem",
+      "cut": "Potong",
+      "copy": "Salin",
+      "paste": "Tampal",
+      "find": "Cari",
+      "replace": "Ganti"
+    },
+    "inspector": {
+      "propertiesTab": "Ciri-ciri",
+      "datasheetTab": "Datasheet",
+      "examplesTitle": "Projek contoh",
+      "productPage": "Halaman produk",
+      "datasheetPage": "Spesifikasi",
+      "sensorValues": "Nilai sensor",
+      "sensorValuesHint": "Nilai sensor apabila simulasi bermula, dan nilai yang dikembalikan oleh Reset. Menyeret slider semasa run tidak mengubah nilai ini.",
+      "valueComma": "Guna titik untuk perpuluhan (4.7k, bukan 4,7k).",
+      "valueInvalid": "Bukan nilai yang sah: tulis contohnya 4.7k, 4k7, 100n atau 1M.",
+      "valueSimulatesAs": "Disimulasikan sebagai"
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "header": {
+    "skipToContent": "Langkau ke kandungan",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu",
+    "nav": {
+      "home": "Laman Utama",
+      "documentation": "Dokumentasi",
+      "examples": "Contoh",
+      "editor": "Editor",
+      "about": "Perihal",
+      "pricing": "Harga",
+      "blog": "Blog",
+      "github": "GitHub",
+      "discord": "Discord",
+      "classroom": "Untuk sekolah"
+    },
+    "auth": {
+      "signIn": "Log masuk",
+      "signUp": "Daftar",
+      "myProjects": "Projek saya",
+      "signOut": "Log keluar"
+    },
+    "language": "Bahasa",
+    "search": "Cari",
+    "shareProject": "Kongsi projek"
+  },
+  "footer": {
+    "about": "MakmalIoT ialah platform latihan IoT berasaskan Velxio, simulator litar dan microcontroller sumber terbuka yang berjalan sepenuhnya dalam browser. Arduino, ESP32, RP2040 dan ATtiny85, dengan simulasi analog setepat SPICE. AGPLv3."
+  },
+  "editor": {
+    "share": {
+      "updateFailed": "Tidak dapat mengemas kini keterlihatan. Sila cuba lagi.",
+      "visibility": {
+        "publicLabel": "Awam",
+        "publicHint": "Sesiapa sahaja boleh menemui projek ini.",
+        "unlistedLabel": "Tidak tersenarai",
+        "unlistedHint": "Tersembunyi daripada carian dan galeri. Hanya boleh dibuka melalui pautan kongsi.",
+        "privateLabel": "Peribadi",
+        "privateHint": "Hanya anda boleh melihat projek ini."
+      }
+    }
+  },
+  "examples": {
+    "heading": "Projek Pilihan",
+    "subtitle": "Terokai dan jalankan projek contoh, disusun mengikut board",
+    "searchPlaceholder": "Cari contoh: cuba 'esp32 oled', 'blink', 'dht'…",
+    "searchLabel": "Cari contoh",
+    "clearSearch": "Kosongkan carian",
+    "clear": "Kosongkan",
+    "matchCount_one": "{{count}} padanan",
+    "matchCount_other": "{{count}} padanan",
+    "filters": {
+      "categoryLabel": "Kategori:",
+      "difficultyLabel": "Tahap:",
+      "category": {
+        "all": "Semua",
+        "basics": "Asas",
+        "sensors": "Sensor",
+        "displays": "Paparan",
+        "communication": "Komunikasi",
+        "games": "Permainan",
+        "robotics": "Robotik",
+        "circuits": "Litar"
+      },
+      "difficulty": {
+        "all": "Semua",
+        "beginner": "Permulaan",
+        "intermediate": "Pertengahan",
+        "advanced": "Lanjutan"
+      }
+    },
+    "copyLink": "Salin pautan untuk dikongsi",
+    "empty": "Tiada contoh ditemui dengan penapis yang dipilih",
+    "emptyForQuery": "Tiada contoh ditemui untuk \"{{query}}\" dengan penapis yang dipilih",
+    "resetFilters": "Set semula penapis",
+    "installing": "Memasang library ({{done}}/{{total}})",
+    "loadingExample": "Memuatkan contoh...",
+    "notFound": "Contoh \"{{id}}\" tidak ditemui.",
+    "browseAll": "Lihat semua contoh"
+  },
+  "news": {
+    "kicker": "Apa yang baharu",
+    "readMore": "Baca lagi",
+    "gotIt": "Faham",
+    "close": "Tutup"
+  },
+  "starBanner": {
+    "ariaLabel": "Beri bintang kepada Velxio di GitHub",
+    "title": "Suka menggunakan platform ini?",
+    "body": "MakmalIoT dibina atas Velxio. Satu ⭐ di GitHub membantu lebih ramai developer menemui projek asalnya.",
+    "title2": "Boleh bantu sedikit?",
+    "body2": "Velxio percuma dan sumber terbuka. Bintang di GitHub ialah cara paling mudah untuk menyokongnya.",
+    "cta": "Beri bintang di GitHub",
+    "dismiss": "Tutup"
+  }
+}
