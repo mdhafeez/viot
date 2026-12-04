@@ -1,6 +1,6 @@
 # Velxio: Arduino & Embedded Board Emulator
 
-> **SirkitLab fork.** This repository adds a Bahasa Melayu interface, guided labs with auto-check, an IoT cloud lab (MQTT + dashboard) and an optional local-LLM AI tutor on top of Velxio. See [MAKMALIOT.md](MAKMALIOT.md) to run it.
+> **SirkitLab fork.** This repository adds a Bahasa Melayu interface, guided labs with auto-check, an IoT cloud lab (MQTT + dashboard) and an optional local-LLM AI tutor on top of Velxio. See [SIRKITLAB.md](SIRKITLAB.md) to run it.
 
 
 **Live at [velxio.dev](https://velxio.dev)**

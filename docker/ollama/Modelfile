@@ -1,15 +1,15 @@
-# MakmalIoT AI tutor model for Ollama (optional feature).
+# SirkitLab AI tutor model for Ollama (optional feature).
 #
 # Create it once, after `ollama pull` of the base model:
-#   docker compose -f docker-compose.makmal.yml --profile ai exec ollama \
+#   docker compose -f docker-compose.sirkitlab.yml --profile ai exec ollama \
 #     ollama create tutor-iot -f /makmal/Modelfile
 #
-# Pick the base model that fits your GPU memory (see MAKMALIOT.md):
+# Pick the base model that fits your GPU memory (see SIRKITLAB.md):
 #   8 GB  -> granite4.2:8b      16 GB -> gemma4:12b or gpt-oss:20b
 #   24 GB -> qwen3.8:27b (recommended)
 #
 # The tutor's rules (Malay replies, hints not answers, hint levels) are sent
-# by the MakmalIoT backend with every question (backend/app/makmal/tutor.py),
+# by the SirkitLab backend with every question (backend/app/makmal/tutor.py),
 # so they stay the same whichever model you choose. This file only sets the
 # base model and sampling parameters.
 FROM qwen3.8:27b

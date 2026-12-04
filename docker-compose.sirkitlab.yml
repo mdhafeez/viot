@@ -1,23 +1,23 @@
-# MakmalIoT: Velxio + guided labs + IoT cloud lab (MQTT) + optional AI tutor.
+# SirkitLab: Velxio + guided labs + IoT cloud lab (MQTT) + optional AI tutor.
 #
 # Without AI (no GPU needed):
-#   docker compose -f docker-compose.makmal.yml up -d --build
+#   docker compose -f docker-compose.sirkitlab.yml up -d --build
 #
 # With the optional AI tutor on this machine's GPU:
 #   set AI_TUTOR_ENABLED=true in .env, then
-#   docker compose -f docker-compose.makmal.yml --profile ai up -d --build
+#   docker compose -f docker-compose.sirkitlab.yml --profile ai up -d --build
 #
 # Open http://<server>:3080  (dashboard: /ms/makmal/dashboard)
-# Full guide: MAKMALIOT.md
+# Full guide: SIRKITLAB.md
 services:
-  makmaliot:
+  sirkitlab:
     build:
       context: .
-      dockerfile: Dockerfile.makmal
+      dockerfile: Dockerfile.sirkitlab
       args:
         VELXIO_BASE_IMAGE: ${VELXIO_BASE_IMAGE:-ghcr.io/davidmonterocrespo24/velxio:master}
-    image: makmaliot:latest
-    container_name: makmaliot
+    image: sirkitlab:latest
+    container_name: sirkitlab
     restart: unless-stopped
     ports:
       - "${MAKMAL_PORT:-3080}:80"
@@ -25,7 +25,7 @@ services:
       - path: ./.env
         required: false
     environment:
-      # ── MakmalIoT ──
+      # ── SirkitLab ──
       - MAKMAL_DEFAULT_LOCALE=${MAKMAL_DEFAULT_LOCALE:-ms}
       - AI_TUTOR_ENABLED=${AI_TUTOR_ENABLED:-false}
       # Ollama in this compose file (profile "ai"), or any OpenAI-compatible URL.
@@ -59,16 +59,16 @@ services:
       retries: 3
       start_period: 90s
 
-  # MQTT broker for the IoT cloud lab. Shares makmaliot's network namespace so
+  # MQTT broker for the IoT cloud lab. Shares sirkitlab's network namespace so
   # the backend reaches it on 127.0.0.1 and simulated ESP32 boards reach it on
   # 192.168.4.2 (QEMU's host address). Not exposed outside the container.
   mosquitto:
     image: eclipse-mosquitto:2
-    container_name: makmaliot-mqtt
+    container_name: sirkitlab-mqtt
     restart: unless-stopped
-    network_mode: "service:makmaliot"
+    network_mode: "service:sirkitlab"
     depends_on:
-      - makmaliot
+      - sirkitlab
     volumes:
       - ./docker/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
 
@@ -76,7 +76,7 @@ services:
   # Needs the NVIDIA Container Toolkit on the host for GPU access.
   ollama:
     image: ollama/ollama:latest
-    container_name: makmaliot-ollama
+    container_name: sirkitlab-ollama
     restart: unless-stopped
     profiles: ["ai"]
     environment:

@@ -32,7 +32,7 @@ class MakmalSettings(BaseSettings):
     # ── IoT cloud lab (MQTT) ─────────────────────────────────────────────
     MQTT_ENABLED: bool = True
     # The broker runs in the same network namespace as this container (see
-    # docker-compose.makmal.yml), so loopback reaches it. Simulated ESP32
+    # docker-compose.sirkitlab.yml), so loopback reaches it. Simulated ESP32
     # boards reach the same broker at 192.168.4.2 (the QEMU slirp host alias).
     MQTT_HOST: str = "127.0.0.1"
     MQTT_PORT: int = 1883

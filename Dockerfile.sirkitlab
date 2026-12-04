@@ -1,13 +1,13 @@
-# MakmalIoT image: Velxio's published image + the MakmalIoT layer.
+# SirkitLab image: Velxio's published image + the SirkitLab layer.
 #
 # Building Velxio from scratch (Dockerfile.standalone) needs the QEMU ESP32
 # libraries, which come from a velxio.dev licence key or a source build.
 # This file avoids that: it starts FROM the image Velxio already publishes
-# (QEMU, ESP-IDF, arduino-cli included) and replaces only the parts MakmalIoT
+# (QEMU, ESP-IDF, arduino-cli included) and replaces only the parts SirkitLab
 # changes: the backend app code, the nginx config and the frontend.
 #
 # Keep VELXIO_BASE_IMAGE in step with the upstream commit this fork is based
-# on (see MAKMALIOT.md, "Keeping up with Velxio").
+# on (see SIRKITLAB.md, "Keeping up with Velxio").
 ARG VELXIO_BASE_IMAGE=ghcr.io/davidmonterocrespo24/velxio:master
 
 # ---- Stage 1: build the frontend (same steps as Dockerfile.standalone) ----
@@ -21,7 +21,7 @@ RUN npm install -g npm@11 --no-audit --no-fund \
  && npm install --include=optional \
  && npm run build:docker
 
-# ---- Stage 2: Velxio runtime + MakmalIoT backend and frontend ----
+# ---- Stage 2: Velxio runtime + SirkitLab backend and frontend ----
 FROM ${VELXIO_BASE_IMAGE}
 WORKDIR /app
 
@@ -39,7 +39,7 @@ COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 RUN rm -rf /usr/share/nginx/html/*
 COPY --from=frontend-builder /app/frontend/dist /usr/share/nginx/html
 
-# MakmalIoT defaults; override in .env or docker-compose.makmal.yml.
+# SirkitLab defaults; override in .env or docker-compose.sirkitlab.yml.
 ENV MAKMAL_DEFAULT_LOCALE=ms \
     AI_TUTOR_ENABLED=false \
     MQTT_ENABLED=true \

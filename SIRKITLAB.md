@@ -23,16 +23,16 @@ Requirements: a Linux server with Docker 23+ and Docker Compose, 4 CPU cores,
 build downloads several GB.
 
 ```bash
-git clone https://github.com/mdhafeez/viot.git makmaliot
-cd makmaliot
+git clone https://github.com/mdhafeez/viot.git sirkitlab
+cd sirkitlab
 cp .env.example .env            # edit if needed (see section 3)
-docker compose -f docker-compose.makmal.yml up -d --build
+docker compose -f docker-compose.sirkitlab.yml up -d --build
 ```
 
 Open `http://<server-ip>:3080`. First-time visitors land in Bahasa Melayu.
 Click the **Makmal** tab on the right edge of the editor to start a lab.
 
-`Dockerfile.makmal` builds on Velxio's published image
+`Dockerfile.sirkitlab` builds on Velxio's published image
 (`ghcr.io/davidmonterocrespo24/velxio:master`), which already contains the
 QEMU libraries for ESP32 emulation. That is why no Velxio licence key is
 needed. If your network blocks `ghcr.io`, pull the image on another machine,
@@ -140,23 +140,23 @@ Check with `nvidia-smi`.
 2. Start everything, including Ollama:
 
    ```bash
-   docker compose -f docker-compose.makmal.yml --profile ai up -d --build
+   docker compose -f docker-compose.sirkitlab.yml --profile ai up -d --build
    ```
 
 3. Download the base model, then create the tutor model. If you chose another
    model in 4.1, edit the `FROM` line in `docker/ollama/Modelfile` first.
 
    ```bash
-   docker compose -f docker-compose.makmal.yml --profile ai exec ollama ollama pull qwen3.8:27b
-   docker compose -f docker-compose.makmal.yml --profile ai exec ollama ollama create tutor-iot -f /makmal/Modelfile
+   docker compose -f docker-compose.sirkitlab.yml --profile ai exec ollama ollama pull qwen3.8:27b
+   docker compose -f docker-compose.sirkitlab.yml --profile ai exec ollama ollama create tutor-iot -f /makmal/Modelfile
    ```
 
 4. Check that it answers in Malay and runs on the GPU:
 
    ```bash
-   docker compose -f docker-compose.makmal.yml --profile ai exec ollama \
+   docker compose -f docker-compose.sirkitlab.yml --profile ai exec ollama \
      ollama run tutor-iot "Terangkan fungsi pin GPIO pada ESP32 dalam 3 ayat."
-   docker compose -f docker-compose.makmal.yml --profile ai exec ollama ollama ps
+   docker compose -f docker-compose.sirkitlab.yml --profile ai exec ollama ollama ps
    ```
 
    The `PROCESSOR` column should show **100% GPU**. If it shows CPU, use a
@@ -196,7 +196,7 @@ Check with `nvidia-smi`.
    server:
 
    ```bash
-   sudo ufw allow from <makmaliot-server-ip> to any port 11434
+   sudo ufw allow from <sirkitlab-server-ip> to any port 11434
    sudo ufw deny 11434
    ```
 
@@ -209,7 +209,7 @@ Check with `nvidia-smi`.
    ```
 
    ```bash
-   docker compose -f docker-compose.makmal.yml up -d
+   docker compose -f docker-compose.sirkitlab.yml up -d
    ```
 
 ### 4.4 Option C: vLLM with the Malay-tuned model
@@ -259,7 +259,7 @@ The server uses the lowest of the learner's choice, the lab's limit and
 
 ## 5. The IoT cloud lab (MQTT)
 
-`docker-compose.makmal.yml` runs Eclipse Mosquitto inside the `makmaliot`
+`docker-compose.sirkitlab.yml` runs Eclipse Mosquitto inside the `sirkitlab`
 container's network. Nothing outside the container can reach it.
 
 - The backend's hub subscribes to `makmal/#` on `127.0.0.1:1883` and keeps
