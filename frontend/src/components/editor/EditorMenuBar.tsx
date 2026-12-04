@@ -61,16 +61,8 @@ type Item =
   | { kind: 'link'; href: string; label: string }
   | { kind: 'separator' };
 
-// Same links the desktop app's Help menu opens (pro/desktop menu.rs) — the
-// web editor mirrors that structure so both feel like one product. They
-// replace the marketing nav this header no longer shows, opening in a new
-// tab so the editor (and any unsaved work) stays put.
-const GITHUB_URL = 'https://github.com/davidmonterocrespo24/velxio';
-const DISCORD_URL = 'https://discord.gg/3mARjJrh4E';
-// In the OSS build the marketing pages live on velxio.dev, not in this app
-// (the overlay registers them only in pro builds) — link absolute, exactly
-// like the desktop app's Help menu does.
-const SITE = import.meta.env.VITE_PRO_BUILD ? '' : 'https://velxio.dev';
+// MakmalIoT INTAN: the Help menu links only to this platform's own pages
+// (examples, About, source code), so the upstream URLs are not needed here.
 
 export const EditorMenuBar: React.FC = () => {
   const { t } = useTranslation();
@@ -207,15 +199,12 @@ export const EditorMenuBar: React.FC = () => {
       label: t('news.kicker', "What's new"),
       optional: true,
     },
-    // MakmalIoT INTAN: own About page and source link (AGPLv3), then the
-    // upstream project's docs and community. No pricing or blog links.
+    // MakmalIoT INTAN: examples, the About page (credits and AGPLv3 notice)
+    // and the source code link (AGPLv3 section 13). Keep the last two.
+    { kind: 'link', href: localizedPath('/examples', currentLocale), label: t('header.nav.examples', 'Examples') },
+    { kind: 'separator' },
     { kind: 'link', href: localizedPath('/makmal/perihal', currentLocale), label: t('makmal.brand.aboutMenu', 'About MakmalIoT INTAN') },
     { kind: 'link', href: BRAND.sourceUrl, label: t('makmal.brand.sourceCode', 'Source code') },
-    { kind: 'link', href: '/examples', label: t('header.nav.examples', 'Examples') },
-    { kind: 'separator' },
-    { kind: 'link', href: `${SITE}/docs`, label: t('makmal.brand.velxioDocs', 'Velxio documentation') },
-    { kind: 'link', href: GITHUB_URL, label: t('makmal.brand.velxioRepo', 'Velxio (original project)') },
-    { kind: 'link', href: DISCORD_URL, label: t('editor.menu.discord', 'Discord Community') },
   ];
 
   // Undo/redo render specially above (live canvas history state); the rest

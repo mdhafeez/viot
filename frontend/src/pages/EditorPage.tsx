@@ -18,6 +18,8 @@ import { CompileProgressCard } from '../components/editor/CompileProgressCard';
 import { SimulatorCanvas } from '../components/simulator/SimulatorCanvas';
 import { SerialMonitor } from '../components/simulator/SerialMonitor';
 import { MakmalPanel } from '../makmal/MakmalPanel';
+
+const MAKMAL_SHOW_STAR_BANNER = false;
 import { Oscilloscope } from '../components/simulator/Oscilloscope';
 import { tradeHeight } from '../utils/panelSplit';
 import { AppHeader } from '../components/layout/AppHeader';
@@ -880,7 +882,8 @@ export const EditorPage: React.FC = () => {
         </div>
       </div>
 
-      {showStarBanner && (
+      {/* MakmalIoT INTAN: the upstream "star us on GitHub" prompt is switched off. */}
+      {MAKMAL_SHOW_STAR_BANNER && showStarBanner && (
         <GitHubStarBanner
           onClose={handleDismissStarBanner}
           onStarClick={handleStarClick}

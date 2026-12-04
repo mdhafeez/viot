@@ -48,19 +48,6 @@ export default function MakmalAboutPage() {
         </section>
 
         <section className="mk-card">
-          <h2>{t('makmal.about.creditsTitle')}</h2>
-          <p>
-            {t('makmal.about.credits1')}{' '}
-            <a href={BRAND.upstream.url} target="_blank" rel="noopener noreferrer">
-              {BRAND.upstream.name}
-            </a>
-            , {BRAND.upstream.copyright}. {t('makmal.about.credits2')}
-          </p>
-          <p>{t('makmal.about.credits3')}</p>
-          <p className="mk-muted">{t('makmal.about.trademark')}</p>
-        </section>
-
-        <section className="mk-card">
           <h2>{t('makmal.about.licenceTitle')}</h2>
           <p>
             {t('makmal.about.licence1')}{' '}
@@ -73,6 +60,14 @@ export default function MakmalAboutPage() {
             <a className="mk-btn mk-btn--primary" href={BRAND.sourceUrl} target="_blank" rel="noopener noreferrer">
               {t('makmal.about.getSource')}
             </a>
+          </p>
+          {/* Required by the licence: keep the upstream copyright notice. */}
+          <p className="mk-muted">
+            {t('makmal.about.credits1')}{' '}
+            <a href={BRAND.upstream.url} target="_blank" rel="noopener noreferrer">
+              {BRAND.upstream.name}
+            </a>
+            , {BRAND.upstream.copyright}. {t('makmal.about.credits2')}
           </p>
           <p className="mk-muted">{t('makmal.about.warranty')}</p>
         </section>

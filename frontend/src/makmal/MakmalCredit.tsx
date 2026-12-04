@@ -1,6 +1,7 @@
 /**
- * The short licence and credit line (AGPLv3 Appropriate Legal Notices):
- * built on Velxio, AGPLv3, link to source code and to the About page.
+ * Footer links under the lab panel and dashboard: source code (AGPLv3
+ * section 13) and the About page, which carries the licence notice and the
+ * upstream copyright credit. Keep both links.
  */
 
 import { useTranslation } from 'react-i18next';
@@ -13,15 +14,11 @@ export function MakmalCredit({ className = 'mk-credit' }: { className?: string }
   const href = useLocalizedHref();
   return (
     <p className={className}>
-      {t('makmal.brand.builtOn')}{' '}
-      <a href={BRAND.upstream.url} target="_blank" rel="noopener noreferrer">
-        {BRAND.upstream.name}
-      </a>{' '}
-      · AGPLv3 ·{' '}
+      {BRAND.name} ·{' '}
       <a href={BRAND.sourceUrl} target="_blank" rel="noopener noreferrer">
         {t('makmal.brand.sourceCode')}
       </a>{' '}
-      · <Link to={href('/makmal/perihal')}>{t('makmal.brand.about')}</Link>
+      · <Link to={href('/makmal/perihal')}>{t('makmal.brand.aboutAndLicence')}</Link>
     </p>
   );
 }

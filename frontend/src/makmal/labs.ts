@@ -204,13 +204,13 @@ const dht22: Lab = {
 
 // ── Lab 3: ESP32 ke IoT cloud lab (MQTT) ────────────────────────────────
 const LAB3_STARTER = `// Makmal 3: ESP32 hantar data ke papan pemuka (MQTT)
-// ESP32 menyertai WiFi simulasi "Velxio-GUEST", kemudian menghantar suhu
+// ESP32 menyertai WiFi simulasi "MakmalIoT-WiFi", kemudian menghantar suhu
 // ke broker MQTT MakmalIoT setiap 3 saat. Data dipaparkan di Papan Pemuka.
 
 #include <WiFi.h>
 #include <PubSubClient.h>
 
-const char* WIFI_SSID = "Velxio-GUEST";   // AP terbuka dalam simulator
+const char* WIFI_SSID = "MakmalIoT-WiFi";   // rangkaian terbuka dalam simulator
 
 // TODO 1: isi alamat broker MakmalIoT (lihat langkah makmal)
 const char* MQTT_BROKER = "";
@@ -224,7 +224,7 @@ PubSubClient mqtt(net);
 String topic;
 
 void connectWiFi() {
-  Serial.printf("WiFi: menyertai %s ...\\n", WIFI_SSID);
+  Serial.println("WiFi: menyambung ...");
   WiFi.mode(WIFI_STA);
   WiFi.begin(WIFI_SSID);
   while (WiFi.status() != WL_CONNECTED) {

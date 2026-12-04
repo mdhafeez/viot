@@ -331,19 +331,30 @@ on wide screens (1680 px and up) so the editor toolbar never wraps.
 Before using the INTAN name and logo publicly, get approval from INTAN's
 corporate communications unit.
 
-**Keep these, they are licence obligations (AGPLv3):**
+**What users see.** The platform presents as INTAN's own: the header, panel,
+dashboard, Help menu, tab titles and example texts show MakmalIoT INTAN and
+never the upstream project's name. The upstream "star us on GitHub" prompt is
+switched off (`MAKMAL_SHOW_STAR_BANNER` in `EditorPage.tsx`). Labs name the
+simulator's WiFi `MakmalIoT-WiFi`, an alias of its built-in guest network.
+Upstream example sketches still use the network's real name, `Velxio-GUEST`.
+
+**What must stay (AGPLv3 obligations):**
 
 - The About page (`/makmal/perihal`), reachable from **Bantuan > Perihal
-  MakmalIoT INTAN**, with the credits, licence notice and no-warranty text.
-- The "Kod sumber" link, pointing at the public repository this server runs.
-- The credit line "Dibina berasaskan Velxio · AGPLv3" under the lab panel and
-  dashboard.
-- `LICENSE`, `COMMERCIAL_LICENSE.md` and `docs/THIRD_PARTY.md` in the repository.
+  MakmalIoT INTAN**, with the licence notice, the no-warranty text and the
+  upstream copyright line ("Velxio, Copyright (C) 2025 David Montero Crespo").
+  This is the only place the upstream name appears, and it may not be removed.
+- The "Kod sumber" link (Help menu, About page, panel footer), pointing at
+  the public repository this server runs.
+- `LICENSE`, `COMMERCIAL_LICENSE.md`, `docs/THIRD_PARTY.md` and the copyright
+  headers in the source files.
 
-Velxio's `COMMERCIAL_LICENSE.md` lists "white-labeling or rebranding Velxio
-for clients" as needing a commercial licence. INTAN uses this for its own
-training and keeps the source public, which is the AGPLv3 route; still, write
-to the developer (davidmonterocrespo24@gmail.com) to confirm in writing.
+INTAN may present the platform as its own product and own the copyright of
+its changes; it may not claim authorship of the original code. Velxio's
+`COMMERCIAL_LICENSE.md` lists "white-labeling or rebranding Velxio for
+clients" as needing a commercial licence. INTAN uses this for its own training
+and keeps the source public, which is the AGPLv3 route; still, write to the
+developer (davidmonterocrespo24@gmail.com) to confirm in writing.
 
 ---
 

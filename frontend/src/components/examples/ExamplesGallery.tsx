@@ -26,6 +26,7 @@ import { parseSearchQuery, scoreSearch } from '../../utils/searchMatch';
 import { exampleSearchFields } from '../../utils/exampleSearch';
 import { ExampleThumbnail } from './ExampleThumbnail';
 import './ExamplesGallery.css';
+import { brandText } from '../../makmal/brand';
 
 interface ExamplesGalleryProps {
   onLoadExample: (example: ExampleProject) => void;
@@ -532,8 +533,8 @@ export const ExamplesGallery: React.FC<ExamplesGalleryProps> = ({ onLoadExample 
                 />
               </div>
               <div className="example-info">
-                <h3 className="example-title">{example.title}</h3>
-                <p className="example-description">{example.description}</p>
+                <h3 className="example-title">{brandText(example.title)}</h3>
+                <p className="example-description">{brandText(example.description)}</p>
                 <div className="example-meta">
                   <span
                     className="example-difficulty"

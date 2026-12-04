@@ -36,5 +36,13 @@ export const BRAND = {
 
 /** Put the platform name where an upstream page title says "Velxio". */
 export function brandTitle(title: string): string {
-  return title.replace(/\bVelxio\b/g, BRAND.name);
+  return title.replace(/\bVelxio\b(?!-)/g, BRAND.name);
+}
+
+/**
+ * Same for upstream text shown on screen (example titles and descriptions).
+ * "Velxio-GUEST" is kept: it is the real WiFi name inside the simulator.
+ */
+export function brandText(text: string): string {
+  return text.replace(/\bVelxio\b(?!-)/g, BRAND.shortName);
 }

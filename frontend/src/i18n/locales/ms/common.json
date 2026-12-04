@@ -26,7 +26,7 @@
     "shareProject": "Kongsi projek"
   },
   "footer": {
-    "about": "MakmalIoT INTAN ialah platform latihan IoT Institut Tadbiran Awam Negara, dibina berasaskan Velxio, simulator litar dan microcontroller sumber terbuka. Arduino, ESP32, RP2040 dan ATtiny85, dengan simulasi analog setepat SPICE. AGPLv3."
+    "about": "MakmalIoT INTAN ialah platform latihan IoT Institut Tadbiran Awam Negara (INTAN): simulator litar dan microcontroller dalam browser untuk Arduino, ESP32, RP2040 dan ATtiny85. Perisian sumber terbuka, AGPLv3."
   },
   "editor": {
     "share": {
