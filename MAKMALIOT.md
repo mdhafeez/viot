@@ -319,9 +319,9 @@ The interface is branded **MakmalIoT INTAN**. Everything comes from a few files:
 | What | File | Notes |
 | --- | --- | --- |
 | Name, organisation, source link | `frontend/src/makmal/brand.ts` | `VITE_MAKMAL_BRAND_NAME` and `VITE_MAKMAL_SOURCE_URL` override at build time |
-| Logo (header, About page) | `frontend/public/makmal/logo.svg` | **Placeholder.** Replace with the approved INTAN logo, same file name |
-| Browser tab icon | `frontend/public/makmal/favicon.svg` | Placeholder, replace likewise |
-| Brand colours | `frontend/src/makmal/brand.css` | **Placeholder navy.** Set INTAN's official colours in the three `--mk-brand*` variables |
+| Logo (header, About page) | `frontend/public/makmal/logo.png` | The INTAN logo (256 px) |
+| Browser and app icons | `frontend/public/makmal/favicon-*.png`, `apple-touch-icon.png`, `frontend/public/favicon.ico` | Made from the INTAN logo |
+| Brand colours | `frontend/src/makmal/brand.css` | From the INTAN logo: indigo `#2e3192`, navy `#011e6e`, sky `#25aae2`, yellow `#fef200` |
 | App name when installed | `frontend/public/manifest.webmanifest`, `frontend/index.html` | Name, description, theme colour |
 | About page and credit line | `MakmalAboutPage.tsx`, `MakmalCredit.tsx` | Texts in `locales/*/makmal.json` |
 

@@ -2,8 +2,8 @@
  * MakmalIoT INTAN branding: one place for the platform's name, logo and
  * links. Colours live in ./brand.css.
  *
- * To use the official INTAN logo: replace frontend/public/makmal/logo.svg
- * (and favicon.svg) with the approved files, keeping the same names.
+ * Logo: the INTAN logo, in frontend/public/makmal/ (logo.png for the header
+ * and About page; favicon-*.png and apple-touch-icon.png for the browser).
  *
  * AGPLv3 (section 5d and 13) requires the interface to show the licence
  * notices and tell users where to get the source code. The About page
@@ -19,7 +19,7 @@ export const BRAND = {
   /** Short name for small spaces (PWA, narrow screens). */
   shortName: 'MakmalIoT',
   organisation: 'Institut Tadbiran Awam Negara (INTAN)',
-  logo: '/makmal/logo.svg',
+  logo: '/makmal/logo.png',
   /** Public source code of THIS deployment (AGPLv3 section 13). */
   sourceUrl: (env.VITE_MAKMAL_SOURCE_URL as string | undefined) || 'https://github.com/mdhafeez/viot',
   upstream: {
