@@ -8,6 +8,8 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useLocalizedHref } from '../i18n/useLocalizedNavigate';
 import { LabRunner } from './LabRunner';
+import { MakmalCredit } from './MakmalCredit';
+import { BRAND } from './brand';
 import { TutorChat } from './TutorChat';
 import { useMakmalStore } from './useMakmalStore';
 import './makmal.css';
@@ -42,7 +44,7 @@ export function MakmalPanel() {
   return (
     <aside className="mk-panel" aria-label={t('makmal.panel.title')}>
       <header className="mk-panel-head">
-        <strong>{t('makmal.panel.title')}</strong>
+        <strong>{BRAND.name}</strong>
         <div className="mk-panel-head-actions">
           {mqttEnabled && (
             <Link className="mk-btn mk-btn--small" to={href('/makmal/dashboard')} target="_blank" rel="noopener">
@@ -76,6 +78,7 @@ export function MakmalPanel() {
             <TutorChat />
           </div>
         )}
+        <MakmalCredit />
       </div>
     </aside>
   );

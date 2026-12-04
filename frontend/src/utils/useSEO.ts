@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { LOCALES, LOCALE_META, DEFAULT_LOCALE } from '../i18n/config';
 import { getLocaleFromPath, stripLocaleFromPath, localizedPath } from '../i18n/path';
 import { SEO_ROUTES } from '../seoRoutes';
+import { brandTitle } from '../makmal/brand';
 
 export interface SEOMeta {
   title: string;
@@ -157,7 +158,7 @@ export function useSEO({ title, description, url, ogImage, jsonLd, noindex }: SE
         addedHreflang.push(link);
       }
     }
-    document.title = title;
+    document.title = brandTitle(title);
     set(descEl, description);
     if (noindex) {
       set(robotsEl, 'noindex, nofollow');

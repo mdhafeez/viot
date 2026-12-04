@@ -27,7 +27,8 @@ import { useEditorStore, type EditorViewMode } from '../../store/useEditorStore'
 import { useThemeMode } from '../../hooks/useTheme';
 import type { ThemeMode } from '../../lib/theme';
 import { LOCALES, LOCALE_META, type Locale } from '../../i18n/config';
-import { getLocaleFromPath, switchLocale } from '../../i18n/path';
+import { getLocaleFromPath, localizedPath, switchLocale } from '../../i18n/path';
+import { BRAND } from '../../makmal/brand';
 import {
   getEditingPane,
   setEditingPane,
@@ -206,16 +207,15 @@ export const EditorMenuBar: React.FC = () => {
       label: t('news.kicker', "What's new"),
       optional: true,
     },
-    { kind: 'link', href: `${SITE}/docs`, label: t('header.nav.documentation', 'Documentation') },
+    // MakmalIoT INTAN: own About page and source link (AGPLv3), then the
+    // upstream project's docs and community. No pricing or blog links.
+    { kind: 'link', href: localizedPath('/makmal/perihal', currentLocale), label: t('makmal.brand.aboutMenu', 'About MakmalIoT INTAN') },
+    { kind: 'link', href: BRAND.sourceUrl, label: t('makmal.brand.sourceCode', 'Source code') },
     { kind: 'link', href: '/examples', label: t('header.nav.examples', 'Examples') },
-    { kind: 'link', href: `${SITE}/pricing`, label: t('header.nav.pricing', 'Pricing') },
     { kind: 'separator' },
-    { kind: 'link', href: SITE || '/', label: t('editor.menu.home', 'Velxio Home') },
-    { kind: 'link', href: `${SITE}/blog/`, label: t('header.nav.blog', 'Blog') },
-    { kind: 'link', href: `${SITE}/about`, label: t('editor.menu.about', 'About Velxio') },
-    { kind: 'separator' },
+    { kind: 'link', href: `${SITE}/docs`, label: t('makmal.brand.velxioDocs', 'Velxio documentation') },
+    { kind: 'link', href: GITHUB_URL, label: t('makmal.brand.velxioRepo', 'Velxio (original project)') },
     { kind: 'link', href: DISCORD_URL, label: t('editor.menu.discord', 'Discord Community') },
-    { kind: 'link', href: GITHUB_URL, label: t('editor.menu.github', 'GitHub Repository') },
   ];
 
   // Undo/redo render specially above (live canvas history state); the rest

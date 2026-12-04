@@ -312,7 +312,42 @@ the backend code and the image's toolchain match.
 
 ---
 
-## 8. Licence
+## 8. Branding (MakmalIoT INTAN)
+
+The interface is branded **MakmalIoT INTAN**. Everything comes from a few files:
+
+| What | File | Notes |
+| --- | --- | --- |
+| Name, organisation, source link | `frontend/src/makmal/brand.ts` | `VITE_MAKMAL_BRAND_NAME` and `VITE_MAKMAL_SOURCE_URL` override at build time |
+| Logo (header, About page) | `frontend/public/makmal/logo.svg` | **Placeholder.** Replace with the approved INTAN logo, same file name |
+| Browser tab icon | `frontend/public/makmal/favicon.svg` | Placeholder, replace likewise |
+| Brand colours | `frontend/src/makmal/brand.css` | **Placeholder navy.** Set INTAN's official colours in the three `--mk-brand*` variables |
+| App name when installed | `frontend/public/manifest.webmanifest`, `frontend/index.html` | Name, description, theme colour |
+| About page and credit line | `MakmalAboutPage.tsx`, `MakmalCredit.tsx` | Texts in `locales/*/makmal.json` |
+
+The header shows "MakmalIoT" with the logo, and the full "MakmalIoT INTAN"
+on wide screens (1680 px and up) so the editor toolbar never wraps.
+
+Before using the INTAN name and logo publicly, get approval from INTAN's
+corporate communications unit.
+
+**Keep these, they are licence obligations (AGPLv3):**
+
+- The About page (`/makmal/perihal`), reachable from **Bantuan > Perihal
+  MakmalIoT INTAN**, with the credits, licence notice and no-warranty text.
+- The "Kod sumber" link, pointing at the public repository this server runs.
+- The credit line "Dibina berasaskan Velxio · AGPLv3" under the lab panel and
+  dashboard.
+- `LICENSE`, `COMMERCIAL_LICENSE.md` and `docs/THIRD_PARTY.md` in the repository.
+
+Velxio's `COMMERCIAL_LICENSE.md` lists "white-labeling or rebranding Velxio
+for clients" as needing a commercial licence. INTAN uses this for its own
+training and keeps the source public, which is the AGPLv3 route; still, write
+to the developer (davidmonterocrespo24@gmail.com) to confirm in writing.
+
+---
+
+## 9. Licence
 
 Velxio is licensed under **AGPLv3**, and so is this fork. Anyone who uses
 MakmalIoT over a network must be able to get its source code: keep this

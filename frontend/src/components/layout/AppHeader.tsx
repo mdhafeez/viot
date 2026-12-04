@@ -1,4 +1,5 @@
 import { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import { BRAND } from '../../makmal/brand';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useProjectStore } from '../../store/useProjectStore';
@@ -131,24 +132,14 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ editorMenu, editorToolbar 
     <header ref={headerRef} className={"app-header" + (editorToolbar ? ' app-header--with-toolbar' : '')}>
       <div className="header-content">
         <div className="header-left">
-          {/* Brand */}
+          {/* Brand (MakmalIoT INTAN: name and logo from src/makmal/brand.ts) */}
           <div className="header-brand">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#0071e3"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <rect x="5" y="5" width="14" height="14" rx="2" />
-              <rect x="9" y="9" width="6" height="6" />
-              <path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4" />
-            </svg>
-            <Link to={localize('/')} style={{ textDecoration: 'none', color: 'inherit' }}>
-              <span className="header-title">Velxio</span>
+            <Link to={localize('/')} className="mk-brand">
+              <img src={BRAND.logo} alt="" className="mk-brand-logo" />
+              <span className="header-title mk-brand-name" title={BRAND.name}>
+                {BRAND.shortName}
+                <span className="mk-brand-suffix">{BRAND.name.slice(BRAND.shortName.length)}</span>
+              </span>
             </Link>
           </div>
 

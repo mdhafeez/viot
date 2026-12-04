@@ -10,6 +10,8 @@ import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YA
 import { useLocalizedHref } from '../i18n/useLocalizedNavigate';
 import { fetchConfig, fetchMessages, publish, streamUrl, type MqttMessage } from './api';
 import { useMakmalStore } from './useMakmalStore';
+import { MakmalCredit } from './MakmalCredit';
+import { BRAND } from './brand';
 import './makmal.css';
 
 const MAX_KEEP = 2000;
@@ -34,7 +36,7 @@ export default function MakmalDashboardPage() {
   const sourceRef = useRef<EventSource | null>(null);
 
   useEffect(() => {
-    document.title = `${t('makmal.dashboard.title')} · MakmalIoT`;
+    document.title = `${t('makmal.dashboard.title')} · ${BRAND.name}`;
     void loadConfig();
   }, [loadConfig, t]);
 
@@ -253,6 +255,7 @@ export default function MakmalDashboardPage() {
           </section>
         </div>
       )}
+      <MakmalCredit />
     </div>
   );
 }

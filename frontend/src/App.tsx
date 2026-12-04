@@ -20,6 +20,8 @@ import { localizedPath } from './i18n/path';
 // MakmalIoT: IoT dashboard page + first-visit default language.
 import MakmalDashboardPage from './makmal/MakmalDashboardPage';
 import { MakmalBoot } from './makmal/MakmalBoot';
+import MakmalAboutPage from './makmal/MakmalAboutPage';
+import './makmal/brand.css';
 import './App.css';
 
 /**
@@ -65,6 +67,8 @@ const ROUTES: { path: string; element: ReactElement; index?: boolean }[] = [
   { path: 'tools/image-to-code', element: <ImageToCodePage /> },
   // MakmalIoT: live MQTT data from simulated boards (IoT cloud lab).
   { path: 'makmal/dashboard', element: <MakmalDashboardPage /> },
+  // MakmalIoT: About page with credits and AGPLv3 notices.
+  { path: 'makmal/perihal', element: <MakmalAboutPage /> },
   // Everything a VISITOR sees — landing, about, pricing, docs, the SEO
   // simulator landings, version showcases — moved to the pro overlay
   // (registerProRoutes, see pro pages/marketing). The OSS build is the

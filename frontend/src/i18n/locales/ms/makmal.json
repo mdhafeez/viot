@@ -5,7 +5,7 @@
       "cancel": "Batal"
     },
     "panel": {
-      "title": "MakmalIoT",
+      "title": "MakmalIoT INTAN",
       "launcher": "Makmal",
       "open": "Buka makmal berpandu MakmalIoT",
       "dashboard": "Papan Pemuka",
@@ -86,6 +86,33 @@
       "send": "Hantar",
       "sent": "Dihantar.",
       "sendFailed": "Tidak dapat dihantar:"
+    },
+    "brand": {
+      "builtOn": "Dibina berasaskan",
+      "sourceCode": "Kod sumber",
+      "about": "Perihal",
+      "aboutMenu": "Perihal MakmalIoT INTAN",
+      "velxioDocs": "Dokumentasi Velxio",
+      "velxioRepo": "Velxio (projek asal)"
+    },
+    "about": {
+      "title": "Perihal",
+      "whatTitle": "Tentang platform ini",
+      "what": "MakmalIoT INTAN ialah platform latihan IoT untuk penjawat awam, dikendalikan oleh Institut Tadbiran Awam Negara (INTAN). Peserta membina litar dan menulis kod untuk board Arduino dan ESP32 dalam browser, tanpa perlu perkakasan.",
+      "feature1": "Antara muka Bahasa Melayu, dengan istilah teknikal dikekalkan dalam bahasa Inggeris",
+      "feature2": "Makmal berpandu yang langkahnya disemak secara automatik",
+      "feature3": "IoT cloud lab: broker MQTT dan papan pemuka langsung pada server ini",
+      "feature4": "Tutor AI pilihan yang berjalan pada LLM tempatan dalam agensi",
+      "creditsTitle": "Penghargaan",
+      "credits1": "Platform ini dibina berasaskan",
+      "credits2": "Velxio ialah perisian percuma dan sumber terbuka. Enjin simulasinya menggunakan library avr8js dan rp2040js daripada Wokwi, ngspice dan fork QEMU untuk ESP32; senarai penuh ada dalam docs/THIRD_PARTY.md dalam kod sumber.",
+      "credits3": "INTAN menambah antara muka Bahasa Melayu, makmal berpandu, IoT cloud lab, Tutor AI dan penjenamaan ini. Perubahan ini dikeluarkan di bawah lesen yang sama.",
+      "trademark": "Velxio ialah nama projek asal dan digunakan di sini hanya sebagai penghargaan. Platform ini tidak dibuat atau disokong secara rasmi oleh projek Velxio.",
+      "licenceTitle": "Lesen dan kod sumber",
+      "licence1": "Program ini ialah perisian bebas: anda boleh mengedar semula dan/atau mengubah suainya di bawah terma",
+      "licence2": "Sebagai pengguna platform ini melalui rangkaian, anda berhak mendapatkan kod sumber lengkapnya, termasuk perubahan oleh INTAN.",
+      "getSource": "Dapatkan kod sumber",
+      "warranty": "Program ini diedarkan dengan harapan ia berguna, tetapi TANPA SEBARANG JAMINAN; termasuk tanpa jaminan tersirat KEBOLEHDAGANGAN atau KESESUAIAN UNTUK TUJUAN TERTENTU. Lihat GNU Affero General Public License untuk butiran. (Teks rasmi lesen dalam bahasa Inggeris yang terpakai.)"
     }
   }
 }
