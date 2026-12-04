@@ -5,9 +5,9 @@
       "cancel": "Cancel"
     },
     "panel": {
-      "title": "MakmalIoT INTAN",
+      "title": "SirkitLab",
       "launcher": "Lab",
-      "open": "Open MakmalIoT guided labs",
+      "open": "Open SirkitLab guided labs",
       "dashboard": "Dashboard",
       "labsTab": "Guided labs",
       "tutorTab": "AI Tutor"
@@ -40,7 +40,8 @@
       "askTutor": "Stuck? Ask the AI Tutor",
       "mqttOff": "The IoT cloud lab (MQTT) is switched off on this server, so this check cannot pass. Ask your trainer to enable MQTT_ENABLED.",
       "allDoneTitle": "Lab completed",
-      "allDoneBody": "Well done: every step passed. Go back to the lab list to try the next one."
+      "allDoneBody": "Well done: every step passed. Go back to the lab list to try the next one.",
+      "tip": "Tip:"
     },
     "tutor": {
       "levelLabel": "How much help",
@@ -63,7 +64,7 @@
     },
     "dashboard": {
       "title": "IoT Dashboard",
-      "subtitle": "Live data that simulated boards publish to the MakmalIoT MQTT broker (topics starting with makmal/).",
+      "subtitle": "Live data that simulated boards publish to the SirkitLab MQTT broker (topics starting with makmal/).",
       "backToEditor": "Back to editor",
       "brokerConnected": "Broker connected",
       "brokerDisconnected": "Broker not connected",
@@ -90,13 +91,13 @@
     "brand": {
       "sourceCode": "Source code",
       "about": "About",
-      "aboutMenu": "About MakmalIoT INTAN",
+      "aboutMenu": "About SirkitLab",
       "aboutAndLicence": "About and licence"
     },
     "about": {
       "title": "About",
       "whatTitle": "What this platform is",
-      "what": "MakmalIoT INTAN is the IoT training platform of Institut Tadbiran Awam Negara (INTAN) for public servants. Learners build circuits and write code for Arduino and ESP32 boards in the browser, with no hardware needed.",
+      "what": "SirkitLab is the IoT training platform of Institut Tadbiran Awam Negara (INTAN) for public servants. Learners build circuits and write code for Arduino and ESP32 boards in the browser, with no hardware needed.",
       "feature1": "Bahasa Melayu interface, with technical terms kept in English",
       "feature2": "Guided labs whose steps are checked automatically",
       "feature3": "IoT cloud lab: an MQTT broker and a live dashboard on this server",

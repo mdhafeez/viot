@@ -1,5 +1,5 @@
 /**
- * MakmalIoT side panel on the editor page: guided labs and (when enabled)
+ * SirkitLab side panel on the editor page: guided labs and (when enabled)
  * the AI tutor. Opens from a tab fixed to the right edge of the screen.
  */
 

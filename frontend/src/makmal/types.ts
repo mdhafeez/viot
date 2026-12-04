@@ -35,11 +35,22 @@ export interface LabStep {
   title: Bilingual;
   /** Markdown-free plain text; line breaks are kept. */
   instructions: Bilingual;
+  /** Optional hint shown in a "Petua" box: a common mistake or why it works. */
+  tip?: Bilingual;
   checks: LabCheck[];
+}
+
+export interface LabModule {
+  id: 1 | 2 | 3 | 4;
+  title: Bilingual;
 }
 
 export interface Lab {
   id: string;
+  /** Short code shown on the card, e.g. "M1". */
+  code: string;
+  /** Syllabus module (see MODULES in labs.ts). */
+  module: 1 | 2 | 3 | 4;
   title: Bilingual;
   summary: Bilingual;
   boardKind: string;

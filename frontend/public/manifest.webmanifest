@@ -1,6 +1,6 @@
 {
-  "name": "MakmalIoT INTAN — Makmal Simulasi IoT",
-  "short_name": "MakmalIoT",
+  "name": "SirkitLab — Makmal Simulasi IoT",
+  "short_name": "SirkitLab",
   "description": "Platform latihan IoT INTAN berasaskan Velxio (AGPLv3): simulator Arduino dan ESP32, makmal berpandu, papan pemuka MQTT dan Tutor AI pilihan.",
   "start_url": "/editor",
   "scope": "/",

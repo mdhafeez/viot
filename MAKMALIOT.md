@@ -1,6 +1,6 @@
-# MakmalIoT
+# SirkitLab
 
-MakmalIoT is a self-hosted IoT learning platform in Bahasa Melayu, built on
+SirkitLab is a self-hosted IoT learning platform in Bahasa Melayu, built on
 [Velxio](https://github.com/davidmonterocrespo24/velxio). It adds four things
 to the Velxio simulator:
 
@@ -51,29 +51,36 @@ curl http://localhost:3080/api/makmal/config
 
 ## 2. The guided labs
 
-Three sample labs ship with the prototype:
+Ten labs in four modules ship with the platform, following the course
+syllabus. Labs are grouped by module in the panel; each step has numbered
+instructions, and most have a **Petua** (tip) box for a common mistake.
 
-1. **LED Berkelip** (Arduino Uno): add an LED, wire it to pin 13 and GND, write
-   `pinMode`/`digitalWrite`, run and check the Serial Monitor.
-2. **Sensor Suhu DHT22** (Arduino Uno): wire a DHT22, read temperature and
-   humidity, print them.
-3. **ESP32 ke Papan Pemuka** (ESP32): join the simulator's WiFi, publish to the
-   MakmalIoT broker at `192.168.4.2:1883` and see the data on the dashboard.
+| Module | Lab | Board | Tutor level |
+| --- | --- | --- | --- |
+| 1 Asas microcontroller dan litar | M1 LED Berkelip, M2 Butang Tekan, M3 Lampu Isyarat | Arduino Uno | up to 3 |
+| 2 Sensor dan data | M4 Sensor Cahaya LDR, M5 Sensor Suhu DHT22, M6 Paparan LCD | Arduino Uno | up to 2 |
+| 3 Sambungan dan IoT | M7 ESP32 dan WiFi, M8 ESP32 ke Papan Pemuka, M9 Kawalan Jauh | ESP32 | up to 2 |
+| 4 Projek mini | M10 Pemantauan Bilik Server | ESP32 | 1 only |
+
+ESP32 labs join the WiFi network `SirkitLab-WiFi` (an alias of the
+simulator's guest network) and the broker at `192.168.4.2:1883`.
 
 Each step has automatic checks:
 
 | Check | Passes when |
 | --- | --- |
 | `component` | A part (for example `led`, `dht22`) is on the canvas |
-| `connected` | Two pins are on the same net (a resistor in series counts) |
+| `connected` | Two pins are on the same net (a resistor in series counts; a push button's legs on one side count as joined) |
 | `code` | A regular expression matches the code, ignoring comments |
 | `serial` | A regular expression matches Serial output since the lab started |
 | `mqtt` | A topic matching the pattern has reached the broker |
 
-Progress is saved in the learner's browser. To add a lab, copy one entry in
-`frontend/src/makmal/labs.ts`; the unit test `src/__tests__/makmal-checks.test.ts`
-checks that every pattern is valid and that the starter code does not already
-pass the code checks.
+Progress is saved in the learner's browser. To add or edit a lab, change
+`frontend/src/makmal/labs.ts` (each step: `title`, `instructions`, optional
+`tip`, `checks`). Never change a published lab's `id`: progress is stored
+under it. The unit test `src/__tests__/makmal-checks.test.ts` checks every
+pattern, that starter code does not already pass the code checks, and that
+model solutions for M1, M2 and M10 pass every check.
 
 ---
 
@@ -101,7 +108,7 @@ Skip this section if you do not have a GPU server. Everything else works
 without it.
 
 The tutor runs on [Ollama](https://github.com/ollama/ollama), which serves
-models through an OpenAI-compatible API. MakmalIoT talks only to the address
+models through an OpenAI-compatible API. SirkitLab talks only to the address
 in `LLM_BASE_URL`, so no learner code or question leaves your network.
 
 ### 4.1 Choose a model for your GPU
@@ -185,7 +192,7 @@ Check with `nvidia-smi`.
    sudo systemctl daemon-reload && sudo systemctl restart ollama
    ```
 
-4. **Security:** Ollama has no login of its own. Allow only the MakmalIoT
+4. **Security:** Ollama has no login of its own. Allow only the SirkitLab
    server:
 
    ```bash
@@ -193,7 +200,7 @@ Check with `nvidia-smi`.
    sudo ufw deny 11434
    ```
 
-5. On the MakmalIoT server, set in `.env` and restart:
+5. On the SirkitLab server, set in `.env` and restart:
 
    ```ini
    AI_TUTOR_ENABLED=true
@@ -208,7 +215,7 @@ Check with `nvidia-smi`.
 ### 4.4 Option C: vLLM with the Malay-tuned model
 
 For larger classes or the best Malay, serve Qwen-SEA-LION with vLLM (48 GB+ of
-GPU memory). Its model card notes it has not been safety-aligned; MakmalIoT's
+GPU memory). Its model card notes it has not been safety-aligned; SirkitLab's
 tutor rules and topic limits still apply.
 
 ```bash
@@ -245,7 +252,7 @@ The server uses the lowest of the learner's choice, the lab's limit and
 - [ ] The tutor gives hints, not full solutions, across 10 sample mistakes per lab
 - [ ] `ollama ps` shows 100% GPU during a class
 - [ ] Replies start quickly enough with a full class asking at once (measure in the pilot)
-- [ ] Port 11434 cannot be reached from outside the MakmalIoT server
+- [ ] Port 11434 cannot be reached from outside the SirkitLab server
 - [ ] Off-topic questions are politely redirected to the lab
 
 ---
@@ -295,7 +302,7 @@ sketches needs the full Docker image.
 
 ## 7. Keeping up with Velxio
 
-MakmalIoT keeps its changes in new files wherever it can. Only a few upstream
+SirkitLab keeps its changes in new files wherever it can. Only a few upstream
 files are edited, each in a small, commented block:
 
 - `backend/app/main.py`: registers the `/api/makmal` router
@@ -312,9 +319,9 @@ the backend code and the image's toolchain match.
 
 ---
 
-## 8. Branding (MakmalIoT INTAN)
+## 8. Branding (SirkitLab)
 
-The interface is branded **MakmalIoT INTAN**. Everything comes from a few files:
+The interface is branded **SirkitLab**. Everything comes from a few files:
 
 | What | File | Notes |
 | --- | --- | --- |
@@ -325,23 +332,23 @@ The interface is branded **MakmalIoT INTAN**. Everything comes from a few files:
 | App name when installed | `frontend/public/manifest.webmanifest`, `frontend/index.html` | Name, description, theme colour |
 | About page and credit line | `MakmalAboutPage.tsx`, `MakmalCredit.tsx` | Texts in `locales/*/makmal.json` |
 
-The header shows "MakmalIoT" with the logo, and the full "MakmalIoT INTAN"
+The header shows "SirkitLab" with the logo, and the full "SirkitLab"
 on wide screens (1680 px and up) so the editor toolbar never wraps.
 
 Before using the INTAN name and logo publicly, get approval from INTAN's
 corporate communications unit.
 
 **What users see.** The platform presents as INTAN's own: the header, panel,
-dashboard, Help menu, tab titles and example texts show MakmalIoT INTAN and
+dashboard, Help menu, tab titles and example texts show SirkitLab and
 never the upstream project's name. The upstream "star us on GitHub" prompt is
 switched off (`MAKMAL_SHOW_STAR_BANNER` in `EditorPage.tsx`). Labs name the
-simulator's WiFi `MakmalIoT-WiFi`, an alias of its built-in guest network.
+simulator's WiFi `SirkitLab-WiFi`, an alias of its built-in guest network.
 Upstream example sketches still use the network's real name, `Velxio-GUEST`.
 
 **What must stay (AGPLv3 obligations):**
 
 - The About page (`/makmal/perihal`), reachable from **Bantuan > Perihal
-  MakmalIoT INTAN**, with the licence notice, the no-warranty text and the
+  SirkitLab**, with the licence notice, the no-warranty text and the
   upstream copyright line ("Velxio, Copyright (C) 2025 David Montero Crespo").
   This is the only place the upstream name appears, and it may not be removed.
 - The "Kod sumber" link (Help menu, About page, panel footer), pointing at
@@ -361,6 +368,6 @@ developer (davidmonterocrespo24@gmail.com) to confirm in writing.
 ## 9. Licence
 
 Velxio is licensed under **AGPLv3**, and so is this fork. Anyone who uses
-MakmalIoT over a network must be able to get its source code: keep this
+SirkitLab over a network must be able to get its source code: keep this
 repository public, or link to it from the platform. A closed-source version
 needs Velxio's commercial licence (see `COMMERCIAL_LICENSE.md`).

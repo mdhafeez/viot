@@ -10,6 +10,14 @@ const PASS_THROUGH: Record<string, [string, string]> = {
   resistor: ['1', '2'],
 };
 
+/** Pins joined inside a part (a push button's legs on the same side). */
+const INTERNAL: Record<string, Array<[string, string]>> = {
+  pushbutton: [
+    ['1.l', '1.r'],
+    ['2.l', '2.r'],
+  ],
+};
+
 export function pick(text: Bilingual, locale: string): string {
   return locale.startsWith('ms') ? text.ms : text.en;
 }
@@ -99,6 +107,7 @@ export function buildNets(snap: LabSnapshot): UnionFind {
   for (const c of snap.components) {
     const pair = PASS_THROUGH[c.metadataId];
     if (pair) uf.union(node(c.id, pair[0]), node(c.id, pair[1]));
+    for (const [a, b] of INTERNAL[c.metadataId] ?? []) uf.union(node(c.id, a), node(c.id, b));
   }
   // Every GND pin of one board is the same net (GND, GND.1, GND.2 ...).
   const boardIds = new Set(snap.boards.map((b) => b.id));

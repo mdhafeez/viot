@@ -1,5 +1,5 @@
 /**
- * MakmalIoT Papan Pemuka (dashboard): live MQTT data from simulated boards.
+ * SirkitLab Papan Pemuka (dashboard): live MQTT data from simulated boards.
  * Route: /makmal/dashboard (and /<locale>/makmal/dashboard).
  */
 
@@ -60,7 +60,7 @@ export default function MakmalDashboardPage() {
         setMessages(res.messages);
         since = res.latest_seq;
       } catch {
-        /* backend without MakmalIoT routes: the stream below fails too */
+        /* backend without SirkitLab routes: the stream below fails too */
       }
       if (cancelled) return;
       const es = new EventSource(streamUrl(since));

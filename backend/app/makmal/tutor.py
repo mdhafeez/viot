@@ -27,7 +27,7 @@ MAX_SERIAL_CHARS = 3_000
 MAX_QUESTION_CHARS = 2_000
 MAX_HISTORY_TURNS = 6
 
-SYSTEM_PROMPT_MS = """Anda ialah Tutor AI untuk MakmalIoT, platform latihan IoT untuk penjawat awam Malaysia.
+SYSTEM_PROMPT_MS = """Anda ialah Tutor AI untuk SirkitLab, platform latihan IoT untuk penjawat awam Malaysia.
 
 Peraturan:
 1. Jawab dalam Bahasa Melayu Malaysia yang betul. Kekalkan istilah teknikal dalam bahasa Inggeris (contoh: pin, sensor, firmware, loop, Serial Monitor, WiFi, MQTT, broker, compile). Jangan guna istilah atau ejaan Indonesia.
@@ -37,7 +37,7 @@ Peraturan:
 5. Jika soalan di luar topik makmal IoT, nyatakan dengan sopan dan bawa peserta kembali kepada tugasan.
 6. Jawapan ringkas: biasanya 3 hingga 6 ayat. Akhiri dengan satu soalan yang mendorong peserta berfikir, jika sesuai."""
 
-SYSTEM_PROMPT_EN = """You are the AI Tutor for MakmalIoT, an IoT training platform for Malaysian public servants.
+SYSTEM_PROMPT_EN = """You are the AI Tutor for SirkitLab, an IoT training platform for Malaysian public servants.
 
 Rules:
 1. Reply in clear English.

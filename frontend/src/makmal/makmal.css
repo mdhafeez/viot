@@ -1,4 +1,4 @@
-/* MakmalIoT panel and dashboard. Uses the app's design tokens (src/tokens),
+/* SirkitLab panel and dashboard. Uses the app's design tokens (src/tokens),
    so light and dark themes work without extra rules. */
 
 /* ── Launcher tab on the right edge ─────────────────────────────────────── */
@@ -273,3 +273,39 @@
 .mk-about-body ul { margin-bottom: 0; }
 .mk-about-body ul { margin: 0; padding-left: 20px; }
 .mk-about-body a:not(.mk-btn) { color: var(--color-accent-fg); }
+
+/* ── Modules, lab codes, tips ───────────────────────────────────────────── */
+.mk-module { margin-bottom: 8px; }
+.mk-module-title {
+  margin: 14px 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-fg-subtle);
+}
+.mk-module:first-of-type .mk-module-title { margin-top: 4px; }
+.mk-code {
+  display: inline-block;
+  min-width: 32px;
+  padding: 1px 6px;
+  margin-right: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--mk-brand, var(--color-action-primary));
+  color: var(--mk-brand-fg, #fff);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  vertical-align: 2px;
+}
+.mk-tip {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--mk-brand-sky, var(--color-accent-fg));
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--color-bg-surface-1);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-fg-muted);
+}
+.mk-tip strong { color: var(--color-fg-default); }

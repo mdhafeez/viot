@@ -1699,8 +1699,13 @@ _VIRTUAL_WIFI_NETWORKS: dict[str, int] = {
     'Espressif': 5,
     'MasseyWifi': 10,
 }
-# MakmalIoT INTAN: its labs name the simulator's guest network "MakmalIoT-WiFi".
-_WIFI_SSID_ALIASES: dict[str, str] = {'Wokwi-GUEST': 'Velxio-GUEST', 'MakmalIoT-WiFi': 'Velxio-GUEST'}
+# SirkitLab (INTAN): its labs name the simulator's guest network "SirkitLab-WiFi"
+# ("MakmalIoT-WiFi" was the prototype's name and still works).
+_WIFI_SSID_ALIASES: dict[str, str] = {
+    'Wokwi-GUEST': 'Velxio-GUEST',
+    'SirkitLab-WiFi': 'Velxio-GUEST',
+    'MakmalIoT-WiFi': 'Velxio-GUEST',
+}
 
 # The network an unknown SSID becomes: the simulator's own guest network, the
 # first one every radio beacons (the QEMU fork's esp32_wifi_ap.c and the js

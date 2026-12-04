@@ -5,9 +5,9 @@
       "cancel": "Batal"
     },
     "panel": {
-      "title": "MakmalIoT INTAN",
+      "title": "SirkitLab",
       "launcher": "Makmal",
-      "open": "Buka makmal berpandu MakmalIoT",
+      "open": "Buka makmal berpandu SirkitLab",
       "dashboard": "Papan Pemuka",
       "labsTab": "Makmal Berpandu",
       "tutorTab": "Tutor AI"
@@ -40,7 +40,8 @@
       "askTutor": "Tersekat? Tanya Tutor AI",
       "mqttOff": "IoT cloud lab (MQTT) dimatikan pada server ini, jadi semakan ini tidak boleh lulus. Minta jurulatih menghidupkan MQTT_ENABLED.",
       "allDoneTitle": "Makmal selesai",
-      "allDoneBody": "Syabas, semua langkah telah lulus. Kembali ke senarai makmal untuk cuba makmal seterusnya."
+      "allDoneBody": "Syabas, semua langkah telah lulus. Kembali ke senarai makmal untuk cuba makmal seterusnya.",
+      "tip": "Petua:"
     },
     "tutor": {
       "levelLabel": "Tahap bantuan",
@@ -63,7 +64,7 @@
     },
     "dashboard": {
       "title": "Papan Pemuka IoT",
-      "subtitle": "Data langsung yang dihantar oleh board simulasi ke broker MQTT MakmalIoT (topik bermula dengan makmal/).",
+      "subtitle": "Data langsung yang dihantar oleh board simulasi ke broker MQTT SirkitLab (topik bermula dengan makmal/).",
       "backToEditor": "Kembali ke editor",
       "brokerConnected": "Broker bersambung",
       "brokerDisconnected": "Broker tidak bersambung",
@@ -90,13 +91,13 @@
     "brand": {
       "sourceCode": "Kod sumber",
       "about": "Perihal",
-      "aboutMenu": "Perihal MakmalIoT INTAN",
+      "aboutMenu": "Perihal SirkitLab",
       "aboutAndLicence": "Perihal dan lesen"
     },
     "about": {
       "title": "Perihal",
       "whatTitle": "Tentang platform ini",
-      "what": "MakmalIoT INTAN ialah platform latihan IoT Institut Tadbiran Awam Negara (INTAN) untuk penjawat awam. Peserta membina litar dan menulis kod untuk board Arduino dan ESP32 dalam browser, tanpa perlu perkakasan.",
+      "what": "SirkitLab ialah platform latihan IoT Institut Tadbiran Awam Negara (INTAN) untuk penjawat awam. Peserta membina litar dan menulis kod untuk board Arduino dan ESP32 dalam browser, tanpa perlu perkakasan.",
       "feature1": "Antara muka Bahasa Melayu, dengan istilah teknikal dikekalkan dalam bahasa Inggeris",
       "feature2": "Makmal berpandu yang langkahnya disemak secara automatik",
       "feature3": "IoT cloud lab: broker MQTT dan papan pemuka langsung pada server ini",

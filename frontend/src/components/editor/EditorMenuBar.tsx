@@ -61,7 +61,7 @@ type Item =
   | { kind: 'link'; href: string; label: string }
   | { kind: 'separator' };
 
-// MakmalIoT INTAN: the Help menu links only to this platform's own pages
+// SirkitLab: the Help menu links only to this platform's own pages
 // (examples, About, source code), so the upstream URLs are not needed here.
 
 export const EditorMenuBar: React.FC = () => {
@@ -199,11 +199,11 @@ export const EditorMenuBar: React.FC = () => {
       label: t('news.kicker', "What's new"),
       optional: true,
     },
-    // MakmalIoT INTAN: examples, the About page (credits and AGPLv3 notice)
+    // SirkitLab: examples, the About page (credits and AGPLv3 notice)
     // and the source code link (AGPLv3 section 13). Keep the last two.
     { kind: 'link', href: localizedPath('/examples', currentLocale), label: t('header.nav.examples', 'Examples') },
     { kind: 'separator' },
-    { kind: 'link', href: localizedPath('/makmal/perihal', currentLocale), label: t('makmal.brand.aboutMenu', 'About MakmalIoT INTAN') },
+    { kind: 'link', href: localizedPath('/makmal/perihal', currentLocale), label: t('makmal.brand.aboutMenu', 'About SirkitLab') },
     { kind: 'link', href: BRAND.sourceUrl, label: t('makmal.brand.sourceCode', 'Source code') },
   ];
 

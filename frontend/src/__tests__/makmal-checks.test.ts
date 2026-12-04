@@ -52,6 +52,21 @@ describe('pinsConnected', () => {
   });
 });
 
+describe('push button wiring', () => {
+  it('treats the two legs on one side as joined', () => {
+    const snap: LabSnapshot = {
+      ...base,
+      components: [{ id: 'btn1', metadataId: 'pushbutton' }],
+      wires: [w('arduino-uno', '2', 'btn1', '1.l'), w('btn1', '2.r', 'arduino-uno', 'GND.1')],
+    };
+    // Pin 2 reaches side 1 through 1.l, so 1.r is on the same net.
+    expect(pinsConnected({ part: 'pushbutton', pin: '^1\\.r$' }, { part: 'board', pin: '^2$' }, snap)).toBe(true);
+    expect(pinsConnected({ part: 'pushbutton', pin: '^2\\.l$' }, { part: 'board', pin: '^GND' }, snap)).toBe(true);
+    // The two sides are NOT joined until the button is pressed.
+    expect(pinsConnected({ part: 'pushbutton', pin: '^1\\.l$' }, { part: 'board', pin: '^GND' }, snap)).toBe(false);
+  });
+});
+
 describe('evaluateCheck', () => {
   it('ignores commented-out code', () => {
     const check = { kind: 'code' as const, pattern: 'pinMode\\s*\\(\\s*13', label: { ms: 'x', en: 'x' } };
@@ -75,6 +90,12 @@ describe('evaluateCheck', () => {
 });
 
 describe('sample labs', () => {
+  it('follow the syllabus: 10 labs, M1 to M10, in four modules', () => {
+    expect(LABS.map((l) => l.code)).toEqual(['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9', 'M10']);
+    expect(new Set(LABS.map((l) => l.module))).toEqual(new Set([1, 2, 3, 4]));
+    expect(LABS.find((l) => l.code === 'M10')!.maxHintLevel).toBe(1);
+  });
+
   it('have valid patterns, unique ids and both languages', () => {
     const ids = new Set<string>();
     for (const lab of LABS) {
@@ -83,6 +104,7 @@ describe('sample labs', () => {
       expect(lab.title.ms && lab.title.en).toBeTruthy();
       for (const step of lab.steps) {
         expect(step.instructions.ms && step.instructions.en).toBeTruthy();
+        if (step.tip) expect(step.tip.ms && step.tip.en).toBeTruthy();
         for (const c of step.checks) {
           if (c.kind === 'code' || c.kind === 'serial') expect(() => new RegExp(c.pattern, c.flags)).not.toThrow();
           if (c.kind === 'mqtt') expect(() => new RegExp(c.topicPattern)).not.toThrow();
@@ -110,6 +132,44 @@ describe('sample labs', () => {
 void loop(){ digitalWrite(13, HIGH); Serial.println("LED HIDUP"); delay(1000);
 digitalWrite(13, LOW); Serial.println("LED MATI"); delay(1000); }`,
       serial: 'LED HIDUP\r\nLED MATI\r\n',
+    };
+    for (const step of lab.steps) for (const c of step.checks) expect(evaluateCheck(c, snap, 'en').passed, c.label.en).toBe(true);
+  });
+
+  it('a finished push-button lab passes every check', () => {
+    const lab = LABS.find((l) => l.code === 'M2')!;
+    const snap: LabSnapshot = {
+      ...base,
+      components: [
+        { id: 'led1', metadataId: 'led' },
+        { id: 'btn1', metadataId: 'pushbutton' },
+      ],
+      wires: [w('arduino-uno', '2', 'btn1', '1.l'), w('btn1', '2.l', 'arduino-uno', 'GND.2')],
+      code: `const int BUTANG = 2; void setup(){ pinMode(BUTANG, INPUT_PULLUP); }
+void loop(){ if (digitalRead(BUTANG) == LOW) { Serial.println("DITEKAN"); } }`,
+      serial: 'DITEKAN\r\n',
+    };
+    for (const step of lab.steps) for (const c of step.checks) expect(evaluateCheck(c, snap, 'en').passed, c.label.en).toBe(true);
+  });
+
+  it('a finished server-room project passes every check', () => {
+    const lab = LABS.find((l) => l.code === 'M10')!;
+    const snap: LabSnapshot = {
+      ...base,
+      boards: [{ id: 'esp32', boardKind: 'esp32' }],
+      components: [
+        { id: 'dht1', metadataId: 'dht22' },
+        { id: 'bz1', metadataId: 'buzzer' },
+      ],
+      wires: [
+        w('esp32', '4', 'dht1', 'SDA'),
+        w('esp32', '3V3', 'dht1', 'VCC'),
+        w('esp32', 'GND', 'dht1', 'GND'),
+        w('esp32', '5', 'bz1', '1'),
+        w('bz1', '2', 'esp32', 'GND2'),
+      ],
+      code: `float t = dht.readTemperature(); float h = dht.readHumidity(); if (t > 30) { tone(5, 1000); }`,
+      mqttTopics: ['makmal/kumpulan1/bilik-server/suhu', 'makmal/kumpulan1/bilik-server/kelembapan', 'makmal/kumpulan1/bilik-server/amaran'],
     };
     for (const step of lab.steps) for (const c of step.checks) expect(evaluateCheck(c, snap, 'en').passed, c.label.en).toBe(true);
   });

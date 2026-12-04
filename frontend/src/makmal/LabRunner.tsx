@@ -10,7 +10,7 @@ import { useSimulatorStore } from '../store/useSimulatorStore';
 import { useEditorStore } from '../store/useEditorStore';
 import { fetchMessages } from './api';
 import { evaluateChecks, pick } from './checks';
-import { LABS, getLab } from './labs';
+import { LABS, MODULES, getLab } from './labs';
 import { buildSnapshot, watchSerial } from './snapshot';
 import { useMakmalStore } from './useMakmalStore';
 import type { CheckResult, Lab } from './types';
@@ -27,41 +27,52 @@ function LabList({ onStart }: { onStart: (lab: Lab, fresh: boolean) => void }) {
   return (
     <div className="mk-lab-list">
       <p className="mk-muted">{t('makmal.labs.intro')}</p>
-      {LABS.map((lab) => {
-        const p = progress[lab.id];
-        const done = p?.completedSteps.length ?? 0;
-        const total = lab.steps.length;
+      {MODULES.map((mod) => {
+        const labs = LABS.filter((l) => l.module === mod.id);
+        if (labs.length === 0) return null;
         return (
-          <div key={lab.id} className="mk-card">
-            <div className="mk-card-head">
-              <h3>{pick(lab.title, locale)}</h3>
-              {done === total && total > 0 && <span className="mk-badge mk-badge--ok">{t('makmal.labs.completed')}</span>}
-            </div>
-            <p className="mk-muted">{pick(lab.summary, locale)}</p>
-            <div className="mk-meta">
-              <span>{t(`makmal.labs.difficulty.${lab.difficulty}`)}</span>
-              <span>·</span>
-              <span>{t('makmal.labs.minutes', { count: lab.minutes })}</span>
-              <span>·</span>
-              <span>{t('makmal.labs.steps', { done, total })}</span>
-            </div>
-            <div className="mk-actions">
-              {p && done > 0 ? (
-                <>
-                  <button className="mk-btn mk-btn--primary" onClick={() => onStart(lab, false)}>
-                    {t('makmal.labs.continue')}
-                  </button>
-                  <button className="mk-btn" onClick={() => onStart(lab, true)}>
-                    {t('makmal.labs.restart')}
-                  </button>
-                </>
-              ) : (
-                <button className="mk-btn mk-btn--primary" onClick={() => onStart(lab, true)}>
-                  {t('makmal.labs.start')}
-                </button>
-              )}
-            </div>
-          </div>
+          <section key={mod.id} className="mk-module">
+            <h3 className="mk-module-title">{pick(mod.title, locale)}</h3>
+            {labs.map((lab) => {
+              const p = progress[lab.id];
+              const done = p?.completedSteps.length ?? 0;
+              const total = lab.steps.length;
+              return (
+                <div key={lab.id} className="mk-card">
+                  <div className="mk-card-head">
+                    <h3>
+                      <span className="mk-code">{lab.code}</span> {pick(lab.title, locale)}
+                    </h3>
+                    {done === total && total > 0 && <span className="mk-badge mk-badge--ok">{t('makmal.labs.completed')}</span>}
+                  </div>
+                  <p className="mk-muted">{pick(lab.summary, locale)}</p>
+                  <div className="mk-meta">
+                    <span>{t(`makmal.labs.difficulty.${lab.difficulty}`)}</span>
+                    <span>·</span>
+                    <span>{t('makmal.labs.minutes', { count: lab.minutes })}</span>
+                    <span>·</span>
+                    <span>{t('makmal.labs.steps', { done, total })}</span>
+                  </div>
+                  <div className="mk-actions">
+                    {p && done > 0 ? (
+                      <>
+                        <button className="mk-btn mk-btn--primary" onClick={() => onStart(lab, false)}>
+                          {t('makmal.labs.continue')}
+                        </button>
+                        <button className="mk-btn" onClick={() => onStart(lab, true)}>
+                          {t('makmal.labs.restart')}
+                        </button>
+                      </>
+                    ) : (
+                      <button className="mk-btn mk-btn--primary" onClick={() => onStart(lab, true)}>
+                        {t('makmal.labs.start')}
+                      </button>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </section>
         );
       })}
     </div>
@@ -140,7 +151,9 @@ function StepView({ lab }: { lab: Lab }) {
       <button className="mk-link" onClick={leaveLab}>
         ← {t('makmal.labs.backToList')}
       </button>
-      <h3 className="mk-lab-title">{pick(lab.title, locale)}</h3>
+      <h3 className="mk-lab-title">
+        <span className="mk-code">{lab.code}</span> {pick(lab.title, locale)}
+      </h3>
 
       <ol className="mk-progress" aria-label={t('makmal.labs.progressLabel')}>
         {lab.steps.map((s, i) => {
@@ -164,6 +177,11 @@ function StepView({ lab }: { lab: Lab }) {
         <div className="mk-step-count">{t('makmal.labs.stepOf', { n: stepIndex + 1, total: lab.steps.length })}</div>
         <h4>{pick(step.title, locale)}</h4>
         <p className="mk-instructions">{pick(step.instructions, locale)}</p>
+        {step.tip && (
+          <div className="mk-tip">
+            <strong>{t('makmal.labs.tip')}</strong> {pick(step.tip, locale)}
+          </div>
+        )}
 
         <ul className="mk-checks">
           {results.map((r, i) => (

@@ -132,7 +132,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ editorMenu, editorToolbar 
     <header ref={headerRef} className={"app-header" + (editorToolbar ? ' app-header--with-toolbar' : '')}>
       <div className="header-content">
         <div className="header-left">
-          {/* Brand (MakmalIoT INTAN: name and logo from src/makmal/brand.ts) */}
+          {/* Brand (SirkitLab: name and logo from src/makmal/brand.ts) */}
           <div className="header-brand">
             <Link to={localize('/')} className="mk-brand">
               <img src={BRAND.logo} alt="" className="mk-brand-logo" />

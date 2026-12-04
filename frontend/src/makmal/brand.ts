@@ -1,5 +1,5 @@
 /**
- * MakmalIoT INTAN branding: one place for the platform's name, logo and
+ * SirkitLab branding: one place for the platform's name, logo and
  * links. Colours live in ./brand.css.
  *
  * Logo: the INTAN logo, in frontend/public/makmal/ (logo.png for the header
@@ -15,9 +15,9 @@ const env = import.meta.env;
 
 export const BRAND = {
   /** Full name shown in the header and the browser tab. */
-  name: (env.VITE_MAKMAL_BRAND_NAME as string | undefined) || 'MakmalIoT INTAN',
+  name: (env.VITE_MAKMAL_BRAND_NAME as string | undefined) || 'SirkitLab',
   /** Short name for small spaces (PWA, narrow screens). */
-  shortName: 'MakmalIoT',
+  shortName: 'SirkitLab',
   organisation: 'Institut Tadbiran Awam Negara (INTAN)',
   logo: '/makmal/logo.png',
   /** Public source code of THIS deployment (AGPLv3 section 13). */
