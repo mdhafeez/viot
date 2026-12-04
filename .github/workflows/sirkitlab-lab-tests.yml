@@ -1,0 +1,105 @@
+# SirkitLab: build the real image and run every guided lab end to end.
+#
+# For each lab (M1-M10) a headless browser loads the model solution from
+# tests/sirkitlab-e2e/solutions.py, clicks Run, performs the lab's actions and
+# checks every step. ESP32 labs compile with ESP-IDF, run in QEMU and publish
+# to the built-in MQTT broker, so this also proves the 192.168.4.2 broker path.
+#
+# The report (report.md, report.json, a screenshot per lab, docker.log) is
+# force-pushed to the branch "sirkitlab-test-report" and kept as an artifact.
+#
+# Runs on every push to makmaliot/prototype, or by hand from the Actions tab
+# (Run workflow, optionally with "only" = M1,M8).
+name: SirkitLab lab tests
+
+on:
+  push:
+    branches: [makmaliot/prototype]
+    paths-ignore:
+      - '**/*.md'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Labs to run, e.g. M1,M8 (blank = all ten)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sirkitlab-lab-tests
+  cancel-in-progress: true
+
+jobs:
+  labs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space for the Velxio image
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          docker system prune -af >/dev/null
+          df -h /
+
+      - name: Build and start SirkitLab
+        run: |
+          cp .env.example .env
+          docker compose -f docker-compose.makmal.yml up -d --build
+
+      - name: Wait until SirkitLab answers
+        run: |
+          for i in $(seq 1 90); do
+            if curl -fs http://localhost:3080/api/makmal/config; then echo; echo "ready after $((i*10)) s"; exit 0; fi
+            sleep 10
+          done
+          docker compose -f docker-compose.makmal.yml logs --tail=200
+          exit 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the test browser
+        run: |
+          pip install playwright==1.*
+          python -m playwright install --with-deps chromium
+
+      - name: Run the ten labs
+        continue-on-error: true
+        run: |
+          python tests/sirkitlab-e2e/run_labs.py \
+            --base http://localhost:3080 \
+            --out e2e-report \
+            --only "${{ github.event.inputs.only }}" \
+            --commit "${{ github.sha }}"
+
+      - name: Collect server logs
+        if: always()
+        run: |
+          mkdir -p e2e-report
+          {
+            docker compose -f docker-compose.makmal.yml ps
+            echo
+            docker compose -f docker-compose.makmal.yml logs --no-color --tail=600
+          } > e2e-report/docker.log 2>&1 || true
+          curl -s http://localhost:3080/api/makmal/config > e2e-report/config.json || true
+
+      - name: Publish the report to the sirkitlab-test-report branch
+        if: always()
+        run: |
+          cd e2e-report
+          git init -q -b sirkitlab-test-report
+          git config user.name "sirkitlab-ci"
+          git config user.email "sirkitlab-ci@users.noreply.github.com"
+          git add -A
+          git commit -qm "Lab test report for ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" sirkitlab-test-report
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sirkitlab-lab-report
+          path: e2e-report

@@ -12,10 +12,14 @@ import { readLocaleCookie } from '../i18n/cookie';
 import { DEFAULT_LOCALE, isLocale } from '../i18n/config';
 import { getLocaleFromPath, switchLocale } from '../i18n/path';
 import { useMakmalStore } from './useMakmalStore';
+import { installE2eHook } from './e2eHook';
 
 export function MakmalBoot() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+
+  // Automated lab tests only (?sirkitlab-e2e=1); a no-op for everyone else.
+  useEffect(() => installE2eHook(), []);
 
   useEffect(() => {
     const hadCookie = readLocaleCookie() !== null;
