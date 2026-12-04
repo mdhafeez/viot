@@ -1,0 +1,1 @@
+{"default_locale":"ms","ai_tutor":{"enabled":false,"max_hint_level":3},"mqtt":{"enabled":true,"connected":true,"broker":"127.0.0.1:1883","topic_filter":"makmal/#","broker_address_for_boards":"192.168.4.2","last_error":null}}

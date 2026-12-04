@@ -1,0 +1,613 @@
+NAME             IMAGE                 COMMAND                  SERVICE     CREATED          STATUS                    PORTS
+makmaliot        makmaliot:latest      "/app/entrypoint.sh"     makmaliot   28 minutes ago   Up 28 minutes (healthy)   0.0.0.0:3080->80/tcp, [::]:3080->80/tcp
+makmaliot-mqtt   eclipse-mosquitto:2   "/docker-entrypoint.…"   mosquitto   28 minutes ago   Up 28 minutes             
+
+makmaliot-mqtt  | 1796369292: Info: running mosquitto as user: mosquitto.
+makmaliot-mqtt  | 1796369335: New connection from 127.0.0.1:60723 on port 1883.
+makmaliot-mqtt  | 1796369335: New client connected from 127.0.0.1:60723 as makmal-hub-1796369335 (p4, c1, k30).
+makmaliot-mqtt  | 1796370368: New connection from 127.0.0.1:37498 on port 1883.
+makmaliot-mqtt  | 1796370368: New client connected from 127.0.0.1:37498 as makmal-ujian (p4, c1, k15).
+makmaliot-mqtt  | 1796370369: Client makmal-ujian [127.0.0.1:37498] disconnected: connection closed by client.
+makmaliot-mqtt  | 1796371016: New connection from 127.0.0.1:47542 on port 1883.
+makmaliot-mqtt  | 1796371016: New client connected from 127.0.0.1:47542 as makmal-ujian-projek (p4, c1, k15).
+makmaliot-mqtt  | 1796371020: Client makmal-ujian-projek [127.0.0.1:47542] disconnected: connection closed by client.
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     127.0.0.1:41008 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Merge files: {'bootloader': True, 'partitions': True, 'app': True}
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Placed bootloader.bin at 0x1000 (18192 bytes)
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Placed partition-table.bin at 0x8000 (3072 bytes)
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Placed velxio-sketch.bin at 0x10000 (850016 bytes)
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Merged flash image (trimmed): 915552 bytes (would have been 4194304 bytes unpadded)
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Compilation successful — 1192 KB (base64), has_wifi=True
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/a5a9cb8c18f7479f8ecfee9f9a5111a1 HTTP/1.0" 200 OK
+makmaliot       | INFO:     ('172.18.0.1', 0) - "WebSocket /api/simulation/ws/d7a79d35-3dd0-4986-9cd6-2b2735af8d68%3A%3Aesp32" [accepted]
+makmaliot       | INFO:     connection open
+makmaliot       | INFO:     172.18.0.1:0 - "POST /api/metrics/run HTTP/1.0" 404 Not Found
+makmaliot       | INFO app.api.routes.simulation: [d7a79d35-3dd0-4986-9cd6-2b2735af8d68::esp32] start_esp32 board=esp32 firmware=894KB lib_available=True sensors=0 wifi=True hostfwd=36679 spi_map=0
+makmaliot       | INFO app.services.esp32_lib_manager: Launching esp32_worker for d7a79d35-3dd0-4986-9cd6-2b2735af8d68::esp32 (machine=esp32-picsimlab, script=/app/app/services/esp32_worker.py, python=/usr/local/bin/python3.12)
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:d7a79d35-3dd0-4986-9cd6-2b2735af8d68::esp32] [esp32_worker] Loading library: /app/lib/libqemu-xtensa.so (46920224 bytes)
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:d7a79d35-3dd0-4986-9cd6-2b2735af8d68::esp32] [esp32_worker] WiFi radio attached (sketch wants WiFi: True): -nic user,model=esp32_wifi,net=192.168.4.0/24,hostfwd=tcp:127.0.0.1:36679-192.168.4.15:80
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:d7a79d35-3dd0-4986-9cd6-2b2735af8d68::esp32] [esp32_worker] [gpio-matrix] libqemu 1.1.0+ detected; callback path active (poll thread runs as a safety net during burn-in)
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:d7a79d35-3dd0-4986-9cd6-2b2735af8d68::esp32] Adding SPI flash device
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:d7a79d35-3dd0-4986-9cd6-2b2735af8d68::esp32] [esp32_worker] I2C targets registered: []
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:d7a79d35-3dd0-4986-9cd6-2b2735af8d68::esp32] [esp32_worker] [bus_map] 0 portable SPI responder(s) hosted here
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:d7a79d35-3dd0-4986-9cd6-2b2735af8d68::esp32] [esp32_worker] [pads] module pulls: {}
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:d7a79d35-3dd0-4986-9cd6-2b2735af8d68::esp32] [esp32_worker] QEMU started: machine=esp32-picsimlab firmware=/tmp/tmpmbclolu5.bin
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:d7a79d35-3dd0-4986-9cd6-2b2735af8d68::esp32] [esp32_worker] QEMU args: ['qemu', '-M', 'esp32-picsimlab', '-nographic', '-L', '/app/lib', '-drive', 'file=/tmp/tmpmbclolu5.bin,if=mtd,format=raw', '-drive', 'file=/tmp/tmpx295y238.efuse,if=none,format=raw,id=efuse', '-global', 'driver=nvram.esp32.efuse,property=drive,value=efuse', '-nic', 'user,model=esp32_wifi,net=192.168.4.0/24,hostfwd=tcp:127.0.0.1:36679-192.168.4.15:80']
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:d7a79d35-3dd0-4986-9cd6-2b2735af8d68::esp32] [esp32_worker] [wifi-uart] WiFi connected, IP 192.168.4.15
+makmaliot       | INFO:     127.0.0.1:56302 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     connection closed
+makmaliot       | INFO app.services.esp32_lib_manager: WorkerInstance d7a79d35-3dd0-4986-9cd6-2b2735af8d68::esp32 shut down
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/config HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/config HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/news/feed HTTP/1.0" 200 OK
+makmaliot       | INFO:     127.0.0.1:56352 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/libraries/list HTTP/1.0" 200 OK
+makmaliot       | Installing library: PubSubClient
+makmaliot       | Successfully installed PubSubClient
+makmaliot       | INFO:     172.18.0.1:0 - "POST /api/libraries/install HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=9007199254740991&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "POST /api/compile/start HTTP/1.0" 200 OK
+makmaliot       | INFO app.api.routes.compile: [compile] Using ESP-IDF for esp32:esp32:esp32
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Compiling for esp32 (FQBN: esp32:esp32:esp32)
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Files: ['sketch.ino']
+makmaliot       | INFO app.services.espidf_compiler: [espidf] mode=arduino idf=v5 (/opt/esp-idf-v5)
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Using persistent build dir: /var/lib/velxio-build/esp32/v_f426423e8f36/project
+makmaliot       | INFO app.services.espidf_compiler: [espidf] WiFi normalized: unknown SSIDs→Velxio-GUEST (channel 6), virtual ones kept, open auth
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Arduino libraries dir: /root/Arduino/libraries
+makmaliot       | INFO app.services.espidf_compiler: [espidf] ext_headers detected: ['PubSubClient.h', 'WiFi.h']
+makmaliot       | INFO app.services.espidf_compiler: [espidf] arduino_libs: /root/Arduino/libraries
+makmaliot       | INFO app.services.espidf_compiler: [espidf] esp32_libs: /opt/arduino-esp32-3/libraries
+makmaliot       | INFO app.services.espidf_compiler: [espidf] library manifest scope active: ['PubSubClient']
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Merging "PubSubClient" into user_libs_all for <PubSubClient.h>
+makmaliot       | INFO app.services.espidf_compiler: [espidf] "PubSubClient": include walk -> 1 external header(s), 1 new
+makmaliot       | INFO app.services.espidf_compiler: [espidf] <WiFi.h> is provided by the arduino-esp32 core — never resolving against user libraries
+makmaliot       | INFO app.services.espidf_compiler: [espidf] <Client.h> is provided by the arduino-esp32 core — never resolving against user libraries
+makmaliot       | INFO app.services.espidf_compiler: [espidf] include roots (1 library): ['PubSubClient/src']
+makmaliot       | INFO app.services.espidf_compiler: [espidf] user_libs_all: 1 source files, 1 resolved headers
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Patched main CMakeLists: INCLUDE_DIRS += user_libs_all
+makmaliot       | INFO app.services.espidf_compiler: [espidf] 7 changed input(s) given a new mtime
+makmaliot       | INFO app.services.espidf_compiler: [espidf] cmake: cmake -G Ninja -Wno-dev -DIDF_TARGET=esp32 -DCMAKE_BUILD_TYPE=Release -DSDKCONFIG_DEFAULTS=/var/lib/velxio-build/esp32/v_f426423e8f36/project/sdkconfig.defaults -DPYTHON_DEPS_CHECKED=1 /var/lib/velxio-build/esp32/v_f426423e8f36/project -DCCACHE_ENABLE=1
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/aa699087bdd340dd80a48da9636853e8 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/aa699087bdd340dd80a48da9636853e8 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/aa699087bdd340dd80a48da9636853e8 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/aa699087bdd340dd80a48da9636853e8 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/aa699087bdd340dd80a48da9636853e8 HTTP/1.0" 200 OK
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Building with ninja...
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/aa699087bdd340dd80a48da9636853e8 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/aa699087bdd340dd80a48da9636853e8 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/aa699087bdd340dd80a48da9636853e8 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/aa699087bdd340dd80a48da9636853e8 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/aa699087bdd340dd80a48da9636853e8 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/aa699087bdd340dd80a48da9636853e8 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/aa699087bdd340dd80a48da9636853e8 HTTP/1.0" 200 OK
+makmaliot       | INFO:     127.0.0.1:51400 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/aa699087bdd340dd80a48da9636853e8 HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/aa699087bdd340dd80a48da9636853e8 HTTP/1.0" 200 OK
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Merge files: {'bootloader': True, 'partitions': True, 'app': True}
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Placed bootloader.bin at 0x1000 (18192 bytes)
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Placed partition-table.bin at 0x8000 (3072 bytes)
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Placed velxio-sketch.bin at 0x10000 (826592 bytes)
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Merged flash image (trimmed): 892128 bytes (would have been 4194304 bytes unpadded)
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Compilation successful — 1161 KB (base64), has_wifi=True
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/aa699087bdd340dd80a48da9636853e8 HTTP/1.0" 200 OK
+makmaliot       | INFO:     ('172.18.0.1', 0) - "WebSocket /api/simulation/ws/bbea251f-291c-4e99-bfd4-cb82a228306d%3A%3Aesp32" [accepted]
+makmaliot       | INFO:     connection open
+makmaliot       | INFO:     172.18.0.1:0 - "POST /api/metrics/run HTTP/1.0" 404 Not Found
+makmaliot       | INFO app.api.routes.simulation: [bbea251f-291c-4e99-bfd4-cb82a228306d::esp32] start_esp32 board=esp32 firmware=871KB lib_available=True sensors=0 wifi=True hostfwd=36113 spi_map=0
+makmaliot       | INFO app.services.esp32_lib_manager: Launching esp32_worker for bbea251f-291c-4e99-bfd4-cb82a228306d::esp32 (machine=esp32-picsimlab, script=/app/app/services/esp32_worker.py, python=/usr/local/bin/python3.12)
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:bbea251f-291c-4e99-bfd4-cb82a228306d::esp32] [esp32_worker] Loading library: /app/lib/libqemu-xtensa.so (46920224 bytes)
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:bbea251f-291c-4e99-bfd4-cb82a228306d::esp32] [esp32_worker] WiFi radio attached (sketch wants WiFi: True): -nic user,model=esp32_wifi,net=192.168.4.0/24,hostfwd=tcp:127.0.0.1:36113-192.168.4.15:80
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:bbea251f-291c-4e99-bfd4-cb82a228306d::esp32] [esp32_worker] [gpio-matrix] libqemu 1.1.0+ detected; callback path active (poll thread runs as a safety net during burn-in)
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:bbea251f-291c-4e99-bfd4-cb82a228306d::esp32] Adding SPI flash device
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:bbea251f-291c-4e99-bfd4-cb82a228306d::esp32] [esp32_worker] I2C targets registered: []
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:bbea251f-291c-4e99-bfd4-cb82a228306d::esp32] [esp32_worker] [bus_map] 0 portable SPI responder(s) hosted here
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:bbea251f-291c-4e99-bfd4-cb82a228306d::esp32] [esp32_worker] [pads] module pulls: {}
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:bbea251f-291c-4e99-bfd4-cb82a228306d::esp32] [esp32_worker] QEMU started: machine=esp32-picsimlab firmware=/tmp/tmpt327a2_y.bin
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:bbea251f-291c-4e99-bfd4-cb82a228306d::esp32] [esp32_worker] QEMU args: ['qemu', '-M', 'esp32-picsimlab', '-nographic', '-L', '/app/lib', '-drive', 'file=/tmp/tmpt327a2_y.bin,if=mtd,format=raw', '-drive', 'file=/tmp/tmpuhp8mgt7.efuse,if=none,format=raw,id=efuse', '-global', 'driver=nvram.esp32.efuse,property=drive,value=efuse', '-nic', 'user,model=esp32_wifi,net=192.168.4.0/24,hostfwd=tcp:127.0.0.1:36113-192.168.4.15:80']
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:bbea251f-291c-4e99-bfd4-cb82a228306d::esp32] [esp32_worker] [wifi-uart] WiFi connected, IP 192.168.4.15
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:bbea251f-291c-4e99-bfd4-cb82a228306d::esp32] [esp32_worker] [wifi-uart] MQTT connected
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     connection closed
+makmaliot       | INFO app.services.esp32_lib_manager: WorkerInstance bbea251f-291c-4e99-bfd4-cb82a228306d::esp32 shut down
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/config HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/config HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/news/feed HTTP/1.0" 200 OK
+makmaliot       | INFO:     127.0.0.1:60138 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/libraries/list HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=9007199254740991&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     127.0.0.1:56982 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     127.0.0.1:55688 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     127.0.0.1:53776 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     127.0.0.1:59248 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     127.0.0.1:49302 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     127.0.0.1:59856 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     127.0.0.1:35170 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     127.0.0.1:34198 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     127.0.0.1:50498 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     127.0.0.1:47456 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     127.0.0.1:57192 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     127.0.0.1:45792 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     127.0.0.1:36146 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     127.0.0.1:55190 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     127.0.0.1:53842 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     127.0.0.1:50366 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     127.0.0.1:56744 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     127.0.0.1:34158 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     127.0.0.1:46522 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     127.0.0.1:35390 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/config HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/config HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/news/feed HTTP/1.0" 200 OK
+makmaliot       | INFO:     127.0.0.1:36964 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/libraries/list HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=9007199254740991&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "POST /api/compile/start HTTP/1.0" 200 OK
+makmaliot       | INFO app.api.routes.compile: [compile] Using ESP-IDF for esp32:esp32:esp32
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Compiling for esp32 (FQBN: esp32:esp32:esp32)
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Files: ['sketch.ino']
+makmaliot       | INFO app.services.espidf_compiler: [espidf] mode=arduino idf=v5 (/opt/esp-idf-v5)
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Using persistent build dir: /var/lib/velxio-build/esp32/v_58d9678f5f50/project
+makmaliot       | INFO app.services.espidf_compiler: [espidf] WiFi normalized: unknown SSIDs→Velxio-GUEST (channel 6), virtual ones kept, open auth
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Arduino libraries dir: /root/Arduino/libraries
+makmaliot       | INFO app.services.espidf_compiler: [espidf] ext_headers detected: ['PubSubClient.h', 'WiFi.h', 'DHT.h']
+makmaliot       | INFO app.services.espidf_compiler: [espidf] arduino_libs: /root/Arduino/libraries
+makmaliot       | INFO app.services.espidf_compiler: [espidf] esp32_libs: /opt/arduino-esp32-3/libraries
+makmaliot       | INFO app.services.espidf_compiler: [espidf] library manifest scope active: ['Adafruit Unified Sensor', 'DHT sensor library', 'PubSubClient']
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Merging "PubSubClient" into user_libs_all for <PubSubClient.h>
+makmaliot       | INFO app.services.espidf_compiler: [espidf] "PubSubClient": include walk -> 1 external header(s), 1 new
+makmaliot       | INFO app.services.espidf_compiler: [espidf] <WiFi.h> is provided by the arduino-esp32 core — never resolving against user libraries
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Merging "DHT_sensor_library" into user_libs_all for <DHT.h>
+makmaliot       | INFO app.services.espidf_compiler: [espidf] "DHT_sensor_library": include walk -> 1 external header(s), 1 new
+makmaliot       | INFO app.services.espidf_compiler: [espidf] <Client.h> is provided by the arduino-esp32 core — never resolving against user libraries
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Merging "Adafruit_Unified_Sensor" into user_libs_all for <Adafruit_Sensor.h>
+makmaliot       | INFO app.services.espidf_compiler: [espidf] "Adafruit_Unified_Sensor": include walk -> 1 external header(s), 1 new
+makmaliot       | WARNING app.services.espidf_compiler: [espidf] Library for <WProgram.h> not found — build may fail
+makmaliot       | INFO app.services.espidf_compiler: [espidf] include roots (3 libraries): ['PubSubClient/src', 'DHT_sensor_library', 'Adafruit_Unified_Sensor']
+makmaliot       | INFO app.services.espidf_compiler: [espidf] user_libs_all: 4 source files, 3 resolved headers
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Patched main CMakeLists: INCLUDE_DIRS += user_libs_all
+makmaliot       | INFO app.services.espidf_compiler: [espidf] 13 changed input(s) given a new mtime
+makmaliot       | INFO app.services.espidf_compiler: [espidf] cmake: cmake -G Ninja -Wno-dev -DIDF_TARGET=esp32 -DCMAKE_BUILD_TYPE=Release -DSDKCONFIG_DEFAULTS=/var/lib/velxio-build/esp32/v_58d9678f5f50/project/sdkconfig.defaults -DPYTHON_DEPS_CHECKED=1 /var/lib/velxio-build/esp32/v_58d9678f5f50/project -DCCACHE_ENABLE=1
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/fa40e162f8854d2581557192ecc44afe HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/fa40e162f8854d2581557192ecc44afe HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/fa40e162f8854d2581557192ecc44afe HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/fa40e162f8854d2581557192ecc44afe HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/fa40e162f8854d2581557192ecc44afe HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/fa40e162f8854d2581557192ecc44afe HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/fa40e162f8854d2581557192ecc44afe HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/fa40e162f8854d2581557192ecc44afe HTTP/1.0" 200 OK
+makmaliot       | INFO:     127.0.0.1:36850 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/fa40e162f8854d2581557192ecc44afe HTTP/1.0" 200 OK
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Building with ninja...
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/fa40e162f8854d2581557192ecc44afe HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/fa40e162f8854d2581557192ecc44afe HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/fa40e162f8854d2581557192ecc44afe HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/fa40e162f8854d2581557192ecc44afe HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/fa40e162f8854d2581557192ecc44afe HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/fa40e162f8854d2581557192ecc44afe HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/fa40e162f8854d2581557192ecc44afe HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/fa40e162f8854d2581557192ecc44afe HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/fa40e162f8854d2581557192ecc44afe HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/fa40e162f8854d2581557192ecc44afe HTTP/1.0" 200 OK
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Merge files: {'bootloader': True, 'partitions': True, 'app': True}
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Placed bootloader.bin at 0x1000 (18192 bytes)
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Placed partition-table.bin at 0x8000 (3072 bytes)
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Placed velxio-sketch.bin at 0x10000 (845216 bytes)
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Merged flash image (trimmed): 910752 bytes (would have been 4194304 bytes unpadded)
+makmaliot       | INFO app.services.espidf_compiler: [espidf] Compilation successful — 1185 KB (base64), has_wifi=True
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/compile/status/fa40e162f8854d2581557192ecc44afe HTTP/1.0" 200 OK
+makmaliot       | INFO:     ('172.18.0.1', 0) - "WebSocket /api/simulation/ws/204f7415-1e47-44ca-85c2-474542704979%3A%3Aesp32" [accepted]
+makmaliot       | INFO:     connection open
+makmaliot       | INFO:     172.18.0.1:0 - "POST /api/metrics/run HTTP/1.0" 404 Not Found
+makmaliot       | INFO app.api.routes.simulation: [204f7415-1e47-44ca-85c2-474542704979::esp32] start_esp32 board=esp32 firmware=889KB lib_available=True sensors=1 wifi=True hostfwd=58989 spi_map=0
+makmaliot       | INFO app.services.esp32_lib_manager: Launching esp32_worker for 204f7415-1e47-44ca-85c2-474542704979::esp32 (machine=esp32-picsimlab, script=/app/app/services/esp32_worker.py, python=/usr/local/bin/python3.12)
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:204f7415-1e47-44ca-85c2-474542704979::esp32] [esp32_worker] Loading library: /app/lib/libqemu-xtensa.so (46920224 bytes)
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:204f7415-1e47-44ca-85c2-474542704979::esp32] [esp32_worker] WiFi radio attached (sketch wants WiFi: True): -nic user,model=esp32_wifi,net=192.168.4.0/24,hostfwd=tcp:127.0.0.1:58989-192.168.4.15:80
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:204f7415-1e47-44ca-85c2-474542704979::esp32] [esp32_worker] [gpio-matrix] libqemu 1.1.0+ detected; callback path active (poll thread runs as a safety net during burn-in)
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:204f7415-1e47-44ca-85c2-474542704979::esp32] Adding SPI flash device
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:204f7415-1e47-44ca-85c2-474542704979::esp32] [esp32_worker] I2C targets registered: []
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:204f7415-1e47-44ca-85c2-474542704979::esp32] [esp32_worker] [bus_map] 0 portable SPI responder(s) hosted here
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:204f7415-1e47-44ca-85c2-474542704979::esp32] [esp32_worker] [pads] module pulls: {}
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:204f7415-1e47-44ca-85c2-474542704979::esp32] [esp32_worker] QEMU started: machine=esp32-picsimlab firmware=/tmp/tmpuk11ni_r.bin
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:204f7415-1e47-44ca-85c2-474542704979::esp32] [esp32_worker] QEMU args: ['qemu', '-M', 'esp32-picsimlab', '-nographic', '-L', '/app/lib', '-drive', 'file=/tmp/tmpuk11ni_r.bin,if=mtd,format=raw', '-drive', 'file=/tmp/tmpy3nef4vb.efuse,if=none,format=raw,id=efuse', '-global', 'driver=nvram.esp32.efuse,property=drive,value=efuse', '-nic', 'user,model=esp32_wifi,net=192.168.4.0/24,hostfwd=tcp:127.0.0.1:58989-192.168.4.15:80']
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:204f7415-1e47-44ca-85c2-474542704979::esp32] [esp32_worker] [wifi-uart] WiFi connected
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:204f7415-1e47-44ca-85c2-474542704979::esp32] [esp32_worker] [wifi-uart] MQTT connected
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:204f7415-1e47-44ca-85c2-474542704979::esp32] [esp32_worker] DHT22 armed (input release) gpio=4 temp=25.0 hum=60.0 payload=[2, 88, 0, 250, 84]
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:204f7415-1e47-44ca-85c2-474542704979::esp32] [esp32_worker] DHT22 line released by the settle timer gpio=4 phase=82 {'reads': 1833, 'stalls': 1832, 'gap_p50_us': 16.38, 'gap_p95_us': 22.0, 'gap_max_us': 2191.82, 'frame_us': 90399.5}
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:204f7415-1e47-44ca-85c2-474542704979::esp32] [esp32_worker] DHT22 armed (input release) gpio=4 temp=35.0 hum=60.0 payload=[2, 88, 1, 94, 185]
+makmaliot       | INFO app.services.esp32_lib_manager: [worker:204f7415-1e47-44ca-85c2-474542704979::esp32] [esp32_worker] DHT22 line released by the settle timer gpio=4 phase=82 {'reads': 1881, 'stalls': 1880, 'gap_p50_us': 14.47, 'gap_p95_us': 20.94, 'gap_max_us': 199.98, 'frame_us': 59585.5}
+makmaliot       | INFO:     127.0.0.1:52422 - "GET /health HTTP/1.0" 200 OK
+makmaliot       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+makmaliot       | INFO:     connection closed
+makmaliot       | INFO app.services.esp32_lib_manager: WorkerInstance 204f7415-1e47-44ca-85c2-474542704979::esp32 shut down

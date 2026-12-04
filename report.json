@@ -1,0 +1,178 @@
+{
+  "meta": {
+    "when": "2026-12-04 07:57:00 UTC",
+    "commit": "7049694abdbcd550b8c5f82c88cd6296950474a3"
+  },
+  "results": [
+    {
+      "code": "M1",
+      "lab": "led-berkelip",
+      "status": "fail",
+      "log": [
+        "loaded; state {'boards': [{'id': 'arduino-uno', 'kind': 'arduino-uno', 'running': False}], 'components': ['led1:led'], 'wires': 2, 'files': ['sketch.ino']}",
+        "clicked Run at 4s"
+      ],
+      "errors": [],
+      "passed": 7,
+      "total": 9,
+      "failing": [
+        "run: \"LED HIDUP\" printed",
+        "run: \"LED MATI\" printed"
+      ],
+      "seconds": 240,
+      "serial_tail": "\n",
+      "page_text_tail": "SirkitLab\nFile\nEdit\nView\nRun\nAccount\nHelp\nLibraries\nArduino Uno\nSerial\nScope\n1\nAdd\nWORKSPACE\n⬤\nArduino Uno\nsketch.ino\nlibraries.json\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(13, OUTPUT);\n}\nvoid loop() {\n  digitalWrite(13, HIGH); Serial.println\n  digitalWrite(13, LOW);  Serial.println\n}\n  (\"LED HIDUP\"); delay(500);\n  (\"LED MATI\");  delay(500);\nOUTPUT\n✕ 1\nAll\nErrors\nWarnings\nAuto\n✕\nCircuit check\nBOARD\n07:29:27\nLED led1 is carrying 122.7 mA — above the 20 mA absolute maximum. Add or increase the series resistor.\nLED\nDC\nSPICE 3 nets | 0 ms\n100%\n🧪\nLab\nCircuit verification\n\n1 error and 0 warnings found. Running anyway is at your own risk.\n\nERROR\nled1: LED led1 is carrying 122.7 mA — above the 20 mA absolute maximum. Add or increase the series resistor.\nCancel\nRun anyway"
+    },
+    {
+      "code": "M2",
+      "lab": "butang-tekan",
+      "status": "fail",
+      "log": [
+        "loaded; state {'boards': [{'id': 'arduino-uno', 'kind': 'arduino-uno', 'running': False}], 'components': ['led1:led', 'btn1:pushbutton'], 'wires': 4, 'files': ['sketch.ino']}",
+        "clicked Run at 3s"
+      ],
+      "errors": [],
+      "passed": 6,
+      "total": 7,
+      "failing": [
+        "run-butang: \"DITEKAN\" printed"
+      ],
+      "seconds": 240,
+      "serial_tail": "\n",
+      "page_text_tail": "SirkitLab\nFile\nEdit\nView\nRun\nAccount\nHelp\nLibraries\nArduino Uno\nSerial\nScope\n2\nAdd\nWORKSPACE\n⬤\nArduino Uno\nsketch.ino\nlibraries.json\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\nconst int BUTANG = 2;\nconst int LED = 13;\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(LED, OUTPUT);\n  pinMode(BUTANG, INPUT_PULLUP);\n  Serial.println(\"SEDIA\");\n}\nvoid loop() {\n  int keadaan = digitalRead(BUTANG);\n  if (keadaan == LOW) { digitalWrite(LED, \n  HIGH); Serial.println(\"DITEKAN\"); }\n  else { digitalWrite(LED, LOW); }\n  delay(100);\n}\nOUTPUT\n✕ 1\nAll\nErrors\nWarnings\nAuto\n✕\nCircuit check\nBOARD\n07:33:28\nLED led1 is carrying 122.7 mA — above the 20 mA absolute maximum. Add or increase the series resistor.\nLED\nPushbutton\nDC\nSPICE 4 nets | 0 ms\n100%\n🧪\nLab\nCircuit verification\n\n1 error and 0 warnings found. Running anyway is at your own risk.\n\nERROR\nled1: LED led1 is carrying 122.7 mA — above the 20 mA absolute maximum. Add or increase the series resistor.\nCancel\nRun anyway"
+    },
+    {
+      "code": "M3",
+      "lab": "lampu-isyarat",
+      "status": "fail",
+      "log": [
+        "loaded; state {'boards': [{'id': 'arduino-uno', 'kind': 'arduino-uno', 'running': False}], 'components': ['ledm:led', 'ledk:led', 'ledh:led'], 'wires': 6, 'files': ['sketch.ino']}",
+        "clicked Run at 4s"
+      ],
+      "errors": [],
+      "passed": 8,
+      "total": 11,
+      "failing": [
+        "run-isyarat: MERAH phase",
+        "run-isyarat: HIJAU phase",
+        "run-isyarat: KUNING phase"
+      ],
+      "seconds": 241,
+      "serial_tail": "\n",
+      "page_text_tail": "SirkitLab\nFile\nEdit\nView\nRun\nAccount\nHelp\nLibraries\nArduino Uno\nSerial\nScope\n3\nAdd\nWORKSPACE\n⬤\nArduino Uno\nsketch.ino\nlibraries.json\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\nconst int MERAH = 12, KUNING = 11, HIJAU = \nvoid padamSemua() { digitalWrite(MERAH, \nvoid lampuMerah()  { padamSemua(); \nvoid lampuKuning() { padamSemua(); \n10;\nLOW); digitalWrite(KUNING, LOW); digitalWrite\n(HIJAU, LOW); }\ndigitalWrite(MERAH, HIGH);  Serial.println\n(\"MERAH\"); }\ndigitalWrite(KUNING, HIGH); Serial.println\n(\"KUNING\"); }\nvoid lampuHijau()  { padamSemua(); \ndigitalWrite(HIJAU, HIGH);  Serial.println\n(\"HIJAU\"); }\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(MERAH, OUTPUT); pinMode(KUNING, \n  OUTPUT); pinMode(HIJAU, OUTPUT);\n}\nvoid loop() {\n  lampuMerah(); delay(500); lampuHijau(); \n  delay(400); lampuKuning(); delay(200);\n}\nOUTPUT\n✕ 3\nAll\nErrors\nWarnings\nAuto\n✕\nCircuit check\nBOARD\n07:37:28\nLED ledm is carrying 122.7 mA — above the 20 mA absolute maximum. Add or increase the series resistor.\n07:37:28\nLED ledk is carrying 114.0 mA — above the 20 mA absolute maximum. Add or increase the series resistor.\n07:37:28\nLED ledh is carrying 104.9 mA — above the 20 mA absolute maximum. Add or increase the series resistor.\nLED\nLED\nLED\nDC\nSPICE 5 nets | 0 ms\n100%\n🧪\nLab\nCircuit verification\n\n3 errors and 0 warnings found. Running anyway is at your own risk.\n\nERROR\nledm: LED ledm is carrying 122.7 mA — above the 20 mA absolute maximum. Add or increase the series resistor.\nERROR\nledk: LED ledk is carrying 114.0 mA — above the 20 mA absolute maximum. Add or increase the series resistor.\nERROR\nledh: LED ledh is carrying 104.9 mA — above the 20 mA absolute maximum. Add or increase the series resistor.\nCancel\nRun anyway"
+    },
+    {
+      "code": "M4",
+      "lab": "sensor-cahaya-ldr",
+      "status": "pass",
+      "log": [
+        "loaded; state {'boards': [{'id': 'arduino-uno', 'kind': 'arduino-uno', 'running': False}], 'components': ['ldr1:photoresistor-sensor'], 'wires': 3, 'files': ['sketch.ino']}",
+        "clicked Run at 3s",
+        "sensor ldr1 {'lux': 1000} (bright 1000 lux)",
+        "sensor ldr1 {'lux': 0.1} (dark 0.1 lux)"
+      ],
+      "errors": [],
+      "passed": 8,
+      "total": 8,
+      "failing": [],
+      "seconds": 12,
+      "serial_tail": "\nCahaya: 12 % (raw 128)\r\nGELAP\r\nCahaya: 12 % (raw 128)\r\nGELAP\r\nCahaya: 12 % (raw 128)\r\nGELAP\r\nCahaya: 12 % (raw 128)\r\nGELAP\r\nCahaya: 12 % (raw 128)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\n"
+    },
+    {
+      "code": "M5",
+      "lab": "sensor-suhu-dht22",
+      "status": "pass",
+      "log": [
+        "loaded; state {'boards': [{'id': 'arduino-uno', 'kind': 'arduino-uno', 'running': False}], 'components': ['dht1:dht22'], 'wires': 3, 'files': ['sketch.ino']}",
+        "clicked Run at 6s"
+      ],
+      "errors": [],
+      "passed": 8,
+      "total": 8,
+      "failing": [],
+      "seconds": 12,
+      "serial_tail": "\nSuhu: 28.00 C\r\nKelembapan: 65.00 %\r\n"
+    },
+    {
+      "code": "M6",
+      "lab": "paparan-lcd",
+      "status": "pass",
+      "log": [
+        "loaded; state {'boards': [{'id': 'arduino-uno', 'kind': 'arduino-uno', 'running': False}], 'components': ['dht1:dht22', 'lcd1:lcd1602-i2c'], 'wires': 7, 'files': ['sketch.ino']}",
+        "clicked Run at 5s"
+      ],
+      "errors": [],
+      "passed": 9,
+      "total": 9,
+      "failing": [],
+      "seconds": 9,
+      "serial_tail": "\nLCD OK\r\n"
+    },
+    {
+      "code": "M7",
+      "lab": "esp32-wifi",
+      "status": "pass",
+      "log": [
+        "loaded; state {'boards': [{'id': 'esp32', 'kind': 'esp32', 'running': False}], 'components': [], 'wires': 0, 'files': ['sketch.ino']}",
+        "clicked Run at 4s"
+      ],
+      "errors": [],
+      "passed": 6,
+      "total": 6,
+      "failing": [],
+      "seconds": 211,
+      "serial_tail": "\nets Jul 29 2019 12:21:46\r\n\r\nrst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)\r\nconfigsip: 0, SPIWP:0xee\r\nclk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00\r\nmode:DIO, clock div:2\r\nload:0x3fff0030,len:1396\r\nload:0x40078000,len:13700\r\nload:0x40080400,len:3008\r\nentry 0x40080574\r\nW (5714) phy_init: failed to load RF calibration data (0x1102), falling back to full calibration\r\n....\nWiFi connected, IP 192.168.4.15\r\nHTTP server started\r\n"
+    },
+    {
+      "code": "M8",
+      "lab": "esp32-mqtt-papan-pemuka",
+      "status": "pass",
+      "log": [
+        "loaded; state {'boards': [{'id': 'esp32', 'kind': 'esp32', 'running': False}], 'components': [], 'wires': 0, 'files': ['sketch.ino']}",
+        "clicked Run at 5s"
+      ],
+      "errors": [],
+      "passed": 5,
+      "total": 5,
+      "failing": [],
+      "seconds": 39,
+      "serial_tail": "\nets Jul 29 2019 12:21:46\r\n\r\nrst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)\r\nconfigsip: 0, SPIWP:0xee\r\nclk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00\r\nmode:DIO, clock div:2\r\nload:0x3fff0030,len:1396\r\nload:0x40078000,len:13700\r\nload:0x40080400,len:3008\r\nentry 0x40080574\r\nW (5648) phy_init: failed to load RF calibration data (0x1102), falling back to full calibration\r\n....\nWiFi connected, IP 192.168.4.15\nMQTT connected\r\nHantar [makmal/ujian/suhu]: 27.5\n"
+    },
+    {
+      "code": "M9",
+      "lab": "kawalan-jauh",
+      "status": "fail",
+      "log": [
+        "loaded; state {'boards': [{'id': 'esp32', 'kind': 'esp32', 'running': False}], 'components': ['led1:led'], 'wires': 2, 'files': ['sketch.ino']}",
+        "clicked Run at 4s"
+      ],
+      "errors": [],
+      "passed": 4,
+      "total": 7,
+      "failing": [
+        "run-kawalan: Connected to the broker",
+        "kawal: LED turned on remotely",
+        "kawal: LED turned off remotely"
+      ],
+      "seconds": 600,
+      "serial_tail": "\n",
+      "page_text_tail": "SirkitLab\nFile\nEdit\nView\nRun\nAccount\nHelp\nArduino C++\nMicroPython\nESP-IDF\nESP32 DevKit V1\nSerial\nScope\nAdd\nWORKSPACE\n⬡\nESP32 DevKit V1\nsketch.ino\nlibraries.json\n1\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n#include <WiFi.h>\n#include <PubSubClient.h>\nconst char* WIFI_SSID = \"SirkitLab-WiFi\";\nconst char* MQTT_BROKER = \"192.168.4.2\";\nconst char* MY_ID = \"ujian\";\nconst int LED = 2;\nWiFiClient net;\nPubSubClient mqtt(net);\nString topikLed;\nvoid terimaMesej(char* topik, byte* payload, \nunsigned int panjang) {\n  String mesej;\n  for (unsigned int i = 0; i < panjang; i++) \n  mesej += (char)payload[i];\n  Serial.printf(\"Terima [%s]: %s\\n\", topik, \n  mesej.c_str());\n  if (mesej == \"1\") { digitalWrite(LED, \n  HIGH); Serial.println(\"LED HIDUP\"); }\n  if (mesej == \"0\") { digitalWrite(LED, \n  LOW);  Serial.println(\"LED MATI\"); }\n}\nvoid connectMQTT() {\n  mqtt.setServer(MQTT_BROKER, 1883);\n  while (!mqtt.connected()) {\n    if (mqtt.connect(\"makmal-ujian-led\")) {\n      Serial.println(\"MQTT connected\");\n      mqtt.subscribe(topikLed.c_str());\n    } else { Serial.printf(\"MQTT gagal, \n    rc=%d\\n\", mqtt.state()); delay(2000); }\n  }\n}\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED, OUTPUT);\n  WiFi.mode(WIFI_STA);\nOUTPUT\n✕ 1\nAll\nErrors\nWarnings\nAuto\n✕\nCircuit check\nBOARD\n07:46:13\nLED led1 has nothing limiting its current (no series resistor) — a real LED would burn out at once. Add a series resistor.\nLED\nDC\nSPICE 3 nets | 0 ms\n100%\n🧪\nLab\nCircuit verification\n\n1 error and 0 warnings found. Running anyway is at your own risk.\n\nERROR\nled1: LED led1 has nothing limiting its current (no series resistor) — a real LED would burn out at once. Add a series resistor.\nCancel\nRun anyway"
+    },
+    {
+      "code": "M10",
+      "lab": "projek-bilik-server",
+      "status": "pass",
+      "log": [
+        "loaded; state {'boards': [{'id': 'esp32', 'kind': 'esp32', 'running': False}], 'components': ['dht1:dht22', 'bz1:buzzer'], 'wires': 5, 'files': ['sketch.ino']}",
+        "clicked Run at 4s",
+        "sensor dht1 {'temperature': 35} (35 C)"
+      ],
+      "errors": [],
+      "passed": 12,
+      "total": 12,
+      "failing": [],
+      "seconds": 50,
+      "serial_tail": "\nets Jul 29 2019 12:21:46\r\n\r\nrst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)\r\nconfigsip: 0, SPIWP:0xee\r\nclk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00\r\nmode:DIO, clock div:2\r\nload:0x3fff0030,len:1396\r\nload:0x40078000,len:13700\r\nload:0x40080400,len:3008\r\nentry 0x40080574\r\nW (4648) phy_init: failed to load RF calibration data (0x1102), falling back to full calibration\r\nWiFi connected\r\nMQTT connected\r\nHantar [makmal/ujian/bilik-server/suhu]: 25.0\nHantar [makmal/ujian/bilik-server/kelembapan]: 60.0\nHantar [makmal/ujian/bilik-server/suhu]: 35.0\nHantar [makmal/ujian/bilik-server/kelembapan]: 60.0\nHantar [makmal/ujian/bilik-server/amaran]: Suhu tinggi: 35.0\n"
+    }
+  ]
+}
