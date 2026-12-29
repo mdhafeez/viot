@@ -16,10 +16,14 @@ WORKDIR /app
 COPY frontend/ frontend/
 COPY scripts/ scripts/
 WORKDIR /app/frontend
+# build:sirkitlab skips Velxio's SEO prerender (scripts/prerender-seo.mjs):
+# its per-page HTML points link previews at velxio.dev, so a shared
+# SirkitLab link showed Velxio's card. Every route now gets index.html,
+# which carries SirkitLab's own preview tags.
 RUN npm install -g npm@11 --no-audit --no-fund \
  && rm -f package-lock.json \
  && npm install --include=optional \
- && npm run build:docker
+ && npm run build:sirkitlab
 
 # ---- Stage 2: Velxio runtime + SirkitLab backend and frontend ----
 FROM ${VELXIO_BASE_IMAGE}
