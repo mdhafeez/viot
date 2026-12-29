@@ -21,6 +21,7 @@ import { useTranslation } from 'react-i18next';
 import type { BoardKind } from '../../types/board';
 import { BOARD_KIND_LABELS } from '../../types/board';
 import { blockedByBoardGate, isProBoardKind } from '../../lib/proBoardGate';
+import { offeredBoard } from '../../makmal/catalog';
 import {
   listProBoards,
   subscribeProBoards,
@@ -239,6 +240,13 @@ export interface StarterSection {
  * cards, and a section left with no entries is not rendered at all.
  */
 export function buildStarterSections(defs: ProBoardDef[]): StarterSection[] {
+  // SirkitLab: only boards it can run (makmal/catalog.ts); empty sections drop out.
+  return upstreamSections(defs)
+    .map((s) => ({ ...s, entries: s.entries.filter((e) => offeredBoard(e.kind)) }))
+    .filter((s) => s.entries.length > 0);
+}
+
+function upstreamSections(defs: ProBoardDef[]): StarterSection[] {
   const oss = (k: BoardKind) => ({ kind: k as string, blurb: BOARD_BLURBS[k] ?? '' });
   const pro = (k: string) => {
     const d = defs.find((x) => x.kind === k);

@@ -11,6 +11,7 @@
 import { describe, it, expect } from 'vitest';
 import { buildStarterSections } from '../components/editor/NewProjectDialog';
 import type { ProBoardDef } from '../lib/proBoardRegistry';
+import { isProBoardKind } from '../lib/proBoardGate';
 
 const def = (kind: string, label: string, description: string): ProBoardDef => ({
   kind,
@@ -28,7 +29,8 @@ const titles = (defs: ProBoardDef[]) =>
 
 describe('NewProjectDialog starter sections', () => {
   it('OSS build (no overlay boards) shows no M5Stack section', () => {
-    expect(titles([])).toEqual(['Arduino', 'ESP32', 'STM32', 'Raspberry Pi']);
+    // SirkitLab hides Pro boards it cannot run (makmal/catalog.ts): no STM32 section.
+    expect(titles([])).toEqual(['Arduino', 'ESP32', 'Raspberry Pi']);
   });
 
   it('with the M5Stack overlay boards registered, M5Stack comes before STM32', () => {
@@ -37,8 +39,7 @@ describe('NewProjectDialog starter sections', () => {
       def('cardputer-adv', 'M5 Cardputer ADV', 'ESP32-S3 card computer'),
     ];
     const order = titles(defs);
-    expect(order).toEqual(['Arduino', 'ESP32', 'M5Stack', 'STM32', 'Raspberry Pi']);
-    expect(order.indexOf('M5Stack')).toBeLessThan(order.indexOf('STM32'));
+    expect(order).toEqual(['Arduino', 'ESP32', 'M5Stack', 'Raspberry Pi']);
 
     const m5 = buildStarterSections(defs).find((s) => s.title === 'M5Stack')!;
     // Cardputer ADV first, then the Core — regardless of registration order.
@@ -75,7 +76,6 @@ describe('NewProjectDialog starter sections', () => {
       'DFRobot',
       'Pimoroni',
       'Espressif',
-      'STM32',
       'Raspberry Pi',
     ]);
     const pim = buildStarterSections(defs).find((s) => s.title === 'Pimoroni')!;
@@ -92,7 +92,7 @@ describe('NewProjectDialog starter sections', () => {
       def('pimoroni-pico-plus-2w', 'Pico Plus 2 W', 'x'),
       def('badger-2350', 'Badger 2350', 'x'),
     ];
-    expect(titles(defs)).toEqual(['Arduino', 'ESP32', 'Pimoroni', 'STM32', 'Raspberry Pi']);
+    expect(titles(defs)).toEqual(['Arduino', 'ESP32', 'Pimoroni', 'Raspberry Pi']);
   });
 
   it('a partial overlay (only one M5 kind) still renders the section with that card', () => {
@@ -100,5 +100,11 @@ describe('NewProjectDialog starter sections', () => {
       (s) => s.title === 'M5Stack',
     )!;
     expect(m5.entries.map((e) => e.kind)).toEqual(['m5stack-core']);
+  });
+});
+
+describe('SirkitLab board offer', () => {
+  it('no section lists a Pro-only board', () => {
+    for (const s of buildStarterSections([])) for (const e of s.entries) expect(isProBoardKind(e.kind), e.kind).toBe(false);
   });
 });

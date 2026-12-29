@@ -13,6 +13,7 @@ import { DEFAULT_LOCALE, isLocale } from '../i18n/config';
 import { getLocaleFromPath, switchLocale } from '../i18n/path';
 import { useMakmalStore } from './useMakmalStore';
 import { installE2eHook } from './e2eHook';
+import './catalog';
 
 export function MakmalBoot() {
   const navigate = useNavigate();
