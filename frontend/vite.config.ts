@@ -4,6 +4,21 @@ import path from 'path'
 import fs from 'fs'
 import crypto from 'crypto'
 
+// index.html carries __SK_ORIGIN__ for link-preview URLs; nginx fills it in
+// production (docker/nginx.conf). The dev server has no nginx, so it is
+// replaced with the dev server's own origin there.
+const sirkitlabOrigin = {
+  name: 'sirkitlab-origin',
+  apply: 'serve' as const,
+  transformIndexHtml: {
+    order: 'pre' as const,
+    handler: (html: string, ctx: { server?: { resolvedUrls?: { local: string[] } | null } }) => {
+      const local = ctx.server?.resolvedUrls?.local?.[0]?.replace(/\/$/, '') ?? ''
+      return html.split('__SK_ORIGIN__').join(local)
+    },
+  },
+}
+
 // https://vite.dev/config/
 // avr8js / rp2040js / @wokwi/elements are resolved from npm via package.json.
 // (The third-party/ clones are reference-only — keep them updated for credits.)
@@ -39,7 +54,7 @@ function exampleThumbsVersion(): string {
 }
 
 export default defineConfig(({ command }) => ({
-  plugins: [react()],
+  plugins: [react(), sirkitlabOrigin],
   define: {
     __EXAMPLE_THUMBS_VERSION__: JSON.stringify(exampleThumbsVersion()),
   },

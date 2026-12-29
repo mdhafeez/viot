@@ -34,6 +34,9 @@ COPY backend/app/ ./app/
 
 # nginx with the unbuffered /api/makmal/ location (tutor streaming, SSE).
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+# Fail the build, not the running site, if this nginx lacks a module the
+# config needs (sub_filter for link previews).
+RUN nginx -t
 
 # Frontend with the Malay interface, guided labs, tutor and dashboard.
 RUN rm -rf /usr/share/nginx/html/*
