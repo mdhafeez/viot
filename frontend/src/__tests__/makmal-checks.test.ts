@@ -126,14 +126,23 @@ describe('sample labs', () => {
     const lab = LABS[0];
     const snap: LabSnapshot = {
       ...base,
-      components: [{ id: 'led1', metadataId: 'led' }],
-      wires: [w('arduino-uno', '13', 'led1', 'A'), w('led1', 'C', 'arduino-uno', 'GND.1')],
+      components: [
+        { id: 'r1', metadataId: 'resistor' },
+        { id: 'led1', metadataId: 'led' },
+      ],
+      wires: [w('arduino-uno', '13', 'r1', '1'), w('r1', '2', 'led1', 'A'), w('led1', 'C', 'arduino-uno', 'GND.1')],
       code: `void setup(){ Serial.begin(9600); pinMode(13, OUTPUT); }
 void loop(){ digitalWrite(13, HIGH); Serial.println("LED HIDUP"); delay(1000);
 digitalWrite(13, LOW); Serial.println("LED MATI"); delay(1000); }`,
       serial: 'LED HIDUP\r\nLED MATI\r\n',
     };
     for (const step of lab.steps) for (const c of step.checks) expect(evaluateCheck(c, snap, 'en').passed, c.label.en).toBe(true);
+  });
+
+  it('an LED lab without a resistor does not pass its first step', () => {
+    const lab = LABS[0];
+    const snap: LabSnapshot = { ...base, components: [{ id: 'led1', metadataId: 'led' }] };
+    expect(lab.steps[0].checks.map((c) => evaluateCheck(c, snap, 'en').passed)).toEqual([true, false]);
   });
 
   it('a finished push-button lab passes every check', () => {

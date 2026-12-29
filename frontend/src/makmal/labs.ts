@@ -85,24 +85,30 @@ void loop() {
   steps: [
     {
       id: 'tambah-led',
-      title: t('Tambah LED pada kanvas', 'Add an LED to the canvas'),
+      title: t('Tambah LED dan perintang', 'Add an LED and a resistor'),
       instructions: t(
-        '1. Klik butang + Tambah di bahagian atas kanvas.\n2. Taip "LED" dalam kotak carian.\n3. Klik LED untuk meletakkannya di sebelah Arduino Uno.',
-        '1. Click the + Add button at the top of the canvas.\n2. Type "LED" in the search box.\n3. Click LED to place it next to the Arduino Uno.',
+        '1. Klik butang + Tambah di bahagian atas kanvas.\n2. Taip "LED" dalam kotak carian, kemudian klik LED untuk meletakkannya di sebelah Arduino Uno.\n3. Klik + Tambah sekali lagi, cari "Resistor" dan letakkan perintang di antara Arduino dan LED.\n4. Klik perintang dan tukar nilainya kepada 220 (Ω).',
+        '1. Click the + Add button at the top of the canvas.\n2. Type "LED" in the search box, then click LED to place it next to the Arduino Uno.\n3. Click + Add again, search for "Resistor" and place it between the Arduino and the LED.\n4. Click the resistor and change its value to 220 (Ω).',
       ),
-      tip: t('Anda boleh seret LED untuk mengalihkannya. Tekan R untuk memutarnya.', 'Drag the LED to move it. Press R to rotate it.'),
-      checks: [{ kind: 'component', metadataId: 'led', label: t('Ada LED pada kanvas', 'An LED is on the canvas') }],
+      tip: t(
+        'Perintang menghadkan arus supaya LED tidak rosak. Tanpanya, SirkitLab akan memberi amaran semasa Run kerana arus LED melebihi had 20 mA.',
+        'The resistor limits the current so the LED is not damaged. Without it, SirkitLab warns you on Run because the LED current goes above its 20 mA limit.',
+      ),
+      checks: [
+        { kind: 'component', metadataId: 'led', label: t('Ada LED pada kanvas', 'An LED is on the canvas') },
+        { kind: 'component', metadataId: 'resistor', label: t('Ada perintang pada kanvas', 'A resistor is on the canvas') },
+      ],
     },
     {
       id: 'sambung-led',
       title: t('Sambung LED', 'Wire the LED'),
       instructions: t(
-        '1. Klik hujung kaki Anode (A, kaki yang bengkok/panjang) LED, kemudian klik pin 13 pada Arduino.\n2. Klik kaki Cathode (C) LED, kemudian klik mana-mana pin GND.',
-        '1. Click the tip of the LED Anode (A, the bent/long leg), then click pin 13 on the Arduino.\n2. Click the LED Cathode (C), then click any GND pin.',
+        '1. Klik pin 13 pada Arduino, kemudian klik satu hujung perintang.\n2. Klik hujung perintang yang satu lagi, kemudian klik kaki Anode (A, kaki yang bengkok/panjang) LED.\n3. Klik kaki Cathode (C) LED, kemudian klik mana-mana pin GND.',
+        '1. Click pin 13 on the Arduino, then click one end of the resistor.\n2. Click the other end of the resistor, then click the LED Anode (A, the bent/long leg).\n3. Click the LED Cathode (C), then click any GND pin.',
       ),
       tip: t(
-        'Dalam litar sebenar, letak perintang 220 Ω di antara pin 13 dan Anode supaya LED tidak rosak. Semakan ini tetap lulus jika anda menggunakan perintang.',
-        'In a real circuit, put a 220 Ω resistor between pin 13 and the Anode so the LED is not damaged. This check still passes with a resistor in between.',
+        'Laluan arus: pin 13 → perintang → LED → GND. Perintang tidak mempunyai arah, jadi mana-mana hujung boleh disambung ke pin 13.',
+        'The current path: pin 13 → resistor → LED → GND. A resistor has no direction, so either end can go to pin 13.',
       ),
       checks: [
         { kind: 'connected', a: { part: 'led', pin: '^A$' }, b: { part: 'board', pin: '^(D)?13$' }, label: t('Anode LED bersambung ke pin 13', 'LED Anode connected to pin 13') },
@@ -180,8 +186,16 @@ void loop() {
   delay(100);
 }
 `,
-    components: [UNO, { type: 'wokwi-led', id: 'led1', x: 430, y: 110, properties: { color: 'red' } }],
-    wires: [wire('w-led-a', 'arduino-uno', '13', 'led1', 'A', '#ff4444'), wire('w-led-c', 'led1', 'C', 'arduino-uno', 'GND.1', '#000000')],
+    components: [
+      UNO,
+      { type: 'wokwi-resistor', id: 'r1', x: 400, y: 60, properties: { value: '220' } },
+      { type: 'wokwi-led', id: 'led1', x: 480, y: 110, properties: { color: 'red' } },
+    ],
+    wires: [
+      wire('w-led-r', 'arduino-uno', '13', 'r1', '1', '#ff4444'),
+      wire('w-led-a', 'r1', '2', 'led1', 'A', '#ff4444'),
+      wire('w-led-c', 'led1', 'C', 'arduino-uno', 'GND.1', '#000000'),
+    ],
   }),
   steps: [
     {
@@ -280,16 +294,23 @@ void loop() {
   steps: [
     {
       id: 'tiga-led',
-      title: t('Tambah tiga LED', 'Add three LEDs'),
-      instructions: t('1. Tambah 3 LED.\n2. Klik setiap LED dan tukar warnanya kepada merah, kuning dan hijau.', '1. Add 3 LEDs.\n2. Click each LED and change its colour to red, yellow and green.'),
-      checks: [{ kind: 'component', metadataId: 'led', min: 3, label: t('Ada sekurang-kurangnya 3 LED', 'At least 3 LEDs on the canvas') }],
+      title: t('Tambah tiga LED dan tiga perintang', 'Add three LEDs and three resistors'),
+      instructions: t(
+        '1. Tambah 3 LED.\n2. Klik setiap LED dan tukar warnanya kepada merah, kuning dan hijau.\n3. Tambah 3 perintang dan tukar nilai setiap satu kepada 220 (Ω).',
+        '1. Add 3 LEDs.\n2. Click each LED and change its colour to red, yellow and green.\n3. Add 3 resistors and set each one to 220 (Ω).',
+      ),
+      tip: t('Setiap LED memerlukan perintangnya sendiri, seperti dalam M1.', 'Every LED needs its own resistor, as in M1.'),
+      checks: [
+        { kind: 'component', metadataId: 'led', min: 3, label: t('Ada sekurang-kurangnya 3 LED', 'At least 3 LEDs on the canvas') },
+        { kind: 'component', metadataId: 'resistor', min: 3, label: t('Ada sekurang-kurangnya 3 perintang', 'At least 3 resistors on the canvas') },
+      ],
     },
     {
       id: 'sambung-tiga',
       title: t('Sambung ketiga-tiga LED', 'Wire all three LEDs'),
       instructions: t(
-        '1. Anode LED merah ke pin 12, kuning ke pin 11, hijau ke pin 10.\n2. Cathode setiap LED ke GND.',
-        '1. Red LED Anode to pin 12, yellow to pin 11, green to pin 10.\n2. Every LED Cathode to GND.',
+        '1. Pin 12 ke satu perintang, dan perintang itu ke Anode LED merah.\n2. Dengan cara yang sama: pin 11 → perintang → LED kuning, pin 10 → perintang → LED hijau.\n3. Cathode setiap LED ke GND.',
+        '1. Pin 12 to a resistor, and that resistor to the red LED Anode.\n2. The same way: pin 11 → resistor → yellow LED, pin 10 → resistor → green LED.\n3. Every LED Cathode to GND.',
       ),
       tip: t(
         'Untuk menjimatkan wayar, sambung Cathode LED kedua dan ketiga ke Cathode LED pertama. Semuanya tetap sampai ke GND.',
@@ -919,8 +940,12 @@ void loop() {
     {
       id: 'led-esp32',
       title: t('Sambung LED ke ESP32', 'Wire an LED to the ESP32'),
-      instructions: t('1. Tambah satu LED.\n2. Anode ke pin 2 ESP32.\n3. Cathode ke GND.', '1. Add an LED.\n2. Anode to ESP32 pin 2.\n3. Cathode to GND.'),
+      instructions: t(
+        '1. Tambah satu LED dan satu perintang 220 Ω.\n2. Pin 2 ESP32 → perintang → Anode LED.\n3. Cathode LED ke GND.',
+        '1. Add an LED and a 220 Ω resistor.\n2. ESP32 pin 2 → resistor → LED Anode.\n3. LED Cathode to GND.',
+      ),
       checks: [
+        { kind: 'component', metadataId: 'resistor', label: t('Ada perintang pada kanvas', 'A resistor is on the canvas') },
         { kind: 'connected', a: { part: 'led', pin: '^A$' }, b: { part: 'board', pin: '^2$' }, label: t('Anode LED ke pin 2', 'LED Anode to pin 2') },
         { kind: 'connected', a: { part: 'led', pin: '^C$' }, b: { part: 'board', pin: '^GND' }, label: t('Cathode LED ke GND', 'LED Cathode to GND') },
       ],

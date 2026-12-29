@@ -48,8 +48,8 @@ void loop() {
   digitalWrite(13, LOW);  Serial.println("LED MATI");  delay(500);
 }
 """,
-            [UNO, {"type": "wokwi-led", "id": "led1", "x": 430, "y": 110, "properties": {"color": "red"}}],
-            [w("w1", "arduino-uno", "13", "led1", "A"), w("w2", "led1", "C", "arduino-uno", "GND.1")],
+            [UNO, {"type": "wokwi-resistor", "id": "r1", "x": 400, "y": 60, "properties": {"value": "220"}}, {"type": "wokwi-led", "id": "led1", "x": 480, "y": 110, "properties": {"color": "red"}}],
+            [w("w1", "arduino-uno", "13", "r1", "1"), w("w1b", "r1", "2", "led1", "A"), w("w2", "led1", "C", "arduino-uno", "GND.1")],
         ),
         "actions": [],
         "timeout": 240,
@@ -75,11 +75,13 @@ void loop() {
 """,
             [
                 UNO,
-                {"type": "wokwi-led", "id": "led1", "x": 430, "y": 110, "properties": {"color": "red"}},
+                {"type": "wokwi-resistor", "id": "r1", "x": 400, "y": 60, "properties": {"value": "220"}},
+                {"type": "wokwi-led", "id": "led1", "x": 480, "y": 110, "properties": {"color": "red"}},
                 {"type": "wokwi-pushbutton", "id": "btn1", "x": 430, "y": 260, "properties": {}},
             ],
             [
-                w("w1", "arduino-uno", "13", "led1", "A"),
+                w("w1", "arduino-uno", "13", "r1", "1"),
+                w("w1b", "r1", "2", "led1", "A"),
                 w("w2", "led1", "C", "arduino-uno", "GND.1"),
                 w("w3", "arduino-uno", "2", "btn1", "1.l"),
                 w("w4", "btn1", "2.l", "arduino-uno", "GND.2"),
@@ -110,11 +112,12 @@ void loop() {
                 {"type": "wokwi-led", "id": "ledm", "x": 430, "y": 80, "properties": {"color": "red"}},
                 {"type": "wokwi-led", "id": "ledk", "x": 480, "y": 80, "properties": {"color": "yellow"}},
                 {"type": "wokwi-led", "id": "ledh", "x": 530, "y": 80, "properties": {"color": "green"}},
+                {"type": "wokwi-resistor", "id": "rm", "x": 420, "y": 20, "properties": {"value": "220"}}, {"type": "wokwi-resistor", "id": "rk", "x": 470, "y": 20, "properties": {"value": "220"}}, {"type": "wokwi-resistor", "id": "rh", "x": 520, "y": 20, "properties": {"value": "220"}},
             ],
             [
-                w("w1", "arduino-uno", "12", "ledm", "A"),
-                w("w2", "arduino-uno", "11", "ledk", "A"),
-                w("w3", "arduino-uno", "10", "ledh", "A"),
+                w("w1", "arduino-uno", "12", "rm", "1"), w("w1b", "rm", "2", "ledm", "A"),
+                w("w2", "arduino-uno", "11", "rk", "1"), w("w2b", "rk", "2", "ledk", "A"),
+                w("w3", "arduino-uno", "10", "rh", "1"), w("w3b", "rh", "2", "ledh", "A"),
                 w("w4", "ledm", "C", "arduino-uno", "GND.1"),
                 w("w5", "ledk", "C", "ledm", "C"),
                 w("w6", "ledh", "C", "ledm", "C"),
@@ -343,8 +346,8 @@ void loop() {
   mqtt.loop();
 }
 """,
-            [{"type": "wokwi-led", "id": "led1", "x": 430, "y": 110, "properties": {"color": "red"}}],
-            [w("w1", "esp32", "2", "led1", "A"), w("w2", "led1", "C", "esp32", "GND")],
+            [{"type": "wokwi-resistor", "id": "r1", "x": 400, "y": 60, "properties": {"value": "220"}}, {"type": "wokwi-led", "id": "led1", "x": 480, "y": 110, "properties": {"color": "red"}}],
+            [w("w1", "esp32", "2", "r1", "1"), w("w1b", "r1", "2", "led1", "A"), w("w2", "led1", "C", "esp32", "GND")],
             board="esp32",
             libraries=["PubSubClient"],
         ),
