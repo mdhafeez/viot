@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "when": "2026-12-29 17:10:41 UTC",
+    "commit": "13c8c0a647842559ac80e3a1b8e0a816a070bba5"
+  },
+  "results": [
+    {
+      "code": "M1",
+      "lab": "led-berkelip",
+      "status": "pass",
+      "log": [
+        "loaded; state {'boards': [{'id': 'arduino-uno', 'kind': 'arduino-uno', 'running': False}], 'components': ['r1:resistor', 'led1:led'], 'wires': 3, 'files': ['sketch.ino']}",
+        "clicked Run at 4s"
+      ],
+      "errors": [],
+      "passed": 10,
+      "total": 10,
+      "failing": [],
+      "seconds": 8,
+      "serial_tail": "\nLED HIDUP\r\nLED MATI\r\nLED HIDUP\r\n"
+    },
+    {
+      "code": "M2",
+      "lab": "butang-tekan",
+      "status": "pass",
+      "log": [
+        "loaded; state {'boards': [{'id': 'arduino-uno', 'kind': 'arduino-uno', 'running': False}], 'components': ['r1:resistor', 'led1:led', 'btn1:pushbutton'], 'wires': 5, 'files': ['sketch.ino']}",
+        "clicked Run at 3s",
+        "press btn1: ok"
+      ],
+      "errors": [],
+      "passed": 7,
+      "total": 7,
+      "failing": [],
+      "seconds": 6,
+      "serial_tail": "\nSEDIA\r\nDITEKAN\r\nDITEKAN\r\nDITEKAN\r\nDITEKAN\r\nDITEKAN\r\nDITEKAN\r\nDITEKAN\r\nDITEKAN\r\n"
+    },
+    {
+      "code": "M3",
+      "lab": "lampu-isyarat",
+      "status": "pass",
+      "log": [
+        "loaded; state {'boards': [{'id': 'arduino-uno', 'kind': 'arduino-uno', 'running': False}], 'components': ['ledm:led', 'ledk:led', 'ledh:led', 'rm:resistor', 'rk:resistor', 'rh:resistor'], 'wires': 9, 'files': ['sketch.ino']}",
+        "clicked Run at 3s"
+      ],
+      "errors": [],
+      "passed": 12,
+      "total": 12,
+      "failing": [],
+      "seconds": 5,
+      "serial_tail": "\nMERAH\r\nHIJAU\r\nKUNING\r\nMERAH\r\n"
+    },
+    {
+      "code": "M4",
+      "lab": "sensor-cahaya-ldr",
+      "status": "pass",
+      "log": [
+        "loaded; state {'boards': [{'id': 'arduino-uno', 'kind': 'arduino-uno', 'running': False}], 'components': ['ldr1:photoresistor-sensor'], 'wires': 3, 'files': ['sketch.ino']}",
+        "clicked Run at 3s",
+        "sensor ldr1 {'lux': 1000} (bright 1000 lux)",
+        "sensor ldr1 {'lux': 0.1} (dark 0.1 lux)"
+      ],
+      "errors": [],
+      "passed": 8,
+      "total": 8,
+      "failing": [],
+      "seconds": 9,
+      "serial_tail": "\nCahaya: 12 % (raw 128)\r\nGELAP\r\nCahaya: 12 % (raw 128)\r\nGELAP\r\nCahaya: 12 % (raw 128)\r\nGELAP\r\nCahaya: 12 % (raw 128)\r\nGELAP\r\nCahaya: 12 % (raw 128)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\nCahaya: 8 % (raw 88)\r\nGELAP\r\n"
+    },
+    {
+      "code": "M5",
+      "lab": "sensor-suhu-dht22",
+      "status": "pass",
+      "log": [
+        "loaded; state {'boards': [{'id': 'arduino-uno', 'kind': 'arduino-uno', 'running': False}], 'components': ['dht1:dht22'], 'wires': 3, 'files': ['sketch.ino']}",
+        "clicked Run at 7s"
+      ],
+      "errors": [],
+      "passed": 8,
+      "total": 8,
+      "failing": [],
+      "seconds": 11,
+      "serial_tail": "\nSuhu: 28.00 C\r\nKelembapan: 65.00 %\r\n"
+    },
+    {
+      "code": "M6",
+      "lab": "paparan-lcd",
+      "status": "pass",
+      "log": [
+        "loaded; state {'boards': [{'id': 'arduino-uno', 'kind': 'arduino-uno', 'running': False}], 'components': ['dht1:dht22', 'lcd1:lcd1602-i2c'], 'wires': 7, 'files': ['sketch.ino']}",
+        "clicked Run at 5s"
+      ],
+      "errors": [],
+      "passed": 9,
+      "total": 9,
+      "failing": [],
+      "seconds": 9,
+      "serial_tail": "\nLCD OK\r\n"
+    },
+    {
+      "code": "M7",
+      "lab": "esp32-wifi",
+      "status": "pass",
+      "log": [
+        "loaded; state {'boards': [{'id': 'esp32', 'kind': 'esp32', 'running': False}], 'components': [], 'wires': 0, 'files': ['sketch.ino']}",
+        "clicked Run at 3s"
+      ],
+      "errors": [],
+      "passed": 6,
+      "total": 6,
+      "failing": [],
+      "seconds": 171,
+      "serial_tail": "\nets Jul 29 2019 12:21:46\r\n\r\nrst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)\r\nconfigsip: 0, SPIWP:0xee\r\nclk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00\r\nmode:DIO, clock div:2\r\nload:0x3fff0030,len:1396\r\nload:0x40078000,len:13700\r\nload:0x40080400,len:3008\r\nentry 0x40080574\r\nW (5756) phy_init: failed to load RF calibration data (0x1102), falling back to full calibration\r\n....\nWiFi connected, IP 192.168.4.15\r\nHTTP server started\r\n"
+    },
+    {
+      "code": "M8",
+      "lab": "esp32-mqtt-papan-pemuka",
+      "status": "pass",
+      "log": [
+        "loaded; state {'boards': [{'id': 'esp32', 'kind': 'esp32', 'running': False}], 'components': [], 'wires': 0, 'files': ['sketch.ino']}",
+        "clicked Run at 5s"
+      ],
+      "errors": [],
+      "passed": 5,
+      "total": 5,
+      "failing": [],
+      "seconds": 33,
+      "serial_tail": "\nets Jul 29 2019 12:21:46\r\n\r\nrst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)\r\nconfigsip: 0, SPIWP:0xee\r\nclk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00\r\nmode:DIO, clock div:2\r\nload:0x3fff0030,len:1396\r\nload:0x40078000,len:13700\r\nload:0x40080400,len:3008\r\nentry 0x40080574\r\nW (5824) phy_init: failed to load RF calibration data (0x1102), falling back to full calibration\r\n....\nWiFi connected, IP 192.168.4.15\nMQTT connected\r\nHantar [makmal/ujian/suhu]: 31.0\n"
+    },
+    {
+      "code": "M9",
+      "lab": "kawalan-jauh",
+      "status": "pass",
+      "log": [
+        "loaded; state {'boards': [{'id': 'esp32', 'kind': 'esp32', 'running': False}], 'components': ['r1:resistor', 'led1:led'], 'wires': 3, 'files': ['sketch.ino']}",
+        "clicked Run at 4s",
+        "publish makmal/ujian/led = 1",
+        "publish makmal/ujian/led = 0"
+      ],
+      "errors": [],
+      "passed": 8,
+      "total": 8,
+      "failing": [],
+      "seconds": 20,
+      "serial_tail": "\nets Jul 29 2019 12:21:46\r\n\r\nrst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)\r\nconfigsip: 0, SPIWP:0xee\r\nclk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00\r\nmode:DIO, clock div:2\r\nload:0x3fff0030,len:1396\r\nload:0x40078000,len:13700\r\nload:0x40080400,len:3008\r\nentry 0x40080574\r\nW (4726) phy_init: failed to load RF calibration data (0x1102), falling back to full calibration\r\nWiFi connected\r\nMQTT connected\r\nTerima [makmal/ujian/led]: 1\nLED HIDUP\r\nTerima [makmal/ujian/led]: 0\nLED MATI\r\n"
+    },
+    {
+      "code": "M10",
+      "lab": "projek-bilik-server",
+      "status": "pass",
+      "log": [
+        "loaded; state {'boards': [{'id': 'esp32', 'kind': 'esp32', 'running': False}], 'components': ['dht1:dht22', 'bz1:buzzer'], 'wires': 5, 'files': ['sketch.ino']}",
+        "clicked Run at 4s",
+        "sensor dht1 {'temperature': 35} (35 C)"
+      ],
+      "errors": [],
+      "passed": 12,
+      "total": 12,
+      "failing": [],
+      "seconds": 40,
+      "serial_tail": "\nets Jul 29 2019 12:21:46\r\n\r\nrst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)\r\nconfigsip: 0, SPIWP:0xee\r\nclk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00\r\nmode:DIO, clock div:2\r\nload:0x3fff0030,len:1396\r\nload:0x40078000,len:13700\r\nload:0x40080400,len:3008\r\nentry 0x40080574\r\nW (4631) phy_init: failed to load RF calibration data (0x1102), falling back to full calibration\r\nWiFi connected\r\nMQTT connected\r\nHantar [makmal/ujian/bilik-server/suhu]: 25.0\nHantar [makmal/ujian/bilik-server/kelembapan]: 60.0\nHantar [makmal/ujian/bilik-server/suhu]: 35.0\nHantar [makmal/ujian/bilik-server/kelembapan]: 60.0\nHantar [makmal/ujian/bilik-server/amaran]: Suhu tinggi: 35.0\n"
+    }
+  ]
+}

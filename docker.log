@@ -1,0 +1,616 @@
+NAME             IMAGE                 COMMAND                  SERVICE     CREATED         STATUS                   PORTS
+sirkitlab        sirkitlab:latest      "/app/entrypoint.sh"     sirkitlab   6 minutes ago   Up 6 minutes (healthy)   0.0.0.0:3080->80/tcp, [::]:3080->80/tcp
+sirkitlab-mqtt   eclipse-mosquitto:2   "/docker-entrypoint.…"   mosquitto   6 minutes ago   Up 6 minutes             
+
+sirkitlab       | === Starting compilation ===
+sirkitlab       | Board: arduino:avr:uno
+sirkitlab       | Files: ['sketch.ino']
+sirkitlab       | Sketch directory contents: ['sketch.ino']
+sirkitlab       | Build directory: /tmp/tmpbus1pj0m/sketch/build
+sirkitlab       | Running command: arduino-cli compile --fqbn arduino:avr:uno --output-dir /tmp/tmpbus1pj0m/sketch/build /tmp/tmpbus1pj0m/sketch
+sirkitlab       | Process return code: 0
+sirkitlab       | Stdout: Sketch uses 2120 bytes (6%) of program storage space. Maximum is 32256 bytes.
+sirkitlab       | Global variables use 202 bytes (9%) of dynamic memory, leaving 1846 bytes for local variables. Maximum is 2048 bytes.
+sirkitlab       | 
+sirkitlab       | Stderr: 
+sirkitlab       | Files in build dir: [PosixPath('/tmp/tmpbus1pj0m/sketch/build/sketch.ino.with_bootloader.hex'), PosixPath('/tmp/tmpbus1pj0m/sketch/build/sketch.ino.eep'), PosixPath('/tmp/tmpbus1pj0m/sketch/build/sketch.ino.elf'), PosixPath('/tmp/tmpbus1pj0m/sketch/build/sketch.ino.hex'), PosixPath('/tmp/tmpbus1pj0m/sketch/build/sketch.ino.with_bootloader.bin')]
+sirkitlab       | Looking for hex file at: /tmp/tmpbus1pj0m/sketch/build/sketch.ino.hex
+sirkitlab       | Hex file exists: True
+sirkitlab       | Hex file size: 5860 bytes
+sirkitlab       | === AVR Compilation successful ===
+sirkitlab       | 
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/4b6ad2129ddb4bbab52ca098df169c8e HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "POST /api/metrics/run HTTP/1.0" 404 Not Found
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/config HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/config HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/news/feed HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=9007199254740991&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "POST /api/compile/start HTTP/1.0" 200 OK
+sirkitlab       | 
+sirkitlab       | === Starting compilation ===
+sirkitlab       | Board: arduino:avr:uno
+sirkitlab       | Files: ['sketch.ino']
+sirkitlab       | Sketch directory contents: ['sketch.ino']
+sirkitlab       | Build directory: /tmp/tmpk51o8rmo/sketch/build
+sirkitlab       | Running command: arduino-cli compile --fqbn arduino:avr:uno --output-dir /tmp/tmpk51o8rmo/sketch/build /tmp/tmpk51o8rmo/sketch
+sirkitlab       | Process return code: 0
+sirkitlab       | Stdout: Sketch uses 2124 bytes (6%) of program storage space. Maximum is 32256 bytes.
+sirkitlab       | Global variables use 206 bytes (10%) of dynamic memory, leaving 1842 bytes for local variables. Maximum is 2048 bytes.
+sirkitlab       | 
+sirkitlab       | Stderr: 
+sirkitlab       | Files in build dir: [PosixPath('/tmp/tmpk51o8rmo/sketch/build/sketch.ino.with_bootloader.hex'), PosixPath('/tmp/tmpk51o8rmo/sketch/build/sketch.ino.eep'), PosixPath('/tmp/tmpk51o8rmo/sketch/build/sketch.ino.elf'), PosixPath('/tmp/tmpk51o8rmo/sketch/build/sketch.ino.hex'), PosixPath('/tmp/tmpk51o8rmo/sketch/build/sketch.ino.with_bootloader.bin')]
+sirkitlab       | Looking for hex file at: /tmp/tmpk51o8rmo/sketch/build/sketch.ino.hex
+sirkitlab       | Hex file exists: True
+sirkitlab       | Hex file size: 5868 bytes
+sirkitlab       | === AVR Compilation successful ===
+sirkitlab       | 
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/1655e3dd715146d88dbc888f509d2721 HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "POST /api/metrics/run HTTP/1.0" 404 Not Found
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab-mqtt  | 1798563844: Info: running mosquitto as user: mosquitto.
+sirkitlab-mqtt  | 1798563884: New connection from 127.0.0.1:53715 on port 1883.
+sirkitlab-mqtt  | 1798563884: New client connected from 127.0.0.1:53715 as makmal-hub-1798563884 (p4, c1, k30).
+sirkitlab-mqtt  | 1798564179: New connection from 127.0.0.1:32862 on port 1883.
+sirkitlab-mqtt  | 1798564179: New client connected from 127.0.0.1:32862 as makmal-ujian (p4, c1, k15).
+sirkitlab-mqtt  | 1798564181: Client makmal-ujian [127.0.0.1:32862] disconnected: connection closed by client.
+sirkitlab-mqtt  | 1798564193: New connection from 127.0.0.1:44570 on port 1883.
+sirkitlab-mqtt  | 1798564193: New client connected from 127.0.0.1:44570 as makmal-ujian-led (p4, c1, k15).
+sirkitlab-mqtt  | 1798564200: Client makmal-ujian-led [127.0.0.1:44570] disconnected: connection closed by client.
+sirkitlab-mqtt  | 1798564237: New connection from 127.0.0.1:38724 on port 1883.
+sirkitlab-mqtt  | 1798564237: New client connected from 127.0.0.1:38724 as makmal-ujian-projek (p4, c1, k15).
+sirkitlab-mqtt  | 1798564241: Client makmal-ujian-projek [127.0.0.1:38724] disconnected: connection closed by client.
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/config HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/config HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/news/feed HTTP/1.0" 200 OK
+sirkitlab       | INFO:     127.0.0.1:38208 - "GET /health HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=9007199254740991&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "POST /api/compile/start HTTP/1.0" 200 OK
+sirkitlab       | 
+sirkitlab       | === Starting compilation ===
+sirkitlab       | Board: arduino:avr:uno
+sirkitlab       | Files: ['sketch.ino']
+sirkitlab       | Sketch directory contents: ['sketch.ino']
+sirkitlab       | Build directory: /tmp/tmpva5qr2jy/sketch/build
+sirkitlab       | Running command: arduino-cli compile --fqbn arduino:avr:uno --output-dir /tmp/tmpva5qr2jy/sketch/build /tmp/tmpva5qr2jy/sketch
+sirkitlab       | Process return code: 0
+sirkitlab       | Stdout: Sketch uses 2172 bytes (6%) of program storage space. Maximum is 32256 bytes.
+sirkitlab       | Global variables use 214 bytes (10%) of dynamic memory, leaving 1834 bytes for local variables. Maximum is 2048 bytes.
+sirkitlab       | 
+sirkitlab       | Stderr: 
+sirkitlab       | Files in build dir: [PosixPath('/tmp/tmpva5qr2jy/sketch/build/sketch.ino.with_bootloader.hex'), PosixPath('/tmp/tmpva5qr2jy/sketch/build/sketch.ino.eep'), PosixPath('/tmp/tmpva5qr2jy/sketch/build/sketch.ino.elf'), PosixPath('/tmp/tmpva5qr2jy/sketch/build/sketch.ino.hex'), PosixPath('/tmp/tmpva5qr2jy/sketch/build/sketch.ino.with_bootloader.bin')]
+sirkitlab       | Looking for hex file at: /tmp/tmpva5qr2jy/sketch/build/sketch.ino.hex
+sirkitlab       | Hex file exists: True
+sirkitlab       | Hex file size: 5988 bytes
+sirkitlab       | === AVR Compilation successful ===
+sirkitlab       | 
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/cc05443a354d4d2daae8f3b942226658 HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "POST /api/metrics/run HTTP/1.0" 404 Not Found
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/config HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/config HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/news/feed HTTP/1.0" 200 OK
+sirkitlab       | INFO:     127.0.0.1:36334 - "GET /health HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/libraries/list HTTP/1.0" 200 OK
+sirkitlab       | Installing library: DHT sensor library
+sirkitlab       | Successfully installed DHT sensor library
+sirkitlab       | INFO:     172.18.0.1:0 - "POST /api/libraries/install HTTP/1.0" 200 OK
+sirkitlab       | Installing library: Adafruit Unified Sensor
+sirkitlab       | Successfully installed Adafruit Unified Sensor
+sirkitlab       | INFO:     172.18.0.1:0 - "POST /api/libraries/install HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=9007199254740991&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "POST /api/compile/start HTTP/1.0" 200 OK
+sirkitlab       | 
+sirkitlab       | === Starting compilation ===
+sirkitlab       | Board: arduino:avr:uno
+sirkitlab       | Files: ['sketch.ino']
+sirkitlab       | Sketch directory contents: ['sketch.ino']
+sirkitlab       | Build directory: /tmp/tmpds651eug/sketch/build
+sirkitlab       | Running command: arduino-cli compile --fqbn arduino:avr:uno --output-dir /tmp/tmpds651eug/sketch/build /tmp/tmpds651eug/sketch
+sirkitlab       | Process return code: 0
+sirkitlab       | Stdout: Sketch uses 5058 bytes (15%) of program storage space. Maximum is 32256 bytes.
+sirkitlab       | Global variables use 245 bytes (11%) of dynamic memory, leaving 1803 bytes for local variables. Maximum is 2048 bytes.
+sirkitlab       | 
+sirkitlab       | Stderr: 
+sirkitlab       | Files in build dir: [PosixPath('/tmp/tmpds651eug/sketch/build/sketch.ino.with_bootloader.hex'), PosixPath('/tmp/tmpds651eug/sketch/build/sketch.ino.eep'), PosixPath('/tmp/tmpds651eug/sketch/build/sketch.ino.elf'), PosixPath('/tmp/tmpds651eug/sketch/build/sketch.ino.hex'), PosixPath('/tmp/tmpds651eug/sketch/build/sketch.ino.with_bootloader.bin')]
+sirkitlab       | Looking for hex file at: /tmp/tmpds651eug/sketch/build/sketch.ino.hex
+sirkitlab       | Hex file exists: True
+sirkitlab       | Hex file size: 13932 bytes
+sirkitlab       | === AVR Compilation successful ===
+sirkitlab       | 
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/bd63aeb1bbf347228d53f62ca69f7127 HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "POST /api/metrics/run HTTP/1.0" 404 Not Found
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/config HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/config HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/news/feed HTTP/1.0" 200 OK
+sirkitlab       | INFO:     127.0.0.1:36204 - "GET /health HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/libraries/list HTTP/1.0" 200 OK
+sirkitlab       | Installing library: LiquidCrystal I2C
+sirkitlab       | Successfully installed LiquidCrystal I2C
+sirkitlab       | INFO:     172.18.0.1:0 - "POST /api/libraries/install HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=9007199254740991&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "POST /api/compile/start HTTP/1.0" 200 OK
+sirkitlab       | 
+sirkitlab       | === Starting compilation ===
+sirkitlab       | Board: arduino:avr:uno
+sirkitlab       | Files: ['sketch.ino']
+sirkitlab       | Sketch directory contents: ['sketch.ino']
+sirkitlab       | Build directory: /tmp/tmp072cbppb/sketch/build
+sirkitlab       | Running command: arduino-cli compile --fqbn arduino:avr:uno --output-dir /tmp/tmp072cbppb/sketch/build /tmp/tmp072cbppb/sketch
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/63ef720e6bc6460d9deefb193ee2e312 HTTP/1.0" 200 OK
+sirkitlab       | Process return code: 0
+sirkitlab       | Stdout: Sketch uses 6600 bytes (20%) of program storage space. Maximum is 32256 bytes.
+sirkitlab       | Global variables use 475 bytes (23%) of dynamic memory, leaving 1573 bytes for local variables. Maximum is 2048 bytes.
+sirkitlab       | 
+sirkitlab       | Stderr: 
+sirkitlab       | Files in build dir: [PosixPath('/tmp/tmp072cbppb/sketch/build/sketch.ino.with_bootloader.hex'), PosixPath('/tmp/tmp072cbppb/sketch/build/sketch.ino.eep'), PosixPath('/tmp/tmp072cbppb/sketch/build/sketch.ino.elf'), PosixPath('/tmp/tmp072cbppb/sketch/build/sketch.ino.hex'), PosixPath('/tmp/tmp072cbppb/sketch/build/sketch.ino.with_bootloader.bin')]
+sirkitlab       | Looking for hex file at: /tmp/tmp072cbppb/sketch/build/sketch.ino.hex
+sirkitlab       | Hex file exists: True
+sirkitlab       | Hex file size: 18168 bytes
+sirkitlab       | === AVR Compilation successful ===
+sirkitlab       | 
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/63ef720e6bc6460d9deefb193ee2e312 HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "POST /api/metrics/run HTTP/1.0" 404 Not Found
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/config HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/config HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/news/feed HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=9007199254740991&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     127.0.0.1:48850 - "GET /health HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "POST /api/compile/start HTTP/1.0" 200 OK
+sirkitlab       | INFO app.api.routes.compile: [compile] Using ESP-IDF for esp32:esp32:esp32
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Compiling for esp32 (FQBN: esp32:esp32:esp32)
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Files: ['sketch.ino']
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] core-provided header set: 294 headers
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] mode=arduino idf=v5 (/opt/esp-idf-v5)
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Using persistent build dir: /var/lib/velxio-build/esp32/v_b6ef22a62ee4/project
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] WiFi normalized: unknown SSIDs→Velxio-GUEST (channel 6), virtual ones kept, open auth
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Arduino libraries dir: /root/Arduino/libraries
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] ext_headers detected: ['WebServer.h', 'WiFi.h']
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] arduino_libs: /root/Arduino/libraries
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] esp32_libs: /opt/arduino-esp32-3/libraries
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] <WebServer.h> is provided by the arduino-esp32 core — never resolving against user libraries
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] <WiFi.h> is provided by the arduino-esp32 core — never resolving against user libraries
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] 4 changed input(s) given a new mtime
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] cmake: cmake -G Ninja -Wno-dev -DIDF_TARGET=esp32 -DCMAKE_BUILD_TYPE=Release -DSDKCONFIG_DEFAULTS=/var/lib/velxio-build/esp32/v_b6ef22a62ee4/project/sdkconfig.defaults -DPYTHON_DEPS_CHECKED=1 /var/lib/velxio-build/esp32/v_b6ef22a62ee4/project -DCCACHE_ENABLE=1
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Building with ninja...
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     127.0.0.1:60422 - "GET /health HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     127.0.0.1:33090 - "GET /health HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     127.0.0.1:45144 - "GET /health HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     127.0.0.1:55814 - "GET /health HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     127.0.0.1:40076 - "GET /health HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Merge files: {'bootloader': True, 'partitions': True, 'app': True}
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Placed bootloader.bin at 0x1000 (18192 bytes)
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Placed partition-table.bin at 0x8000 (3072 bytes)
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Placed velxio-sketch.bin at 0x10000 (850016 bytes)
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Merged flash image (trimmed): 915552 bytes (would have been 4194304 bytes unpadded)
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Compilation successful — 1192 KB (base64), has_wifi=True
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/f3448b90831f4973997f32b484aee9ca HTTP/1.0" 200 OK
+sirkitlab       | INFO:     ('172.18.0.1', 0) - "WebSocket /api/simulation/ws/ac296043-89e9-4fbb-ba90-534f49dd43fa%3A%3Aesp32" [accepted]
+sirkitlab       | INFO:     connection open
+sirkitlab       | INFO:     172.18.0.1:0 - "POST /api/metrics/run HTTP/1.0" 404 Not Found
+sirkitlab       | INFO app.api.routes.simulation: [ac296043-89e9-4fbb-ba90-534f49dd43fa::esp32] start_esp32 board=esp32 firmware=894KB lib_available=True sensors=0 wifi=True hostfwd=51109 spi_map=0
+sirkitlab       | INFO app.services.esp32_lib_manager: Launching esp32_worker for ac296043-89e9-4fbb-ba90-534f49dd43fa::esp32 (machine=esp32-picsimlab, script=/app/app/services/esp32_worker.py, python=/usr/local/bin/python3.12)
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:ac296043-89e9-4fbb-ba90-534f49dd43fa::esp32] [esp32_worker] Loading library: /app/lib/libqemu-xtensa.so (46920168 bytes)
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:ac296043-89e9-4fbb-ba90-534f49dd43fa::esp32] [esp32_worker] WiFi radio attached (sketch wants WiFi: True): -nic user,model=esp32_wifi,net=192.168.4.0/24,hostfwd=tcp:127.0.0.1:51109-192.168.4.15:80
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:ac296043-89e9-4fbb-ba90-534f49dd43fa::esp32] [esp32_worker] [gpio-matrix] libqemu 1.1.0+ detected; callback path active (poll thread runs as a safety net during burn-in)
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:ac296043-89e9-4fbb-ba90-534f49dd43fa::esp32] Adding SPI flash device
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:ac296043-89e9-4fbb-ba90-534f49dd43fa::esp32] [esp32_worker] I2C targets registered: []
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:ac296043-89e9-4fbb-ba90-534f49dd43fa::esp32] [esp32_worker] [bus_map] 0 portable SPI responder(s) hosted here
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:ac296043-89e9-4fbb-ba90-534f49dd43fa::esp32] [esp32_worker] [pads] module pulls: {}
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:ac296043-89e9-4fbb-ba90-534f49dd43fa::esp32] [esp32_worker] QEMU started: machine=esp32-picsimlab firmware=/tmp/tmpd7pn_pp6.bin
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:ac296043-89e9-4fbb-ba90-534f49dd43fa::esp32] [esp32_worker] QEMU args: ['qemu', '-M', 'esp32-picsimlab', '-nographic', '-L', '/app/lib', '-drive', 'file=/tmp/tmpd7pn_pp6.bin,if=mtd,format=raw', '-drive', 'file=/tmp/tmpe7yetfk2.efuse,if=none,format=raw,id=efuse', '-global', 'driver=nvram.esp32.efuse,property=drive,value=efuse', '-nic', 'user,model=esp32_wifi,net=192.168.4.0/24,hostfwd=tcp:127.0.0.1:51109-192.168.4.15:80']
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:ac296043-89e9-4fbb-ba90-534f49dd43fa::esp32] [esp32_worker] [wifi-uart] WiFi connected, IP 192.168.4.15
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     connection closed
+sirkitlab       | INFO app.services.esp32_lib_manager: WorkerInstance ac296043-89e9-4fbb-ba90-534f49dd43fa::esp32 shut down
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/config HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/config HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/news/feed HTTP/1.0" 200 OK
+sirkitlab       | INFO:     127.0.0.1:56454 - "GET /health HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/libraries/list HTTP/1.0" 200 OK
+sirkitlab       | Installing library: PubSubClient
+sirkitlab       | Successfully installed PubSubClient
+sirkitlab       | INFO:     172.18.0.1:0 - "POST /api/libraries/install HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=9007199254740991&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "POST /api/compile/start HTTP/1.0" 200 OK
+sirkitlab       | INFO app.api.routes.compile: [compile] Using ESP-IDF for esp32:esp32:esp32
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Compiling for esp32 (FQBN: esp32:esp32:esp32)
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Files: ['sketch.ino']
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] mode=arduino idf=v5 (/opt/esp-idf-v5)
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Using persistent build dir: /var/lib/velxio-build/esp32/v_f426423e8f36/project
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] WiFi normalized: unknown SSIDs→Velxio-GUEST (channel 6), virtual ones kept, open auth
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Arduino libraries dir: /root/Arduino/libraries
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] ext_headers detected: ['PubSubClient.h', 'WiFi.h']
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] arduino_libs: /root/Arduino/libraries
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] esp32_libs: /opt/arduino-esp32-3/libraries
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] library manifest scope active: ['PubSubClient']
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Merging "PubSubClient" into user_libs_all for <PubSubClient.h>
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] "PubSubClient": include walk -> 1 external header(s), 1 new
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] <WiFi.h> is provided by the arduino-esp32 core — never resolving against user libraries
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] <Client.h> is provided by the arduino-esp32 core — never resolving against user libraries
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] include roots (1 library): ['PubSubClient/src']
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] user_libs_all: 1 source files, 1 resolved headers
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Patched main CMakeLists: INCLUDE_DIRS += user_libs_all
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] 7 changed input(s) given a new mtime
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] cmake: cmake -G Ninja -Wno-dev -DIDF_TARGET=esp32 -DCMAKE_BUILD_TYPE=Release -DSDKCONFIG_DEFAULTS=/var/lib/velxio-build/esp32/v_f426423e8f36/project/sdkconfig.defaults -DPYTHON_DEPS_CHECKED=1 /var/lib/velxio-build/esp32/v_f426423e8f36/project -DCCACHE_ENABLE=1
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/61d22f0de4cf4fbfa6bf203ba6828a18 HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/61d22f0de4cf4fbfa6bf203ba6828a18 HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/61d22f0de4cf4fbfa6bf203ba6828a18 HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Building with ninja...
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/61d22f0de4cf4fbfa6bf203ba6828a18 HTTP/1.0" 200 OK
+sirkitlab       | INFO:     127.0.0.1:44606 - "GET /health HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/61d22f0de4cf4fbfa6bf203ba6828a18 HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/61d22f0de4cf4fbfa6bf203ba6828a18 HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/61d22f0de4cf4fbfa6bf203ba6828a18 HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/61d22f0de4cf4fbfa6bf203ba6828a18 HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/61d22f0de4cf4fbfa6bf203ba6828a18 HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/61d22f0de4cf4fbfa6bf203ba6828a18 HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/61d22f0de4cf4fbfa6bf203ba6828a18 HTTP/1.0" 200 OK
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Merge files: {'bootloader': True, 'partitions': True, 'app': True}
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Placed bootloader.bin at 0x1000 (18192 bytes)
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Placed partition-table.bin at 0x8000 (3072 bytes)
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Placed velxio-sketch.bin at 0x10000 (826592 bytes)
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Merged flash image (trimmed): 892128 bytes (would have been 4194304 bytes unpadded)
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Compilation successful — 1161 KB (base64), has_wifi=True
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/61d22f0de4cf4fbfa6bf203ba6828a18 HTTP/1.0" 200 OK
+sirkitlab       | INFO:     ('172.18.0.1', 0) - "WebSocket /api/simulation/ws/e89cc2ed-8d6a-4997-ae5b-9ccaacdd5d3e%3A%3Aesp32" [accepted]
+sirkitlab       | INFO:     connection open
+sirkitlab       | INFO:     172.18.0.1:0 - "POST /api/metrics/run HTTP/1.0" 404 Not Found
+sirkitlab       | INFO app.api.routes.simulation: [e89cc2ed-8d6a-4997-ae5b-9ccaacdd5d3e::esp32] start_esp32 board=esp32 firmware=871KB lib_available=True sensors=0 wifi=True hostfwd=49715 spi_map=0
+sirkitlab       | INFO app.services.esp32_lib_manager: Launching esp32_worker for e89cc2ed-8d6a-4997-ae5b-9ccaacdd5d3e::esp32 (machine=esp32-picsimlab, script=/app/app/services/esp32_worker.py, python=/usr/local/bin/python3.12)
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:e89cc2ed-8d6a-4997-ae5b-9ccaacdd5d3e::esp32] [esp32_worker] Loading library: /app/lib/libqemu-xtensa.so (46920168 bytes)
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:e89cc2ed-8d6a-4997-ae5b-9ccaacdd5d3e::esp32] [esp32_worker] WiFi radio attached (sketch wants WiFi: True): -nic user,model=esp32_wifi,net=192.168.4.0/24,hostfwd=tcp:127.0.0.1:49715-192.168.4.15:80
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:e89cc2ed-8d6a-4997-ae5b-9ccaacdd5d3e::esp32] [esp32_worker] [gpio-matrix] libqemu 1.1.0+ detected; callback path active (poll thread runs as a safety net during burn-in)
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:e89cc2ed-8d6a-4997-ae5b-9ccaacdd5d3e::esp32] Adding SPI flash device
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:e89cc2ed-8d6a-4997-ae5b-9ccaacdd5d3e::esp32] [esp32_worker] I2C targets registered: []
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:e89cc2ed-8d6a-4997-ae5b-9ccaacdd5d3e::esp32] [esp32_worker] [bus_map] 0 portable SPI responder(s) hosted here
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:e89cc2ed-8d6a-4997-ae5b-9ccaacdd5d3e::esp32] [esp32_worker] [pads] module pulls: {}
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:e89cc2ed-8d6a-4997-ae5b-9ccaacdd5d3e::esp32] [esp32_worker] QEMU started: machine=esp32-picsimlab firmware=/tmp/tmpzw84evis.bin
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:e89cc2ed-8d6a-4997-ae5b-9ccaacdd5d3e::esp32] [esp32_worker] QEMU args: ['qemu', '-M', 'esp32-picsimlab', '-nographic', '-L', '/app/lib', '-drive', 'file=/tmp/tmpzw84evis.bin,if=mtd,format=raw', '-drive', 'file=/tmp/tmpyisk3d32.efuse,if=none,format=raw,id=efuse', '-global', 'driver=nvram.esp32.efuse,property=drive,value=efuse', '-nic', 'user,model=esp32_wifi,net=192.168.4.0/24,hostfwd=tcp:127.0.0.1:49715-192.168.4.15:80']
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:e89cc2ed-8d6a-4997-ae5b-9ccaacdd5d3e::esp32] [esp32_worker] [wifi-uart] WiFi connected, IP 192.168.4.15
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:e89cc2ed-8d6a-4997-ae5b-9ccaacdd5d3e::esp32] [esp32_worker] [wifi-uart] MQTT connected
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=0&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     connection closed
+sirkitlab       | INFO app.services.esp32_lib_manager: WorkerInstance e89cc2ed-8d6a-4997-ae5b-9ccaacdd5d3e::esp32 shut down
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/config HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/config HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/news/feed HTTP/1.0" 200 OK
+sirkitlab       | INFO:     127.0.0.1:58806 - "GET /health HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/libraries/list HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=9007199254740991&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "POST /api/compile/start HTTP/1.0" 200 OK
+sirkitlab       | INFO app.api.routes.compile: [compile] Using ESP-IDF for esp32:esp32:esp32
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Compiling for esp32 (FQBN: esp32:esp32:esp32)
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Files: ['sketch.ino']
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] mode=arduino idf=v5 (/opt/esp-idf-v5)
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Using persistent build dir: /var/lib/velxio-build/esp32/v_f426423e8f36/project
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] WiFi normalized: unknown SSIDs→Velxio-GUEST (channel 6), virtual ones kept, open auth
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Arduino libraries dir: /root/Arduino/libraries
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] ext_headers detected: ['PubSubClient.h', 'WiFi.h']
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] arduino_libs: /root/Arduino/libraries
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] esp32_libs: /opt/arduino-esp32-3/libraries
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] library manifest scope active: ['PubSubClient']
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Merging "PubSubClient" into user_libs_all for <PubSubClient.h>
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] "PubSubClient": include walk -> 1 external header(s), 1 new
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] <WiFi.h> is provided by the arduino-esp32 core — never resolving against user libraries
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] <Client.h> is provided by the arduino-esp32 core — never resolving against user libraries
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] include roots (1 library): ['PubSubClient/src']
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] user_libs_all: 1 source files, 1 resolved headers
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Patched main CMakeLists: INCLUDE_DIRS += user_libs_all
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] 5 changed input(s) given a new mtime
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] warm build dir: skipping cmake configure
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Building with ninja...
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/0abf556659e24612a858bd778361a563 HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/0abf556659e24612a858bd778361a563 HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Merge files: {'bootloader': True, 'partitions': True, 'app': True}
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Placed bootloader.bin at 0x1000 (18192 bytes)
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Placed partition-table.bin at 0x8000 (3072 bytes)
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Placed velxio-sketch.bin at 0x10000 (830272 bytes)
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Merged flash image (trimmed): 895808 bytes (would have been 4194304 bytes unpadded)
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Compilation successful — 1166 KB (base64), has_wifi=True
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/0abf556659e24612a858bd778361a563 HTTP/1.0" 200 OK
+sirkitlab       | INFO:     ('172.18.0.1', 0) - "WebSocket /api/simulation/ws/fc379d59-e5a5-407b-892c-e1488f70a34f%3A%3Aesp32" [accepted]
+sirkitlab       | INFO:     connection open
+sirkitlab       | INFO:     172.18.0.1:0 - "POST /api/metrics/run HTTP/1.0" 404 Not Found
+sirkitlab       | INFO app.api.routes.simulation: [fc379d59-e5a5-407b-892c-e1488f70a34f::esp32] start_esp32 board=esp32 firmware=875KB lib_available=True sensors=0 wifi=True hostfwd=60441 spi_map=0
+sirkitlab       | INFO app.services.esp32_lib_manager: Launching esp32_worker for fc379d59-e5a5-407b-892c-e1488f70a34f::esp32 (machine=esp32-picsimlab, script=/app/app/services/esp32_worker.py, python=/usr/local/bin/python3.12)
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:fc379d59-e5a5-407b-892c-e1488f70a34f::esp32] [esp32_worker] Loading library: /app/lib/libqemu-xtensa.so (46920168 bytes)
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:fc379d59-e5a5-407b-892c-e1488f70a34f::esp32] [esp32_worker] WiFi radio attached (sketch wants WiFi: True): -nic user,model=esp32_wifi,net=192.168.4.0/24,hostfwd=tcp:127.0.0.1:60441-192.168.4.15:80
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:fc379d59-e5a5-407b-892c-e1488f70a34f::esp32] [esp32_worker] [gpio-matrix] libqemu 1.1.0+ detected; callback path active (poll thread runs as a safety net during burn-in)
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:fc379d59-e5a5-407b-892c-e1488f70a34f::esp32] Adding SPI flash device
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:fc379d59-e5a5-407b-892c-e1488f70a34f::esp32] [esp32_worker] I2C targets registered: []
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:fc379d59-e5a5-407b-892c-e1488f70a34f::esp32] [esp32_worker] [bus_map] 0 portable SPI responder(s) hosted here
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:fc379d59-e5a5-407b-892c-e1488f70a34f::esp32] [esp32_worker] [pads] module pulls: {}
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:fc379d59-e5a5-407b-892c-e1488f70a34f::esp32] [esp32_worker] QEMU started: machine=esp32-picsimlab firmware=/tmp/tmp7hnlwul4.bin
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:fc379d59-e5a5-407b-892c-e1488f70a34f::esp32] [esp32_worker] QEMU args: ['qemu', '-M', 'esp32-picsimlab', '-nographic', '-L', '/app/lib', '-drive', 'file=/tmp/tmp7hnlwul4.bin,if=mtd,format=raw', '-drive', 'file=/tmp/tmpp67t_gu1.efuse,if=none,format=raw,id=efuse', '-global', 'driver=nvram.esp32.efuse,property=drive,value=efuse', '-nic', 'user,model=esp32_wifi,net=192.168.4.0/24,hostfwd=tcp:127.0.0.1:60441-192.168.4.15:80']
+sirkitlab       | INFO:     127.0.0.1:53882 - "GET /health HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:fc379d59-e5a5-407b-892c-e1488f70a34f::esp32] [esp32_worker] [wifi-uart] WiFi connected
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:fc379d59-e5a5-407b-892c-e1488f70a34f::esp32] [esp32_worker] [wifi-uart] MQTT connected
+sirkitlab       | INFO:     172.18.0.1:0 - "POST /api/makmal/mqtt/publish HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "POST /api/makmal/mqtt/publish HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=1&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     connection closed
+sirkitlab       | INFO app.services.esp32_lib_manager: WorkerInstance fc379d59-e5a5-407b-892c-e1488f70a34f::esp32 shut down
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/config HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/config HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/news/feed HTTP/1.0" 200 OK
+sirkitlab       | INFO:     127.0.0.1:32992 - "GET /health HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/libraries/list HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=9007199254740991&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "POST /api/compile/start HTTP/1.0" 200 OK
+sirkitlab       | INFO app.api.routes.compile: [compile] Using ESP-IDF for esp32:esp32:esp32
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Compiling for esp32 (FQBN: esp32:esp32:esp32)
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Files: ['sketch.ino']
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] mode=arduino idf=v5 (/opt/esp-idf-v5)
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Using persistent build dir: /var/lib/velxio-build/esp32/v_58d9678f5f50/project
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] WiFi normalized: unknown SSIDs→Velxio-GUEST (channel 6), virtual ones kept, open auth
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Arduino libraries dir: /root/Arduino/libraries
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] ext_headers detected: ['PubSubClient.h', 'DHT.h', 'WiFi.h']
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] arduino_libs: /root/Arduino/libraries
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] esp32_libs: /opt/arduino-esp32-3/libraries
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] library manifest scope active: ['Adafruit Unified Sensor', 'DHT sensor library', 'PubSubClient']
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Merging "PubSubClient" into user_libs_all for <PubSubClient.h>
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] "PubSubClient": include walk -> 1 external header(s), 1 new
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Merging "DHT_sensor_library" into user_libs_all for <DHT.h>
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] "DHT_sensor_library": include walk -> 1 external header(s), 1 new
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] <WiFi.h> is provided by the arduino-esp32 core — never resolving against user libraries
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] <Client.h> is provided by the arduino-esp32 core — never resolving against user libraries
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Merging "Adafruit_Unified_Sensor" into user_libs_all for <Adafruit_Sensor.h>
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] "Adafruit_Unified_Sensor": include walk -> 1 external header(s), 1 new
+sirkitlab       | WARNING app.services.espidf_compiler: [espidf] Library for <WProgram.h> not found — build may fail
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] include roots (3 libraries): ['PubSubClient/src', 'DHT_sensor_library', 'Adafruit_Unified_Sensor']
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] user_libs_all: 4 source files, 3 resolved headers
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Patched main CMakeLists: INCLUDE_DIRS += user_libs_all
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] 13 changed input(s) given a new mtime
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] cmake: cmake -G Ninja -Wno-dev -DIDF_TARGET=esp32 -DCMAKE_BUILD_TYPE=Release -DSDKCONFIG_DEFAULTS=/var/lib/velxio-build/esp32/v_58d9678f5f50/project/sdkconfig.defaults -DPYTHON_DEPS_CHECKED=1 /var/lib/velxio-build/esp32/v_58d9678f5f50/project -DCCACHE_ENABLE=1
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/0d94649de1d14ebe9ce7ebdf21158a5b HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=3&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/0d94649de1d14ebe9ce7ebdf21158a5b HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=3&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/0d94649de1d14ebe9ce7ebdf21158a5b HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=3&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/0d94649de1d14ebe9ce7ebdf21158a5b HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=3&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/0d94649de1d14ebe9ce7ebdf21158a5b HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=3&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/0d94649de1d14ebe9ce7ebdf21158a5b HTTP/1.0" 200 OK
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Building with ninja...
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=3&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/0d94649de1d14ebe9ce7ebdf21158a5b HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=3&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/0d94649de1d14ebe9ce7ebdf21158a5b HTTP/1.0" 200 OK
+sirkitlab       | INFO:     127.0.0.1:60996 - "GET /health HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=3&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/0d94649de1d14ebe9ce7ebdf21158a5b HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=3&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/0d94649de1d14ebe9ce7ebdf21158a5b HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=3&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/0d94649de1d14ebe9ce7ebdf21158a5b HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=3&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/0d94649de1d14ebe9ce7ebdf21158a5b HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=3&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/0d94649de1d14ebe9ce7ebdf21158a5b HTTP/1.0" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=3&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/0d94649de1d14ebe9ce7ebdf21158a5b HTTP/1.0" 200 OK
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Merge files: {'bootloader': True, 'partitions': True, 'app': True}
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Placed bootloader.bin at 0x1000 (18192 bytes)
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Placed partition-table.bin at 0x8000 (3072 bytes)
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Placed velxio-sketch.bin at 0x10000 (845216 bytes)
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Merged flash image (trimmed): 910752 bytes (would have been 4194304 bytes unpadded)
+sirkitlab       | INFO app.services.espidf_compiler: [espidf] Compilation successful — 1185 KB (base64), has_wifi=True
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=3&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/compile/status/0d94649de1d14ebe9ce7ebdf21158a5b HTTP/1.0" 200 OK
+sirkitlab       | INFO:     ('172.18.0.1', 0) - "WebSocket /api/simulation/ws/7db2cb1f-3b79-4575-aa00-5e1d31f7f7d4%3A%3Aesp32" [accepted]
+sirkitlab       | INFO:     connection open
+sirkitlab       | INFO:     172.18.0.1:0 - "POST /api/metrics/run HTTP/1.0" 404 Not Found
+sirkitlab       | INFO app.api.routes.simulation: [7db2cb1f-3b79-4575-aa00-5e1d31f7f7d4::esp32] start_esp32 board=esp32 firmware=889KB lib_available=True sensors=1 wifi=True hostfwd=52323 spi_map=0
+sirkitlab       | INFO app.services.esp32_lib_manager: Launching esp32_worker for 7db2cb1f-3b79-4575-aa00-5e1d31f7f7d4::esp32 (machine=esp32-picsimlab, script=/app/app/services/esp32_worker.py, python=/usr/local/bin/python3.12)
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:7db2cb1f-3b79-4575-aa00-5e1d31f7f7d4::esp32] [esp32_worker] Loading library: /app/lib/libqemu-xtensa.so (46920168 bytes)
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:7db2cb1f-3b79-4575-aa00-5e1d31f7f7d4::esp32] [esp32_worker] WiFi radio attached (sketch wants WiFi: True): -nic user,model=esp32_wifi,net=192.168.4.0/24,hostfwd=tcp:127.0.0.1:52323-192.168.4.15:80
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:7db2cb1f-3b79-4575-aa00-5e1d31f7f7d4::esp32] [esp32_worker] [gpio-matrix] libqemu 1.1.0+ detected; callback path active (poll thread runs as a safety net during burn-in)
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:7db2cb1f-3b79-4575-aa00-5e1d31f7f7d4::esp32] Adding SPI flash device
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:7db2cb1f-3b79-4575-aa00-5e1d31f7f7d4::esp32] [esp32_worker] I2C targets registered: []
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:7db2cb1f-3b79-4575-aa00-5e1d31f7f7d4::esp32] [esp32_worker] [bus_map] 0 portable SPI responder(s) hosted here
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:7db2cb1f-3b79-4575-aa00-5e1d31f7f7d4::esp32] [esp32_worker] [pads] module pulls: {}
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:7db2cb1f-3b79-4575-aa00-5e1d31f7f7d4::esp32] [esp32_worker] QEMU started: machine=esp32-picsimlab firmware=/tmp/tmp3hbanmi8.bin
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:7db2cb1f-3b79-4575-aa00-5e1d31f7f7d4::esp32] [esp32_worker] QEMU args: ['qemu', '-M', 'esp32-picsimlab', '-nographic', '-L', '/app/lib', '-drive', 'file=/tmp/tmp3hbanmi8.bin,if=mtd,format=raw', '-drive', 'file=/tmp/tmpbbdonbel.efuse,if=none,format=raw,id=efuse', '-global', 'driver=nvram.esp32.efuse,property=drive,value=efuse', '-nic', 'user,model=esp32_wifi,net=192.168.4.0/24,hostfwd=tcp:127.0.0.1:52323-192.168.4.15:80']
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=3&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=3&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:7db2cb1f-3b79-4575-aa00-5e1d31f7f7d4::esp32] [esp32_worker] [wifi-uart] WiFi connected
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:7db2cb1f-3b79-4575-aa00-5e1d31f7f7d4::esp32] [esp32_worker] [wifi-uart] MQTT connected
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:7db2cb1f-3b79-4575-aa00-5e1d31f7f7d4::esp32] [esp32_worker] DHT22 armed (input release) gpio=4 temp=25.0 hum=60.0 payload=[2, 88, 0, 250, 84]
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:7db2cb1f-3b79-4575-aa00-5e1d31f7f7d4::esp32] [esp32_worker] DHT22 line released by the settle timer gpio=4 phase=82 {'reads': 1833, 'stalls': 1832, 'gap_p50_us': 6.42, 'gap_p95_us': 14.09, 'gap_max_us': 236.07, 'frame_us': 59545.7}
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=3&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:7db2cb1f-3b79-4575-aa00-5e1d31f7f7d4::esp32] [esp32_worker] DHT22 armed (input release) gpio=4 temp=35.0 hum=60.0 payload=[2, 88, 1, 94, 185]
+sirkitlab       | INFO app.services.esp32_lib_manager: [worker:7db2cb1f-3b79-4575-aa00-5e1d31f7f7d4::esp32] [esp32_worker] DHT22 line released by the settle timer gpio=4 phase=82 {'reads': 1881, 'stalls': 1880, 'gap_p50_us': 7.57, 'gap_p95_us': 15.4, 'gap_max_us': 1105.47, 'frame_us': 59886.8}
+sirkitlab       | INFO:     172.18.0.1:0 - "GET /api/makmal/mqtt/messages?since=3&prefix=makmal%2F HTTP/1.1" 200 OK
+sirkitlab       | INFO:     connection closed
+sirkitlab       | INFO app.services.esp32_lib_manager: WorkerInstance 7db2cb1f-3b79-4575-aa00-5e1d31f7f7d4::esp32 shut down
